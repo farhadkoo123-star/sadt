@@ -418,6 +418,675 @@
     }
 
     @keyframes spin { to { transform: rotate(360deg); } }
+    /* =====================================================
+       داشبورد حرفه‌ای کاربر
+       ===================================================== */
+
+    .user-dashboard {
+      position: relative;
+      direction: rtl;
+    }
+
+    .user-dashboard-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      margin-bottom: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 8% 20%, rgba(34,211,238,.28), transparent 28%),
+        radial-gradient(circle at 92% 85%, rgba(129,140,248,.32), transparent 32%),
+        linear-gradient(135deg, #172554 0%, #312e81 45%, #4f46e5 100%);
+      box-shadow:
+        0 20px 45px -22px rgba(49,46,129,.85),
+        inset 0 1px 0 rgba(255,255,255,.13);
+    }
+
+    .user-dashboard-hero::before,
+    .user-dashboard-hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .user-dashboard-hero::before {
+      width: 190px;
+      height: 190px;
+      top: -105px;
+      left: -80px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.11);
+    }
+
+    .user-dashboard-hero::after {
+      width: 130px;
+      height: 130px;
+      right: -70px;
+      bottom: -76px;
+      background: rgba(6,182,212,.2);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .user-hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .user-profile-group {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 54px;
+      min-width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.09));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      font-size: 1.55rem;
+    }
+
+    .user-hello {
+      margin-bottom: 2px;
+      color: #c7d2fe;
+      font-size: .74rem;
+      font-weight: 600;
+    }
+
+    .user-profile-name {
+      max-width: 245px;
+      overflow: hidden;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-profile-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 5px;
+      gap: 5px;
+    }
+
+    .user-profile-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      color: #e0e7ff;
+      background: rgba(255,255,255,.1);
+      font-size: .68rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .user-logout-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      color: #fff;
+      background: rgba(255,255,255,.1);
+      box-shadow: none;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .user-logout-btn:hover {
+      color: #fecaca;
+      background: rgba(239,68,68,.24);
+      border-color: rgba(254,202,202,.4);
+    }
+
+    .user-hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .user-period-caption {
+      color: #a5b4fc;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .user-period-title {
+      margin-top: 2px;
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .user-form-status {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 900;
+      backdrop-filter: blur(10px);
+    }
+
+    .user-form-status.status-open {
+      color: #d1fae5;
+      background: rgba(16,185,129,.2);
+      border-color: rgba(110,231,183,.35);
+    }
+
+    .user-form-status.status-closed {
+      color: #fee2e2;
+      background: rgba(239,68,68,.2);
+      border-color: rgba(252,165,165,.35);
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: dashboardPulse 1.8s infinite;
+    }
+
+    @keyframes dashboardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(209,250,229,.45); }
+      70% { box-shadow: 0 0 0 7px rgba(209,250,229,0); }
+      100% { box-shadow: 0 0 0 0 rgba(209,250,229,0); }
+    }
+
+    .dashboard-stats-grid {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: -32px 12px 18px;
+      gap: 10px;
+    }
+
+    .dashboard-stat-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 108px;
+      padding: 14px;
+      border: 1px solid rgba(226,232,240,.9);
+      border-radius: 18px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 28px -18px rgba(15,23,42,.36);
+      backdrop-filter: blur(14px);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .dashboard-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -20px rgba(15,23,42,.45);
+    }
+
+    .dashboard-stat-card::after {
+      content: "";
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      left: -28px;
+      bottom: -30px;
+      border-radius: 50%;
+      opacity: .7;
+    }
+
+    .dashboard-stat-card.stat-cost::after { background: #d1fae5; }
+    .dashboard-stat-card.stat-penalty::after { background: #fee2e2; }
+    .dashboard-stat-card.stat-lunch::after { background: #ffedd5; }
+    .dashboard-stat-card.stat-breakfast::after { background: #dbeafe; }
+
+    .stat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+
+    .stat-card-label {
+      color: #64748b;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .stat-card-icon {
+      width: 31px;
+      height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: .92rem;
+    }
+
+    .stat-cost .stat-card-icon { background: #d1fae5; }
+    .stat-penalty .stat-card-icon { background: #fee2e2; }
+    .stat-lunch .stat-card-icon { background: #ffedd5; }
+    .stat-breakfast .stat-card-icon { background: #dbeafe; }
+
+    .stat-card-value {
+      position: relative;
+      z-index: 2;
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 950;
+      line-height: 1.3;
+    }
+
+    .stat-card-value small {
+      color: #64748b;
+      font-size: .64rem;
+      font-weight: 700;
+    }
+
+    .stat-card-foot {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      color: #94a3b8;
+      font-size: .65rem;
+      font-weight: 600;
+    }
+
+    .absence-progress {
+      height: 5px;
+      overflow: hidden;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .absence-progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      transition: width .4s ease;
+    }
+
+    .stat-lunch .absence-progress-bar {
+      background: linear-gradient(90deg, #fb923c, #ea580c);
+    }
+
+    .stat-breakfast .absence-progress-bar {
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
+
+    .dashboard-main-panel {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 30px -22px rgba(15,23,42,.35);
+    }
+
+    .dashboard-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .dashboard-panel-title-wrap {
+      min-width: 0;
+    }
+
+    .dashboard-panel-eyebrow {
+      margin-bottom: 2px;
+      color: #4f46e5;
+      font-size: .68rem;
+      font-weight: 900;
+    }
+
+    .dashboard-panel-title {
+      margin: 0 !important;
+      color: #0f172a !important;
+      font-size: .98rem !important;
+      font-weight: 900 !important;
+    }
+
+    .dashboard-panel-description {
+      margin-top: 4px;
+      color: #64748b;
+      font-size: .73rem;
+      line-height: 1.7;
+    }
+
+    .dashboard-security-note {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      color: #854d0e;
+      background: #fffbeb;
+      gap: 8px;
+      font-size: .72rem;
+      line-height: 1.7;
+    }
+
+    .dashboard-security-note span:first-child {
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .dashboard-search-box {
+      margin-bottom: 12px;
+      padding: 11px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f8fafc, #fff);
+    }
+
+    .dashboard-search-box label {
+      margin-bottom: 6px;
+      color: #475569;
+      font-size: .75rem;
+    }
+
+    .dashboard-search-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dashboard-search-row input {
+      min-width: 0;
+      margin: 0;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .dashboard-search-row button {
+      flex-shrink: 0;
+      width: auto;
+      padding: 9px 11px;
+      box-shadow: none;
+      font-size: .74rem;
+    }
+
+    .modern-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .modern-action-button {
+      min-height: 43px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      box-shadow: none;
+      font-size: .76rem;
+    }
+
+    .modern-action-button.select-all {
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+    }
+
+    .modern-action-button.clear-all {
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .modern-price-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 13px;
+      border: 1px solid #bbf7d0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    }
+
+    .modern-price-summary-item {
+      padding: 11px 12px;
+    }
+
+    .modern-price-summary-item + .modern-price-summary-item {
+      border-right: 1px solid #bbf7d0;
+    }
+
+    .modern-price-label {
+      display: block;
+      margin-bottom: 2px;
+      color: #166534;
+      font-size: .67rem;
+      font-weight: 700;
+    }
+
+    .modern-price-value {
+      color: #14532d;
+      font-size: .9rem;
+      font-weight: 950;
+    }
+
+    .dashboard-table-shell {
+      overflow: hidden;
+      margin: 10px 0 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .dashboard-table-shell .table-container {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .dashboard-table-shell .mobile-table th {
+      padding: 11px 6px;
+      color: #475569;
+      background: #f8fafc;
+      font-size: .74rem;
+    }
+
+    .dashboard-table-shell .mobile-table td {
+      padding: 10px 6px;
+      font-size: .78rem;
+    }
+
+    .dashboard-primary-action {
+      min-height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 12px 24px -12px rgba(5,150,105,.65);
+      font-size: .84rem;
+    }
+
+    .dashboard-empty-state,
+    .dashboard-closed-state,
+    .dashboard-banned-state {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 22px 16px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .dashboard-closed-state {
+      border: 1px solid #fde68a;
+      color: #78350f;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    .dashboard-banned-state {
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      background: linear-gradient(135deg, #fff1f2, #fee2e2);
+    }
+
+    .dashboard-state-icon {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.65);
+      font-size: 1.65rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .dashboard-state-title {
+      justify-content: center;
+      margin-bottom: 5px !important;
+      color: inherit !important;
+      font-size: .98rem !important;
+    }
+
+    .dashboard-state-text {
+      color: inherit;
+      font-size: .75rem;
+      line-height: 1.8;
+      opacity: .9;
+    }
+
+    .dashboard-reserved-hero {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 13px;
+      border: 1px solid #a7f3d0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      gap: 11px;
+    }
+
+    .dashboard-reserved-icon {
+      width: 43px;
+      min-width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 10px 20px -12px rgba(5,150,105,.65);
+      font-size: 1.15rem;
+    }
+
+    .dashboard-reserved-title {
+      margin: 0 !important;
+      color: #065f46 !important;
+      font-size: .88rem !important;
+    }
+
+    .dashboard-reserved-description {
+      margin-top: 2px;
+      color: #047857;
+      font-size: .69rem;
+    }
+
+    .dashboard-price-badge {
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      background: #ecfdf5;
+      font-size: .7rem;
+      font-weight: 900;
+    }
+
+    @media (max-width: 390px) {
+      .user-dashboard-hero {
+        padding: 17px;
+      }
+
+      .user-profile-name {
+        max-width: 185px;
+        font-size: 1rem;
+      }
+
+      .user-hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 20px;
+      }
+
+      .dashboard-stats-grid {
+        margin-right: 7px;
+        margin-left: 7px;
+        gap: 7px;
+      }
+
+      .dashboard-stat-card {
+        min-height: 104px;
+        padding: 11px;
+      }
+
+      .stat-card-label {
+        font-size: .67rem;
+      }
+
+      .stat-card-value {
+        font-size: .93rem;
+      }
+
+      .dashboard-main-panel {
+        padding: 13px;
+      }
+
+      .dashboard-search-row {
+        flex-wrap: wrap;
+      }
+
+      .dashboard-search-row input {
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .dashboard-search-row button {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 541px) {
+      .dashboard-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
 
     /* ===== مودال گزارش کامل غیبت‌های کاربر ===== */
     .modal-overlay {
@@ -489,16 +1158,418 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+    /* تنظیم اختصاصی فضای داشبورد کاربر */
+    #user-section {
+      width: 100%;
+    }
+
+    #user-section.hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .content-area {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+    }
+    /* ===== طراحی جدید صفحه ورود ===== */
+    .login-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      max-width: 480px;
+      margin: 24px auto 16px;
+      padding: 0;
+      border: 1px solid #dbe4f4;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 65px -25px rgba(30, 41, 100, 0.28);
+      animation: loginAppear 0.55s ease-out both;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      top: -130px;
+      left: -90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .login-hero {
+      position: relative;
+      padding: 27px 25px 30px;
+      color: #fff;
+      background: linear-gradient(125deg, #312e81 0%, #4f46e5 58%, #0891b2 100%);
+    }
+
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      left: -50px;
+      bottom: -105px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-brand-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.23);
+      backdrop-filter: blur(8px);
+      font-size: 25px;
+    }
+
+    .login-eyebrow {
+      display: inline-block;
+      margin-bottom: 3px;
+      color: #c7d2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .login-hero h2 {
+      display: block;
+      margin: 0;
+      color: #fff;
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.6;
+    }
+
+    .login-hero p {
+      position: relative;
+      z-index: 1;
+      margin-top: 15px;
+      color: #e0e7ff;
+      font-size: 0.84rem;
+      line-height: 1.9;
+    }
+
+    .login-form-area {
+      padding: 25px;
+    }
+
+    .login-field-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: #334155;
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+
+    .login-field-label::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 5px;
+      background: #4f46e5;
+    }
+
+    .login-input-wrap {
+      position: relative;
+    }
+
+    .login-input-icon {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .login-input-wrap #license-input {
+      height: 56px;
+      margin: 0;
+      padding: 12px 48px 12px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .login-input-wrap #license-input::placeholder {
+      color: #94a3b8;
+      font-size: 0.87rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .login-input-wrap #license-input:focus {
+      border-color: #6366f1;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    .login-input-wrap:focus-within .login-input-icon {
+      color: #4f46e5;
+    }
+
+    .login-field-help {
+      margin: 9px 2px 22px;
+      color: #64748b;
+      font-size: 0.76rem;
+      line-height: 1.8;
+    }
+
+    .login-card .login-submit {
+      min-height: 53px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      background: linear-gradient(110deg, #4f46e5, #4338ca);
+      box-shadow: 0 12px 22px -9px rgba(79, 70, 229, 0.55);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .login-card .login-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px -9px rgba(79, 70, 229, 0.58);
+    }
+
+    .login-card .login-submit:active {
+      transform: scale(0.98);
+    }
+
+    .login-submit-arrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .login-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 18px;
+      border-top: 1px solid #edf2f7;
+      background: #fbfcff;
+      color: #64748b;
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    @keyframes loginAppear {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== طراحی جدید صفحه انتظار ===== */
+    .app-loader {
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+    }
+
+    .app-loader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.26), transparent 55%);
+      pointer-events: none;
+    }
+
+    .app-loader .loader-box {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 335px);
+      padding: 32px 25px 27px;
+      gap: 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 25px;
+      background: #fff;
+      box-shadow: 0 30px 75px rgba(2, 6, 23, 0.35);
+      text-align: center;
+      animation: loginAppear 0.3s ease-out both;
+    }
+
+    .loader-visual {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 18px;
+    }
+
+    .loader-visual .spinner {
+      position: absolute;
+      inset: 0;
+      width: 84px;
+      height: 84px;
+      border: 3px solid #e0e7ff;
+      border-top-color: #4f46e5;
+      border-right-color: #06b6d4;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+
+    .loader-core {
+      display: grid;
+      place-items: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 19px;
+      background: linear-gradient(135deg, #eef2ff, #ecfeff);
+      box-shadow: inset 0 0 0 1px #e0e7ff;
+      font-size: 28px;
+    }
+
+    .loader-title {
+      color: #1e293b;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .loader-description {
+      margin-top: 6px;
+      color: #64748b;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    .loader-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 19px;
+    }
+
+    .loader-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6366f1;
+      animation: loaderPulse 1.1s ease-in-out infinite;
+    }
+
+    .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes loaderPulse {
+      0%, 65%, 100% { opacity: 0.3; transform: translateY(0); }
+      32%           { opacity: 1; transform: translateY(-5px); }
+    }
+
+    @media (max-width: 420px) {
+      .login-card { margin-top: 14px; border-radius: 20px; }
+      .login-hero { padding: 24px 20px 26px; }
+      .login-form-area { padding: 22px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-card,
+      .app-loader .loader-box,
+      .loader-visual .spinner,
+      .loader-dots span {
+        animation: none !important;
+      }
+    }
+.login-input-icon .license-input-svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.login-brand-mark {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+  transition: transform .25s ease, background .25s ease;
+}
+
+.login-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.28) 50%, transparent 62%);
+  transform: translateX(-75%) rotate(12deg);
+  animation: brandShine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.login-brand-mark svg {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+}
+
+.login-card:hover .login-brand-mark {
+  transform: translateY(-2px) rotate(-3deg);
+  background: linear-gradient(145deg, rgba(255,255,255,.3), rgba(255,255,255,.1));
+}
+
+.login-brand-copy {
+  min-width: 0;
+}
+
+@keyframes brandShine {
+  0%, 55% { transform: translateX(-75%) rotate(12deg); }
+  85%, 100% { transform: translateX(75%) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand-mark,
+  .login-brand-mark::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
   </style>
 </head>
 <body>
-
-<div id="loader" class="app-loader">
+<div id="loader" class="app-loader" role="status" aria-live="polite" aria-label="در حال بارگذاری">
   <div class="loader-box">
-    <div class="spinner"></div>
-    <span style="font-weight: 800; color: #334155; font-size: 0.9rem;">لطفاً شکیبا باشید...</span>
+    <div class="loader-visual" aria-hidden="true">
+      <div class="spinner"></div>
+      <div class="loader-core">🍽️</div>
+    </div>
+    <div class="loader-title">در حال آماده‌سازی سامانه</div>
+    <div class="loader-description">لطفاً شکیبا باشید؛ اطلاعات شما در حال بارگذاری است.</div>
+    <div class="loader-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
   </div>
 </div>
+
 
 <!-- مودال گزارش کامل غیبت‌های کاربر -->
 <div id="report-modal" class="modal-overlay hidden">
@@ -518,144 +1589,411 @@
     <p>رزرواسیون یک‌ماهه، محاسبه مبالغ و مدیریت هوشمند انصراف</p>
   </header>
 
-  <main class="content-area">
+  <main class="content-area"><!-- بخش ورود -->
+<div id="login-section" class="card login-card">
+  <div class="login-hero">
+    <div class="login-brand">
+  <div class="login-brand-icon login-brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 5.5 39.5 14.25v17.5L24 40.5 8.5 31.75v-17.5L24 5.5Z"
+        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M17 24.5 21.5 29 31.5 19"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="35.5" cy="11.5" r="3.5" fill="#67E8F9"/>
+    </svg>
+  </div>
+  <div class="login-brand-copy">
+    <span class="login-eyebrow">سامانه هوشمند رزرو غذا</span>
+    <h2>ورود به حساب کاربری</h2>
+  </div>
+</div>
+<p>برای مشاهده برنامه غذایی و مدیریت رزروهای خود، شماره پرونده طلبگی‌تان را وارد کنید.</p>
 
-    <!-- بخش ورود -->
-    <div id="login-section" class="card">
-      <h2>🔐 ورود به سامانه</h2>
-      <label for="license-input">شماره پرونده طلبگی:</label>
-      <input type="text" id="license-input" placeholder="بصورت انگلیسی: مثل: 123456" autocomplete="off">
-      <button onclick="login()" class="btn-primary">
-        <span>ورود به سامانه</span>
-      </button>
+  </div>
+
+  <div class="login-form-area">
+    <label for="license-input" class="login-field-label">شماره پرونده طلبگی</label>
+
+    <div class="login-input-wrap">
+      <span class="login-input-icon" aria-hidden="true">
+  <svg
+    class="license-input-svg"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+  >
+    <rect x="4.25" y="3.25" width="15.5" height="17.5" rx="3.2"
+      stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8 8h8M8 11.5h5.5"
+      stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="15.9" cy="15.7" r="2.1"
+      fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M17.45 17.25 19 18.8"
+      stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </svg>
+</span>
+
+      <input
+        type="text"
+        id="license-input"
+        placeholder="شماره پرونده خود را وارد کنید"
+        inputmode="numeric"
+        enterkeyhint="go"
+        autocomplete="off"
+        onkeydown="if (event.key === 'Enter') login()"
+      >
     </div>
 
-    <!-- داشبورد کاربر -->
-    <div id="user-section" class="card hidden">
-      <div class="user-badge">
-        <div>
-          <div>👤 کاربر: <strong id="user-name-display"></strong></div>
-          <div style="font-size: 0.82rem; margin-top: 3px;">
-            ⚠️ نمره منفی: <span id="user-penalty-display" class="penalty-pill">0</span>
-          </div>
-          <div style="font-size: 0.82rem; margin-top: 3px;">
-            📊 غیبت‌ها — ناهار: <strong id="user-abs-lunch">0</strong> (نصاب ۲) | صبحانه: <strong id="user-abs-breakfast">0</strong> (نصاب ۴)
-          </div>
-          <div style="font-size: 0.82rem; margin-top: 3px;">
-            💳 هزینه کل دوره: <span id="user-cost-display" class="price-pill">0 تومان</span>
-          </div>
-        </div>
-        <button onclick="logout()" class="btn-danger">خروج</button>
-      </div>
+    <p class="login-field-help">می‌توانید شماره پرونده را با ارقام فارسی یا انگلیسی وارد کنید.</p>
 
-      <!-- پیام مسدودی بر اساس نصاب غیبت‌ها -->
-      <div id="banned-msg" class="status-card" style="background:#fee2e2; border-color:#fca5a5; display:none;">
-        <div style="font-size: 38px;">🚫</div>
-        <h3 style="color: #991b1b; justify-content: center;">حساب شما محدود شده است</h3>
-        <p style="font-size: 0.85rem; color: #7f1d1d;">سرورم، حساب شما به دلیل رسیدن به نصاب غیبت‌ها (۲ غیبت ناهار یا ۴ غیبت صبحانه) مسدود شده است. جهت فعال‌سازی به مدیریت سامانه مراجعه فرمایید.</p>
-      </div>
+    <button type="button" onclick="login()" class="login-submit">
+      <span>ورود به سامانه</span>
+      <span class="login-submit-arrow" aria-hidden="true">←</span>
+    </button>
+  </div>
 
-      <div id="user-active-content">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <h3 style="margin: 0;">📅 <span id="form-title-display"></span></h3>
-          <span id="form-status-badge" class="status-pill"></span>
-        </div>
+  <div class="login-footer">
+    <span aria-hidden="true">✦</span>
+    <span>سامانه ثبت‌نام و مدیریت وعده‌های غذایی</span>
+  </div>
+</div>
 
-        <!-- پیام بسته بودن فرم ثبت نام -->
-        <div id="form-closed-msg" class="status-card" style="background:#fef3c7; border-color:#fcd34d; display:none;">
-          <div style="font-size: 34px;">🔒</div>
-          <h3 style="color: #92400e; justify-content: center;">مهلت ثبت‌نام به پایان رسیده است</h3>
-          <p style="font-size: 0.83rem; color: #78350f;">طبق صلاحدید مدیریت، فرم رزرواسیون غذا برای این دوره بسته شده است و امکان ثبت‌نام جدید وجود ندارد.</p>
-        </div>
+    <!-- داشبورد حرفه‌ای کاربر -->
+    <div id="user-section" class="user-dashboard hidden">
 
-        <!-- فرم ثبت نام اولیه ماهانه -->
-        <div id="reservation-table-container" class="hidden">
-          <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px;">
-            📌 وعده‌های مورد نظر خود را انتخاب فرمایید، یا از گزینه انتخاب سریع همه استفاده کنید:
-          </p>
+      <!-- هدر اختصاصی کاربر -->
+      <section class="user-dashboard-hero">
+        <div class="user-hero-top">
+          <div class="user-profile-group">
+            <div class="user-avatar">👤</div>
 
-          <!-- دکمه‌های انتخاب سریع همه / لغو همه -->
-          <div class="action-bar">
-            <button type="button" class="btn-secondary" onclick="toggleSelectAllMeals(true)" style="background: #eef2ff; color: #4338ca; border-color: #c7d2fe;">
-              ✨ انتخاب همه وعده‌های این ماه
-            </button>
-            <button type="button" class="btn-secondary" onclick="toggleSelectAllMeals(false)">
-              ❌ لغو انتخاب همه
-            </button>
-          </div>
+            <div style="min-width: 0;">
+              <div class="user-hello">خوش آمدید سرورم</div>
+              <div id="user-name-display" class="user-profile-name"></div>
 
-          <!-- باکس محاسبه زنده مبلغ انتخابی -->
-          <div class="price-box-summary">
-            <div>
-              <span style="font-size: 0.82rem; color: #166534; font-weight: bold;">تعداد انتخاب: <span id="selected-count">0</span> وعده</span>
-            </div>
-            <div>
-              <span style="font-size: 0.82rem; color: #166534; font-weight: bold;">مبلغ قابل پرداخت: </span>
-              <strong id="live-total-cost" style="color: #15803d; font-size: 1rem;">0</strong> <small>تومان</small>
+              <div class="user-profile-meta">
+                <span class="user-profile-chip">🔐 حساب کاربری فعال</span>
+                <span class="user-profile-chip">🍽️ رزرو غذای ماهانه</span>
+              </div>
             </div>
           </div>
 
-          <!-- فیلتر و جستجوی روز با تاریخ شمسی -->
-          <div class="card-sub" style="margin-top: 10px;">
-            <label for="reservation-date-search">🔍 جست‌وجوی روز با تاریخ شمسی:</label>
-            <div style="display: flex; gap: 8px;">
-              <input type="text" id="reservation-date-search" placeholder="مثال: 1403/02/15 یا 15" style="margin-bottom: 0;">
-              <button type="button" class="btn-secondary" onclick="searchReservationDate()" style="white-space: nowrap;">جستجو</button>
-              <button type="button" class="btn-secondary" onclick="clearReservationDateSearch()" style="white-space: nowrap;">نمایش همه</button>
-            </div>
-            <p id="reservation-date-search-result" style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;"></p>
-          </div>
-
-          <div class="table-container">
-            <table class="mobile-table" id="meals-grid"></table>
-          </div>
-
-          <button onclick="submitReservation()" class="btn-success">
-            <span>تأیید و ثبت نهایی رزرو ماهانه</span>
+          <button type="button"
+                  onclick="logout()"
+                  class="user-logout-btn"
+                  title="خروج از حساب کاربری"
+                  aria-label="خروج از حساب کاربری">
+            ↪
           </button>
         </div>
 
-        <!-- مدیریت وعده‌های رزرو شده و قانون انصراف / ثبت مجدد -->
-        <div id="already-reserved-container" class="hidden">
-          <div class="status-card">
-            <div style="font-size: 32px;">🍽️</div>
-            <h3 style="color: #065f46; justify-content: center; margin-bottom: 4px;">مدیریت برنامه و وعده‌های غذایی</h3>
-            <p style="font-size: 0.82rem; color: #047857;">در جدول زیر می‌توانید وضعیت وعده‌ها را مشاهده، انصراف داده یا مجدداً ثبت‌نام نمایید.</p>
+        <div class="user-hero-bottom">
+          <div>
+            <div class="user-period-caption">دوره فعال سامانه</div>
+            <div id="form-title-display" class="user-period-title">
+              دوره ماهانه
+            </div>
           </div>
 
-          <div class="card-sub" style="background: #fff;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-              <h3 style="color: #4f46e5; font-size: 0.95rem; margin:0;">📋 جدول وعده‌ها (امکان انصراف و رزرو مجدد)</h3>
-              <span id="reserved-total-cost-badge" class="price-pill">مبلغ: ۰ تومان</span>
-            </div>
-            <p style="font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px;">
-              ⚠️ <strong>قانون سامانه:</strong> تا <strong>ساعت ۱۵:۰۰ (۳ بعدازظهر) روزِ قبل از هر وعده</strong>، هم امکان <strong>انصراف</strong> دارید، هم امکان <strong>رزرو مجدد</strong> و هم امکان <strong>ثبت‌نام برای وعده‌هایی که قبلاً انتخاب نکرده‌اید</strong>. پس از ساعت ۱۵:۰۰ روز قبل، وعده قفل می‌گردد.
-            </p>
-            <!-- فیلتر تاریخ برای جستجوی روز -->
-            <div style="margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid var(--border);">
-              <label for="reserved-date-search" style="margin-bottom: 6px;">🔍 جستجوی روز با تاریخ شمسی:</label>
-              <div style="display: flex; gap: 8px;">
-                <input type="text" id="reserved-date-search" placeholder="مثال: 1403/02/15 یا 15" style="margin-bottom: 0;">
-                <button type="button" class="btn-secondary" onclick="searchReservedDate()" style="white-space: nowrap;">جستجو</button>
-                <button type="button" class="btn-secondary" onclick="clearReservedDateSearch()" style="white-space: nowrap;">نمایش همه</button>
+          <span id="form-status-badge" class="user-form-status">
+            <span class="status-pulse"></span>
+            <span class="status-text">در حال بررسی...</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- کارت‌های اطلاعاتی -->
+      <section class="dashboard-stats-grid">
+
+        <article class="dashboard-stat-card stat-cost">
+          <div class="stat-card-head">
+            <span class="stat-card-label">هزینه کل دوره</span>
+            <span class="stat-card-icon">💳</span>
+          </div>
+
+          <div id="user-cost-display" class="stat-card-value">
+            ۰ <small>تومان</small>
+          </div>
+
+          <div class="stat-card-foot">
+            براساس وعده‌های رزروشده
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-penalty">
+          <div class="stat-card-head">
+            <span class="stat-card-label">نمره منفی</span>
+            <span class="stat-card-icon">⚠️</span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-penalty-display">0</span>
+            <small>امتیاز</small>
+          </div>
+
+          <div class="stat-card-foot">
+            محدودیت نهایی در امتیاز ۷
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-lunch">
+          <div class="stat-card-head">
+            <span class="stat-card-label">غیبت ناهار</span>
+            <span class="stat-card-icon">🍽️</span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-abs-lunch">0</span>
+            <small>از نصاب ۲</small>
+          </div>
+
+          <div class="absence-progress">
+            <div id="user-lunch-progress" class="absence-progress-bar"></div>
+          </div>
+
+          <div class="stat-card-foot">
+            با رسیدن به ۲ غیبت، حساب محدود می‌شود
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-breakfast">
+          <div class="stat-card-head">
+            <span class="stat-card-label">غیبت صبحانه</span>
+            <span class="stat-card-icon">🌅</span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-abs-breakfast">0</span>
+            <small>از نصاب ۴</small>
+          </div>
+
+          <div class="absence-progress">
+            <div id="user-breakfast-progress" class="absence-progress-bar"></div>
+          </div>
+
+          <div class="stat-card-foot">
+            با رسیدن به ۴ غیبت، حساب محدود می‌شود
+          </div>
+        </article>
+
+      </section>
+
+      <!-- پیام مسدودی -->
+      <div id="banned-msg"
+           class="dashboard-banned-state"
+           style="display:none;">
+        <div class="dashboard-state-icon">🚫</div>
+
+        <h3 class="dashboard-state-title">
+          حساب کاربری شما محدود شده است
+        </h3>
+
+        <p class="dashboard-state-text">
+          سرورم، حساب شما به‌دلیل رسیدن به نصاب غیبت‌ها
+          (۲ غیبت ناهار یا ۴ غیبت صبحانه) یا نمره منفی مجاز
+          محدود شده است. برای فعال‌سازی مجدد، به مدیریت سامانه
+          مراجعه فرمایید.
+        </p>
+      </div>
+
+      <!-- محتوای فعال داشبورد -->
+      <div id="user-active-content">
+
+        <!-- پیام بسته بودن فرم -->
+        <div id="form-closed-msg"
+             class="dashboard-closed-state"
+             style="display:none;">
+
+          <div class="dashboard-state-icon">🔒</div>
+
+          <h3 class="dashboard-state-title">
+            مهلت ثبت‌نام این دوره پایان یافته است
+          </h3>
+
+          <p class="dashboard-state-text">
+            طبق تصمیم مدیریت، ثبت‌نام دوره جاری بسته شده است.
+            اطلاعات رزروهای قبلی شما همچنان از بخش مدیریت وعده‌ها
+            قابل مشاهده خواهد بود.
+          </p>
+        </div>
+
+        <!-- فرم ثبت‌نام اولیه ماهانه -->
+        <section id="reservation-table-container"
+                 class="dashboard-main-panel hidden">
+
+          <div class="dashboard-panel-head">
+            <div class="dashboard-panel-title-wrap">
+              <div class="dashboard-panel-eyebrow">
+                ثبت‌نام دوره جاری
               </div>
-              <p id="reserved-date-search-result" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;"></p>
+
+              <h3 class="dashboard-panel-title">
+                انتخاب وعده‌های غذایی
+              </h3>
+
+              <p class="dashboard-panel-description">
+                وعده‌های موردنظر خود را انتخاب کنید؛ مبلغ نهایی
+                هم‌زمان و به‌صورت خودکار محاسبه می‌شود.
+              </p>
             </div>
-            <div class="table-container" style="max-height: 360px;">
+
+            <span style="font-size:1.55rem;">🗓️</span>
+          </div>
+
+          <div class="modern-action-bar">
+            <button type="button"
+                    class="modern-action-button select-all"
+                    onclick="toggleSelectAllMeals(true)">
+              ✨ انتخاب همه وعده‌ها
+            </button>
+
+            <button type="button"
+                    class="modern-action-button clear-all"
+                    onclick="toggleSelectAllMeals(false)">
+              ✕ پاک‌کردن انتخاب‌ها
+            </button>
+          </div>
+
+          <div class="modern-price-summary">
+            <div class="modern-price-summary-item">
+              <span class="modern-price-label">تعداد انتخاب‌شده</span>
+
+              <span class="modern-price-value">
+                <span id="selected-count">0</span>
+                <small style="font-size:.65rem;">وعده</small>
+              </span>
+            </div>
+
+            <div class="modern-price-summary-item">
+              <span class="modern-price-label">مبلغ قابل پرداخت</span>
+
+              <span class="modern-price-value">
+                <span id="live-total-cost">0</span>
+                <small style="font-size:.65rem;">تومان</small>
+              </span>
+            </div>
+          </div>
+
+          <div class="dashboard-search-box">
+            <label for="reservation-date-search">
+              🔍 جست‌وجوی سریع براساس تاریخ شمسی
+            </label>
+
+            <div class="dashboard-search-row">
+              <input type="text"
+                     id="reservation-date-search"
+                     placeholder="مثال: ۱۴۰۳/۰۲/۱۵ یا ۱۵">
+
+              <button type="button"
+                      class="btn-primary"
+                      onclick="searchReservationDate()">
+                جست‌وجو
+              </button>
+
+              <button type="button"
+                      class="btn-secondary"
+                      onclick="clearReservationDateSearch()">
+                همه
+              </button>
+            </div>
+
+            <p id="reservation-date-search-result"
+               style="font-size:.72rem; color:#64748b; margin-top:7px;"></p>
+          </div>
+
+          <div class="dashboard-table-shell">
+            <div class="table-container">
+              <table class="mobile-table" id="meals-grid"></table>
+            </div>
+          </div>
+
+          <button type="button"
+                  onclick="submitReservation()"
+                  class="dashboard-primary-action">
+            <span>✓ تأیید و ثبت نهایی رزرو ماهانه</span>
+          </button>
+
+        </section>
+
+        <!-- مدیریت رزروها -->
+        <section id="already-reserved-container"
+                 class="dashboard-main-panel hidden">
+
+          <div class="dashboard-reserved-hero">
+            <div class="dashboard-reserved-icon">✓</div>
+
+            <div style="flex:1; min-width:0;">
+              <h3 class="dashboard-reserved-title">
+                برنامه غذایی شما ثبت شده است
+              </h3>
+
+              <p class="dashboard-reserved-description">
+                از جدول زیر وضعیت وعده‌ها را مشاهده و مدیریت کنید.
+              </p>
+            </div>
+
+            <span id="reserved-total-cost-badge"
+                  class="dashboard-price-badge">
+              مبلغ: ۰ تومان
+            </span>
+          </div>
+
+          <div class="dashboard-security-note">
+            <span>⏱️</span>
+
+            <div>
+              <strong>قانون تغییر رزرو:</strong>
+              انصراف، ثبت مجدد و افزودن وعده جدید فقط تا
+              <strong>ساعت ۱۵:۰۰ روز قبل از وعده</strong>
+              امکان‌پذیر است. بعد از پایان مهلت، آن وعده قفل می‌شود.
+            </div>
+          </div>
+
+          <div class="dashboard-search-box">
+            <label for="reserved-date-search">
+              🔍 جست‌وجوی وعده براساس تاریخ شمسی
+            </label>
+
+            <div class="dashboard-search-row">
+              <input type="text"
+                     id="reserved-date-search"
+                     placeholder="مثال: ۱۴۰۳/۰۲/۱۵ یا ۱۵">
+
+              <button type="button"
+                      class="btn-primary"
+                      onclick="searchReservedDate()">
+                جست‌وجو
+              </button>
+
+              <button type="button"
+                      class="btn-secondary"
+                      onclick="clearReservedDateSearch()">
+                همه
+              </button>
+            </div>
+
+            <p id="reserved-date-search-result"
+               style="font-size:.72rem; color:#64748b; margin-top:7px;"></p>
+          </div>
+
+          <div class="dashboard-table-shell">
+            <div class="table-container" style="max-height:380px;">
               <table class="mobile-table">
                 <thead>
                   <tr>
                     <th>روز و تاریخ</th>
                     <th>وعده</th>
-                    <th>وضعیت / هزینه</th>
+                    <th>وضعیت و هزینه</th>
                     <th>عملیات</th>
                   </tr>
                 </thead>
+
                 <tbody id="user-meals-list"></tbody>
               </table>
             </div>
           </div>
-        </div>
+
+        </section>
 
       </div>
     </div>
@@ -1074,73 +2412,167 @@
       }
     }
   }
-
   async function initUserPanel() {
     document.getElementById('user-section').classList.remove('hidden');
-    document.getElementById('user-name-display').innerText = currentUser.name;
-    
+    document.getElementById('user-name-display').innerText =
+      currentUser.name || "کاربر سامانه";
+
     const penalty = Number(currentUser.penalty) || 0;
-    const abs = currentUser.absences || { breakfast: 0, lunch: 0, dinner: 0 };
-    const penaltyDisplay = document.getElementById('user-penalty-display');
+    const abs = currentUser.absences || {
+      breakfast: 0,
+      lunch: 0,
+      dinner: 0
+    };
+
+    const lunchAbsence = Number(abs.lunch) || 0;
+    const breakfastAbsence = Number(abs.breakfast) || 0;
+
+    const penaltyDisplay =
+      document.getElementById('user-penalty-display');
+
     penaltyDisplay.innerText = penalty;
 
-    document.getElementById('user-abs-lunch').innerText = abs.lunch || 0;
-    document.getElementById('user-abs-breakfast').innerText = abs.breakfast || 0;
+    document.getElementById('user-abs-lunch').innerText =
+      lunchAbsence;
 
-    // 📌 ملاک جدید مسدودی: ۲ غیبت ناهار یا ۴ غیبت صبحانه (به‌علاوه قانون قبلی نمره منفی ۷)
-    const isBanned = currentUser.banned === true || penalty >= 7;
+    document.getElementById('user-abs-breakfast').innerText =
+      breakfastAbsence;
 
-    if (isBanned) {
-      penaltyDisplay.classList.add('penalty-danger');
-      document.getElementById('banned-msg').style.display = 'block';
-      document.getElementById('user-active-content').classList.add('hidden');
-      return;
-    } else {
-      penaltyDisplay.classList.remove('penalty-danger');
-      document.getElementById('banned-msg').style.display = 'none';
-      document.getElementById('user-active-content').classList.remove('hidden');
+    /* نوار میزان غیبت */
+    const lunchProgress =
+      document.getElementById('user-lunch-progress');
+
+    const breakfastProgress =
+      document.getElementById('user-breakfast-progress');
+
+    if (lunchProgress) {
+      lunchProgress.style.width =
+        Math.min(
+          (lunchAbsence / BAN_THRESHOLD_LUNCH) * 100,
+          100
+        ) + "%";
     }
 
-    document.getElementById('form-title-display').innerText = currentConfig.FormTitle || "دوره ماهانه";
+    if (breakfastProgress) {
+      breakfastProgress.style.width =
+        Math.min(
+          (breakfastAbsence / BAN_THRESHOLD_BREAKFAST) * 100,
+          100
+        ) + "%";
+    }
 
-    const badge = document.getElementById('form-status-badge');
-    const open = isFormOpen();
-    if (open) {
-      badge.className = "status-pill status-open";
-      badge.innerText = "🟢 ثبت‌نام باز است";
+    /*
+      بررسی محدودیت:
+      - وضعیت مسدودی اعلام‌شده توسط سرور
+      - نمره منفی ۷ یا بیشتر
+      - رسیدن به نصاب ناهار
+      - رسیدن به نصاب صبحانه
+    */
+    const isBanned =
+      currentUser.banned === true ||
+      penalty >= 7 ||
+      lunchAbsence >= BAN_THRESHOLD_LUNCH ||
+      breakfastAbsence >= BAN_THRESHOLD_BREAKFAST;
+
+    const bannedMessage =
+      document.getElementById('banned-msg');
+
+    const activeContent =
+      document.getElementById('user-active-content');
+
+    if (isBanned) {
+      penaltyDisplay.style.color = "#dc2626";
+
+      bannedMessage.style.display = "block";
+      activeContent.classList.add('hidden');
     } else {
-      badge.className = "status-pill status-closed";
-      badge.innerText = "🔒 ثبت‌نام بسته است";
+      penaltyDisplay.style.color = "";
+
+      bannedMessage.style.display = "none";
+      activeContent.classList.remove('hidden');
+    }
+
+    document.getElementById('form-title-display').innerText =
+      currentConfig.FormTitle || "دوره ماهانه";
+
+    const badge =
+      document.getElementById('form-status-badge');
+
+    const statusText =
+      badge.querySelector('.status-text');
+
+    const open = isFormOpen();
+
+    if (open) {
+      badge.className =
+        "user-form-status status-open";
+
+      statusText.innerText =
+        "ثبت‌نام فعال";
+    } else {
+      badge.className =
+        "user-form-status status-closed";
+
+      statusText.innerText =
+        "ثبت‌نام بسته";
+    }
+
+    /*
+      اگر کاربر مسدود است، برای جلوگیری از درخواست اضافه
+      به سرور، ادامه بارگذاری بخش رزرو متوقف می‌شود.
+    */
+    if (isBanned) {
+      document.getElementById(
+        'user-cost-display'
+      ).innerHTML = `۰ <small>تومان</small>`;
+
+      return;
     }
 
     showLoading(true);
+
     try {
       const res = await fetch(SCRIPT_URL, {
         method: 'POST',
+
         body: JSON.stringify({
           action: "getUserReservations",
           license: normalizeLicense(currentUser.license),
           formTitle: currentConfig.FormTitle
         })
       });
+
       const checkData = await res.json();
 
-      userCurrentReservations = (checkData.success && checkData.reservations) ? checkData.reservations : [];
+      userCurrentReservations =
+        checkData.success && checkData.reservations
+          ? checkData.reservations
+          : [];
+
       calculateAndDisplayUserCost();
 
       if (userCurrentReservations.length > 0) {
         showReservedState();
+      } else if (!open) {
+        document.getElementById(
+          'form-closed-msg'
+        ).style.display = 'block';
+
+        document.getElementById(
+          'reservation-table-container'
+        ).classList.add('hidden');
+
+        document.getElementById(
+          'already-reserved-container'
+        ).classList.add('hidden');
       } else {
-        if (!open) {
-          document.getElementById('form-closed-msg').style.display = 'block';
-          document.getElementById('reservation-table-container').classList.add('hidden');
-          document.getElementById('already-reserved-container').classList.add('hidden');
-        } else {
-          document.getElementById('form-closed-msg').style.display = 'none';
-          showFormState();
-          buildMealsGrid();
-          updateLiveCostCalculation();
-        }
+        document.getElementById(
+          'form-closed-msg'
+        ).style.display = 'none';
+
+        showFormState();
+        buildMealsGrid();
+        updateLiveCostCalculation();
       }
     } catch (e) {
       alert("خطا در بررسی وضعیت: " + e);
@@ -1148,18 +2580,37 @@
       showLoading(false);
     }
   }
-
   function calculateAndDisplayUserCost() {
     let total = 0;
+
     userCurrentReservations.forEach(item => {
-      const p = Number(item.price) || Number(currentPrices[item.meal]) || 0;
-      total += p;
+      const price =
+        Number(item.price) ||
+        Number(currentPrices[item.meal]) ||
+        0;
+
+      total += price;
     });
-    const formatted = formatMoney(total) + " تومان";
-    document.getElementById('user-cost-display').innerText = formatted;
-    const badge = document.getElementById('reserved-total-cost-badge');
-    if (badge) badge.innerText = "مبلغ کل: " + formatted;
+
+    const formatted = formatMoney(total);
+
+    const costDisplay =
+      document.getElementById('user-cost-display');
+
+    if (costDisplay) {
+      costDisplay.innerHTML =
+        `${formatted} <small>تومان</small>`;
+    }
+
+    const badge =
+      document.getElementById('reserved-total-cost-badge');
+
+    if (badge) {
+      badge.innerText =
+        "مبلغ کل: " + formatted + " تومان";
+    }
   }
+
 
   function showReservedState() {
     document.getElementById('form-closed-msg').style.display = 'none';
@@ -1179,19 +2630,42 @@
     checkboxes.forEach(cb => { cb.checked = check; });
     updateLiveCostCalculation();
   }
-
   function updateLiveCostCalculation() {
-    const checkboxes = document.querySelectorAll('#meals-grid input[type="checkbox"]:checked');
+    const checkboxes = document.querySelectorAll(
+      '#meals-grid input[type="checkbox"]:checked'
+    );
+
     let total = 0;
+
     checkboxes.forEach(cb => {
       const meal = cb.dataset.meal;
       const price = Number(currentPrices[meal]) || 0;
       total += price;
     });
-    document.getElementById('selected-count').innerText = checkboxes.length;
-    document.getElementById('live-total-cost').innerText = formatMoney(total);
-    document.getElementById('user-cost-display').innerText = formatMoney(total) + " تومان";
+
+    const selectedCount =
+      document.getElementById('selected-count');
+
+    const liveTotalCost =
+      document.getElementById('live-total-cost');
+
+    const userCostDisplay =
+      document.getElementById('user-cost-display');
+
+    if (selectedCount) {
+      selectedCount.innerText = checkboxes.length;
+    }
+
+    if (liveTotalCost) {
+      liveTotalCost.innerText = formatMoney(total);
+    }
+
+    if (userCostDisplay) {
+      userCostDisplay.innerHTML =
+        `${formatMoney(total)} <small>تومان</small>`;
+    }
   }
+
 
   function buildMealsGrid() {
     const table = document.getElementById('meals-grid');
