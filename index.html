@@ -9,35 +9,35 @@
   <style>
     @font-face {
       font-family: 'Doran';
-      src: url('fonts/Doran-Light.ttf') format('truetype');
+      src: url('./Doran-Light.ttf') format('truetype');
       font-weight: 300;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Doran';
-      src: url('fonts/Doran-Regular.ttf') format('truetype');
+      src: url('./Doran-Regular.ttf') format('truetype');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Doran';
-      src: url('fonts/Doran-Medium.ttf') format('truetype');
+      src: url('./Doran-Medium.ttf') format('truetype');
       font-weight: 500 600;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Doran';
-      src: url('fonts/Doran-Bold.ttf') format('truetype');
+      src: url('./Doran-Bold.ttf') format('truetype');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
     @font-face {
       font-family: 'Doran';
-      src: url('fonts/Doran-ExtraBold.ttf') format('truetype');
+      src: url('./Doran-ExtraBold.ttf') format('truetype');
       font-weight: 800 950;
       font-style: normal;
       font-display: swap;
@@ -69,6 +69,48 @@
       --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
       --shadow-glow: 0 10px 25px -5px rgba(79, 70, 229, 0.35);
     }
+
+    .app-icon {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      flex: 0 0 auto;
+      vertical-align: -0.22em;
+      color: currentColor;
+      overflow: visible;
+    }
+
+    .app-icon .icon-accent {
+      fill: currentColor;
+      stroke: none;
+      opacity: 0.16;
+    }
+
+    .app-icon .icon-accent-strong {
+      fill: currentColor;
+      stroke: none;
+      opacity: 0.78;
+    }
+
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+
+    .stat-card-icon .app-icon { width: 19px; height: 19px; }
+    .stat-cost .stat-card-icon .app-icon { color: #059669; }
+    .stat-penalty .stat-card-icon .app-icon { color: #dc2626; }
+    .stat-lunch .stat-card-icon .app-icon { color: #ea580c; }
+    .stat-breakfast .stat-card-icon .app-icon { color: #2563eb; }
+    .dashboard-state-icon .app-icon { width: 30px; height: 30px; }
+    .user-profile-chip .app-icon { width: 13px; height: 13px; }
+    .dashboard-panel-head > .icon-slot { font-size: 1.55rem; }
+    .dashboard-search-box label .app-icon { margin-inline-end: 4px; }
+    .login-footer .app-icon { width: 15px; height: 15px; }
+    .dashboard-reserved-icon .app-icon { width: 22px; height: 22px; }
+    .modal-header h3 .app-icon { margin-inline-end: 4px; }
 
     * { 
       box-sizing: border-box; 
@@ -114,6 +156,22 @@
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .app-header-meal-art {
+      display: block;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 7px rgba(15, 23, 42, 0.28));
+    }
+
+    @media (max-width: 390px) {
+      .app-header-meal-art {
+        width: 34px;
+        height: 34px;
+      }
     }
 
     .app-header p {
@@ -444,16 +502,6 @@
       gap: 10px;
     }
 
-    .spinner {
-      width: 40px;
-      height: 40px;
-      border: 4px solid #e2e8f0;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.8s infinite linear;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
     /* =====================================================
        داشبورد حرفه‌ای کاربر
        ===================================================== */
@@ -1341,7 +1389,8 @@
       pointer-events: none;
     }
 
-    .login-input-wrap #license-input {
+    .login-input-wrap #license-input,
+    .login-input-wrap #admin-password-input {
       height: 56px;
       margin: 0;
       padding: 12px 48px 12px 16px;
@@ -1356,14 +1405,16 @@
       text-align: right;
     }
 
-    .login-input-wrap #license-input::placeholder {
+    .login-input-wrap #license-input::placeholder,
+    .login-input-wrap #admin-password-input::placeholder {
       color: #94a3b8;
       font-size: 0.87rem;
       font-weight: 400;
       letter-spacing: 0;
     }
 
-    .login-input-wrap #license-input:focus {
+    .login-input-wrap #license-input:focus,
+    .login-input-wrap #admin-password-input:focus {
       border-color: #6366f1;
       background: #fff;
       box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
@@ -1457,34 +1508,61 @@
 
     .loader-visual {
       position: relative;
-      display: grid;
-      place-items: center;
-      width: 84px;
-      height: 84px;
-      margin-bottom: 18px;
+      width: min(100%, 190px);
+      height: 112px;
+      margin: 0 auto 18px;
     }
 
-    .loader-visual .spinner {
-      position: absolute;
-      inset: 0;
-      width: 84px;
-      height: 84px;
-      border: 3px solid #e0e7ff;
-      border-top-color: #4f46e5;
-      border-right-color: #06b6d4;
-      border-radius: 50%;
-      animation: spin 0.9s linear infinite;
+    .loader-tableware {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
     }
 
-    .loader-core {
-      display: grid;
-      place-items: center;
-      width: 60px;
-      height: 60px;
-      border-radius: 19px;
-      background: linear-gradient(135deg, #eef2ff, #ecfeff);
-      box-shadow: inset 0 0 0 1px #e0e7ff;
-      font-size: 28px;
+    .loader-part {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .loader-plate {
+      animation: loaderPlateLoop 5.3s linear infinite both;
+    }
+
+    .loader-fork {
+      animation: loaderForkLoop 5.3s linear infinite both;
+    }
+
+    .loader-spoon {
+      animation: loaderSpoonLoop 5.3s linear infinite both;
+    }
+
+    @keyframes loaderPlateLoop {
+      0%     { opacity: 0; transform: scale(.58) rotate(-14deg) translateY(8px); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      10%    { opacity: 1; transform: scale(1.06) rotate(3deg) translateY(0); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      13%    { opacity: 1; transform: scale(1) rotate(0); }
+      81.5%  { opacity: 1; transform: scale(1) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%    { opacity: 0; transform: scale(.72) rotate(12deg) translateY(7px); }
+      100%   { opacity: 0; transform: scale(.72) rotate(12deg) translateY(7px); }
+    }
+
+    @keyframes loaderForkLoop {
+      0%, 13% { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+      18%    { opacity: 1; transform: translateX(2px) rotate(2deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      22%    { opacity: 1; transform: translateX(0) rotate(0); }
+      81.5%  { opacity: 1; transform: translateX(0) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%    { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+      100%   { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+    }
+
+    @keyframes loaderSpoonLoop {
+      0%, 15.5% { opacity: 0; transform: translateX(20px) rotate(14deg); }
+      20.5%    { opacity: 1; transform: translateX(-2px) rotate(-2deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      24.5%    { opacity: 1; transform: translateX(0) rotate(0); }
+      81.5%    { opacity: 1; transform: translateX(0) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%      { opacity: 0; transform: translateX(20px) rotate(14deg); }
+      100%     { opacity: 0; transform: translateX(20px) rotate(14deg); }
     }
 
     .loader-title {
@@ -1532,9 +1610,13 @@
     @media (prefers-reduced-motion: reduce) {
       .login-card,
       .app-loader .loader-box,
-      .loader-visual .spinner,
+      .loader-tableware .loader-part,
       .loader-dots span {
         animation: none !important;
+      }
+      .loader-tableware .loader-part {
+        opacity: 1;
+        transform: none;
       }
     }
 .login-input-icon .license-input-svg {
@@ -1595,8 +1677,21 @@
 <div id="loader" class="app-loader" role="status" aria-live="polite" aria-label="در حال بارگذاری">
   <div class="loader-box">
     <div class="loader-visual" aria-hidden="true">
-      <div class="spinner"></div>
-      <div class="loader-core">🍽️</div>
+      <svg class="loader-tableware" viewBox="0 0 190 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="loader-part loader-fork" stroke="#4F46E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 23V40M34 23V40M42 23V40M50 23V40M26 40C26 49 31 53 38 53V86M50 40C50 49 45 53 38 53" />
+        </g>
+        <g class="loader-part loader-plate">
+          <circle cx="95" cy="55" r="37" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5" />
+          <circle cx="95" cy="55" r="28" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="2.5" />
+          <circle cx="95" cy="55" r="21" stroke="#FFFFFF" stroke-width="2" />
+          <ellipse cx="86" cy="39" rx="7" ry="3.5" fill="#FFFFFF" fill-opacity=".8" />
+        </g>
+        <g class="loader-part loader-spoon" stroke="#0891B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M153 48V86" />
+          <ellipse cx="153" cy="34" rx="10" ry="14" fill="#CFFAFE" />
+        </g>
+      </svg>
     </div>
     <div class="loader-title">در حال آماده‌سازی سامانه</div>
     <div class="loader-description">لطفاً شکیبا باشید؛ اطلاعات شما در حال بارگذاری است.</div>
@@ -1611,8 +1706,8 @@
 <div id="report-modal" class="modal-overlay hidden">
   <div class="modal-box">
     <div class="modal-header">
-      <h3>📊 <span id="report-modal-title">گزارش غیبت‌ها</span></h3>
-      <button class="modal-close" onclick="closeReportModal()">✕</button>
+      <h3><span class="icon-slot" data-ui-icon="report"></span><span id="report-modal-title">گزارش غیبت‌ها</span></h3>
+      <button class="modal-close" onclick="closeReportModal()"><span class="icon-slot" data-ui-icon="close"></span></button>
     </div>
     <div class="modal-body" id="report-modal-body"></div>
   </div>
@@ -1621,7 +1716,7 @@
 <div class="app-wrapper">
   
   <header class="app-header">
-    <h1>🍽️ سامانه هوشمند رزرو ماهانه غذا</h1>
+    <h1><img class="app-header-meal-art" src="./food-header-3d.png" alt="" width="40" height="40" aria-hidden="true" decoding="async"> سامانه هوشمند رزرو ماهانه غذا</h1>
     <p>رزرواسیون یک‌ماهه، محاسبه مبالغ و مدیریت هوشمند انصراف</p>
   </header>
 
@@ -1676,20 +1771,35 @@
         inputmode="numeric"
         enterkeyhint="go"
         autocomplete="off"
+        oninput="hideAdminPasswordPrompt()"
         onkeydown="if (event.key === 'Enter') login()"
       >
     </div>
 
     <p class="login-field-help">می‌توانید شماره پرونده را با ارقام فارسی یا انگلیسی وارد کنید.</p>
 
+    <div id="admin-password-group" class="hidden">
+      <label for="admin-password-input" class="login-field-label">رمز مدیر سامانه</label>
+      <div class="login-input-wrap">
+        <input
+          type="password"
+          id="admin-password-input"
+          placeholder="فقط مدیر سامانه وارد کند"
+          autocomplete="current-password"
+          onkeydown="if (event.key === 'Enter') login()"
+        >
+      </div>
+      <p id="admin-password-help" class="login-field-help">رمز فقط برای مدیر سامانه لازم است.</p>
+    </div>
+
     <button type="button" onclick="login()" class="login-submit">
       <span>ورود به سامانه</span>
-      <span class="login-submit-arrow" aria-hidden="true">←</span>
+      <span class="login-submit-arrow icon-slot" data-ui-icon="arrowLeft" aria-hidden="true"></span>
     </button>
   </div>
 
   <div class="login-footer">
-    <span aria-hidden="true">✦</span>
+    <span class="icon-slot" data-ui-icon="sparkle" aria-hidden="true"></span>
     <span>سامانه ثبت‌نام و مدیریت وعده‌های غذایی</span>
   </div>
 </div>
@@ -1713,8 +1823,8 @@
               <div id="user-name-display" class="user-profile-name"></div>
 
               <div class="user-profile-meta">
-                <span class="user-profile-chip">🔐 حساب کاربری فعال</span>
-                <span class="user-profile-chip">🍽️ رزرو غذای ماهانه</span>
+                <span class="user-profile-chip"><span class="icon-slot" data-ui-icon="lock"></span> حساب کاربری فعال</span>
+                <span class="user-profile-chip"><span class="icon-slot" data-ui-icon="food"></span> رزرو غذای ماهانه</span>
               </div>
             </div>
           </div>
@@ -1724,7 +1834,7 @@
                   class="user-logout-btn"
                   title="خروج از حساب کاربری"
                   aria-label="خروج از حساب کاربری">
-            ↪
+            <span class="icon-slot" data-ui-icon="logout"></span>
           </button>
         </div>
 
@@ -1749,7 +1859,7 @@
         <article class="dashboard-stat-card stat-cost">
           <div class="stat-card-head">
             <span class="stat-card-label">هزینه کل دوره</span>
-            <span class="stat-card-icon">💳</span>
+            <span class="stat-card-icon" data-ui-icon="card"></span>
           </div>
 
           <div id="user-cost-display" class="stat-card-value">
@@ -1764,7 +1874,7 @@
         <article class="dashboard-stat-card stat-penalty">
           <div class="stat-card-head">
             <span class="stat-card-label">نمره منفی</span>
-            <span class="stat-card-icon">⚠️</span>
+            <span class="stat-card-icon" data-ui-icon="warning"></span>
           </div>
 
           <div class="stat-card-value">
@@ -1780,7 +1890,7 @@
         <article class="dashboard-stat-card stat-lunch">
           <div class="stat-card-head">
             <span class="stat-card-label">غیبت ناهار</span>
-            <span class="stat-card-icon">🍽️</span>
+            <span class="stat-card-icon" data-ui-icon="food"></span>
           </div>
 
           <div class="stat-card-value">
@@ -1800,7 +1910,7 @@
         <article class="dashboard-stat-card stat-breakfast">
           <div class="stat-card-head">
             <span class="stat-card-label">غیبت صبحانه</span>
-            <span class="stat-card-icon">🌅</span>
+            <span class="stat-card-icon" data-ui-icon="sunrise"></span>
           </div>
 
           <div class="stat-card-value">
@@ -1823,7 +1933,7 @@
       <div id="banned-msg"
            class="dashboard-banned-state"
            style="display:none;">
-        <div class="dashboard-state-icon">🚫</div>
+        <div class="dashboard-state-icon" data-ui-icon="ban"></div>
 
         <h3 class="dashboard-state-title">
           حساب کاربری شما محدود شده است
@@ -1845,7 +1955,7 @@
              class="dashboard-closed-state"
              style="display:none;">
 
-          <div class="dashboard-state-icon">🔒</div>
+          <div class="dashboard-state-icon" data-ui-icon="lock"></div>
 
           <h3 class="dashboard-state-title">
             مهلت ثبت‌نام این دوره پایان یافته است
@@ -1878,20 +1988,20 @@
               </p>
             </div>
 
-            <span style="font-size:1.55rem;">🗓️</span>
+            <span class="icon-slot" data-ui-icon="calendar"></span>
           </div>
 
           <div class="modern-action-bar">
             <button type="button"
                     class="modern-action-button select-all"
                     onclick="toggleSelectAllMeals(true)">
-              ✨ انتخاب همه وعده‌ها
+              <span class="icon-slot" data-ui-icon="sparkle"></span> انتخاب همه وعده‌ها
             </button>
 
             <button type="button"
                     class="modern-action-button clear-all"
                     onclick="toggleSelectAllMeals(false)">
-              ✕ پاک‌کردن انتخاب‌ها
+              <span class="icon-slot" data-ui-icon="close"></span> پاک‌کردن انتخاب‌ها
             </button>
           </div>
 
@@ -1917,7 +2027,7 @@
 
           <div class="dashboard-search-box">
             <label for="reservation-date-search">
-              🔍 جست‌وجوی سریع براساس تاریخ شمسی
+              <span class="icon-slot" data-ui-icon="search"></span> جست‌وجوی سریع براساس تاریخ شمسی
             </label>
 
             <div class="dashboard-search-row">
@@ -1951,7 +2061,7 @@
           <button type="button"
                   onclick="submitReservation()"
                   class="dashboard-primary-action">
-            <span>✓ تأیید و ثبت نهایی رزرو ماهانه</span>
+            <span><span class="icon-slot" data-ui-icon="check"></span> تأیید و ثبت نهایی رزرو ماهانه</span>
           </button>
 
         </section>
@@ -1961,7 +2071,7 @@
                  class="dashboard-main-panel hidden">
 
           <div class="dashboard-reserved-hero">
-            <div class="dashboard-reserved-icon">✓</div>
+            <div class="dashboard-reserved-icon" data-ui-icon="check"></div>
 
             <div style="flex:1; min-width:0;">
               <h3 class="dashboard-reserved-title">
@@ -1980,7 +2090,7 @@
           </div>
 
           <div class="dashboard-security-note">
-            <span>⏱️</span>
+            <span class="icon-slot" data-ui-icon="clock"></span>
 
             <div>
               <strong>قانون تغییر رزرو:</strong>
@@ -1992,7 +2102,7 @@
 
           <div class="dashboard-search-box">
             <label for="reserved-date-search">
-              🔍 جست‌وجوی وعده براساس تاریخ شمسی
+              <span class="icon-slot" data-ui-icon="search"></span> جست‌وجوی وعده براساس تاریخ شمسی
             </label>
 
             <div class="dashboard-search-row">
@@ -2044,7 +2154,7 @@
       <div class="card">
         <div class="user-badge">
           <div>
-            <div>👑 <strong>پنل مدیریت سامانه</strong></div>
+            <div><span class="icon-slot" data-ui-icon="crown"></span> <strong>پنل مدیریت سامانه</strong></div>
             <div style="font-size: 0.82rem; color: var(--text-muted);"><span id="admin-name-display"></span></div>
           </div>
           <button onclick="logout()" class="btn-danger">خروج</button>
@@ -2052,7 +2162,7 @@
 
         <!-- کلید بستن / باز کردن فرم ثبت‌نام -->
         <div class="card-sub" style="background: #f8fafc; border-color: #cbd5e1;">
-          <h3 style="color: #334155; margin-bottom: 6px;">🔒 وضعیت دسترسی و ثبت‌نام فرم</h3>
+          <h3 style="color: #334155; margin-bottom: 6px;"><span class="icon-slot" data-ui-icon="lock"></span> وضعیت دسترسی و ثبت‌نام فرم</h3>
           <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
             وضعیت فعلی فرم: <strong id="admin-form-status-text" style="color: var(--primary);">در حال بررسی...</strong>
           </p>
@@ -2063,7 +2173,7 @@
 
         <!-- گزارش مالی و دریافت مبالغ کاربران -->
         <div class="card-sub" style="border-color: #a7f3d0; background: #f0fdf4;">
-          <h3 style="color: #065f46;">💰 گزارش مبالغ نهایی کاربران</h3>
+          <h3 style="color: #065f46;"><span class="icon-slot" data-ui-icon="wallet"></span> گزارش مبالغ نهایی کاربران</h3>
           <p style="font-size: 0.8rem; color: #166534; margin-bottom: 10px;">
             مجموع کل درآمدهای دوره فعلی: <strong id="admin-total-income">0 تومان</strong>
           </p>
@@ -2081,16 +2191,16 @@
             </table>
           </div>
           <div style="display:flex; gap:8px; margin-top:8px;">
-            <button onclick="loadFinancialReport()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;">🔄 بروزرسانی جدول مالی</button>
-            <button onclick="downloadFinancialCsv()" class="btn-success" style="font-size: 0.82rem; padding: 8px;">📥 خروجی CSV مبالغ کاربران</button>
+            <button onclick="loadFinancialReport()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="refresh"></span> بروزرسانی جدول مالی</button>
+            <button onclick="downloadFinancialCsv()" class="btn-success" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="download"></span> خروجی CSV مبالغ کاربران</button>
           </div>
         </div>
 
         <!-- کاربران مسدود -->
         <div class="card-sub" style="border-color: #fca5a5; background: #fffaf0;">
-          <h3 style="color: #c2410c;">🚫 کاربران مسدود شده</h3>
+          <h3 style="color: #c2410c;"><span class="icon-slot" data-ui-icon="ban"></span> کاربران مسدود شده</h3>
           <p style="font-size: 0.75rem; color: #92400e; margin-bottom: 8px;">
-            📌 ملاک مسدودی: ۲ غیبت در وعده‌های ناهار یا ۴ غیبت در وعده‌های صبحانه (وعده شام معاف است).
+            <span class="icon-slot" data-ui-icon="pin"></span> ملاک مسدودی: ۲ غیبت در وعده‌های ناهار یا ۴ غیبت در وعده‌های صبحانه (وعده شام معاف است).
           </p>
           <div class="table-container" style="max-height: 220px;">
             <table class="mobile-table">
@@ -2105,12 +2215,12 @@
               <tbody id="banned-users-list"></tbody>
             </table>
           </div>
-          <button onclick="loadBannedUsers()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;">🔄 بروزرسانی مسدودی‌ها</button>
+          <button onclick="loadBannedUsers()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="refresh"></span> بروزرسانی مسدودی‌ها</button>
         </div>
 
         <!-- حضور و غیاب -->
         <div class="card-sub">
-          <h3 style="color: var(--primary);">📋 ثبت حضور و غیاب (CSV)</h3>
+          <h3 style="color: var(--primary);"><span class="icon-slot" data-ui-icon="clipboard"></span> ثبت حضور و غیاب (CSV)</h3>
           <label>انتخاب روز دوره ماهانه:</label>
           <select id="csv-day-select" onchange="updateCsvMeals()"></select>
 
@@ -2124,7 +2234,7 @@
 
         <!-- خروجی CSV جزئیات رزروها -->
         <div class="card-sub">
-          <h3 style="color: #ea580c;">📊 دریافت خروجی ریز رزروها</h3>
+          <h3 style="color: #ea580c;"><span class="icon-slot" data-ui-icon="chart"></span> دریافت خروجی ریز رزروها</h3>
           <label>فیلتر روز:</label>
           <select id="export-day-select"><option value="all">-- تمام روزهای ماه --</option></select>
 
@@ -2135,7 +2245,7 @@
 
         <!-- تنظیم ماه جدید و مبالغ وعده‌ها -->
         <div class="card-sub">
-          <h3 style="color: #059669;">⚙️ تعریف و انتشار ماه جدید و قیمت‌ها</h3>
+          <h3 style="color: #059669;"><span class="icon-slot" data-ui-icon="settings"></span> تعریف و انتشار ماه جدید و قیمت‌ها</h3>
           <label>عنوان دوره ماهانه:</label>
           <input type="text" id="cfg-title" value="دوره یک‌ماهه اردیبهشت">
 
@@ -2149,7 +2259,7 @@
           </select>
 
           <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-            <label style="color:#3730a3; margin-bottom:6px;">💵 تعیین قیمت هر وعده (تومان):</label>
+            <label style="color:#3730a3; margin-bottom:6px;"><span class="icon-slot" data-ui-icon="coins"></span> تعیین قیمت هر وعده (تومان):</label>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
               <div style="flex:1; min-width: 100px;">
                 <span style="font-size:0.75rem; color:#475569;">صبحانه:</span>
@@ -2188,20 +2298,117 @@
   const BAN_THRESHOLD_BREAKFAST = 4;  // ۴ غیبت صبحانه (شام معاف)
 
   let currentUser = null;
+  let sessionToken = "";
+  let lastSeenSnapshot = null;
   let currentConfig = null;
   let scheduleData = {};
   let userCurrentReservations = [];
   let currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
   let cachedFinancialData = [];
 
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>\"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function csvCell(value) {
+    let text = String(value ?? "");
+    if (/^[\s\u0000-\u001f\u200B-\u200D\uFEFF]*[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  function expireClientSession() {
+    currentUser = null;
+    sessionToken = "";
+    lastSeenSnapshot = null;
+    userCurrentReservations = [];
+    cachedFinancialData = [];
+    currentConfig = null;
+    scheduleData = {};
+    currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
+    document.getElementById('user-section').classList.add('hidden');
+    document.getElementById('admin-section').classList.add('hidden');
+    document.getElementById('login-section').classList.remove('hidden');
+    document.getElementById('license-input').value = "";
+    document.getElementById('admin-password-input').value = "";
+    document.getElementById('admin-password-group').classList.add('hidden');
+  }
+
+  function hideAdminPasswordPrompt() {
+    document.getElementById('admin-password-input').value = "";
+    document.getElementById('admin-password-group').classList.add('hidden');
+  }
+
+  async function apiFetch(url, options) {
+    const requestOptions = { ...options };
+    if (url === SCRIPT_URL && String(requestOptions.method || "GET").toUpperCase() === "POST") {
+      let payload = {};
+      try { payload = JSON.parse(requestOptions.body || "{}"); } catch (e) {}
+      payload.sessionToken = sessionToken;
+      requestOptions.body = JSON.stringify(payload);
+    }
+    const response = await fetch(url, requestOptions);
+    let responseData = null;
+    try { responseData = await response.clone().json(); } catch (e) {}
+    if (responseData && responseData.code === "AUTH_REQUIRED" && currentUser) {
+      expireClientSession();
+      alert(responseData.message || "نشست شما منقضی شده است؛ دوباره وارد شوید.");
+    }
+    return response;
+  }
+
+  const UI_ICON_PATHS = Object.freeze({
+    food: '<circle cx="14" cy="12" r="7.7"/><circle cx="14" cy="12" r="4.7"/><circle class="icon-accent-strong" cx="14" cy="12" r="1.1"/><path d="M3.5 3v5.2m-2-5.2v3.4m4-3.4v3.4M1.5 6.4c0 2.1.8 3.2 2 3.2s2-.9 2-3.2M3.5 9.6V21"/>',
+    report: '<path d="M5 3.5h9l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V3.5Z"/><path d="M14 3.5v5h5M8 17v-3m4 3v-6m4 6v-4"/><path class="icon-accent" d="M7.2 18h2v1h-2zm4-6h2v7h-2zm4 2h2v5h-2z"/>',
+    lock: '<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15.2v2.4"/><circle class="icon-accent-strong" cx="12" cy="14.3" r="1.3"/>',
+    unlock: '<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 8.3-2.4M12 15.2v2.4"/><circle class="icon-accent-strong" cx="12" cy="14.3" r="1.3"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M7 14.5h4"/><rect class="icon-accent" x="15.2" y="12.5" width="3.3" height="3.3" rx=".8"/>',
+    warning: '<path class="icon-accent" d="m10.4 4.8-7 12.1a2 2 0 0 0 1.7 3h13.8a2 2 0 0 0 1.7-3l-7-12.1a1.9 1.9 0 0 0-3.2 0Z"/><path d="m10.4 4.8-7 12.1a2 2 0 0 0 1.7 3h13.8a2 2 0 0 0 1.7-3l-7-12.1a1.9 1.9 0 0 0-3.2 0ZM12 9v4m0 3h.01"/>',
+    sunrise: '<path class="icon-accent" d="M7 17a5 5 0 0 1 10 0H7Z"/><path d="M3 18.5h18M5 15a7 7 0 0 1 14 0M12 3v3m-8 1 2 2m14-2-2 2M3 11h3m12 0h3"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+    calendar: '<rect x="3.5" y="5.5" width="17" height="15.5" rx="2.5"/><path class="icon-accent" d="M6 9h12v3H6z"/><path d="M7.5 3v5M16.5 3v5M3.5 9.5h17M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/>',
+    sparkle: '<path class="icon-accent" d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.7 4.7"/><circle class="icon-accent-strong" cx="10.5" cy="10.5" r="2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><circle class="icon-accent-strong" cx="12" cy="12" r="1.15"/>',
+    crown: '<path class="icon-accent" d="m3.5 8 4.7 3.5L12 5l3.8 6.5L20.5 8l-1.8 10H5.3L3.5 8Z"/><path d="m3.5 8 4.7 3.5L12 5l3.8 6.5L20.5 8l-1.8 10H5.3L3.5 8ZM6 21h12M5.8 15.5h12.4"/>',
+    wallet: '<path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h11M3 8.5h16M15.5 14h5.3"/><circle class="icon-accent-strong" cx="16" cy="14" r="1"/>',
+    refresh: '<path d="M20 7v5h-5M4 17v-5h5M5.7 9a7 7 0 0 1 11.8-2L20 12M4 12l2.5 5a7 7 0 0 0 11.8-2"/><path class="icon-accent" d="M7.1 7.3A6 6 0 0 1 16.2 6l1.3 1.1-2.2 2.2-1.1-1.1a3 3 0 0 0-4.4 0L7.1 7.3Zm9.8 9.4a6 6 0 0 1-9.1 1.3l-1.3-1.1 2.2-2.2 1.1 1.1a3 3 0 0 0 4.4 0l2.7.9Z"/>',
+    download: '<path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/><path class="icon-accent" d="M5 18h14v1H5z"/>',
+    pin: '<path class="icon-accent" d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
+    clipboard: '<rect x="5" y="4.5" width="14" height="17" rx="2.2"/><path d="M9 4.5v-1h6v1M8.5 11h7M8.5 15h7M8.5 19h3.5"/><path class="icon-accent-strong" d="m14 18 1.2 1.2 2.8-3"/>',
+    chart: '<path d="M4 20V5m0 15h17"/><path class="icon-accent" d="M7.5 16h2v4h-2zm4.5-7h2v11h-2zm4.5 3h2v8h-2z"/><path d="M8.5 16v4m4.5-11v11m4.5-8v8"/>',
+    settings: '<path d="M12 3.2v2m0 13.6v2M3.2 12h2m13.6 0h2M5.8 5.8l1.4 1.4m9.6 9.6 1.4 1.4m0-12.4-1.4 1.4m-9.6 9.6-1.4 1.4"/><circle cx="12" cy="12" r="7"/><circle class="icon-accent" cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="2.2"/>',
+    coins: '<ellipse cx="8.5" cy="6" rx="5.5" ry="2.7"/><path d="M3 6v9c0 1.5 2.5 2.7 5.5 2.7 1.2 0 2.2-.2 3.1-.5M3 10.5c0 1.5 2.5 2.7 5.5 2.7 1.1 0 2.1-.2 3-.5"/><ellipse class="icon-accent" cx="16.5" cy="15" rx="4.5" ry="2.3"/><path d="M12 15v4c0 1.3 2 2.3 4.5 2.3S21 20.3 21 19v-4m-9 4c0 1.3 2 2.3 4.5 2.3"/>',
+    check: '<circle class="icon-accent" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="9"/><path d="m7.8 12.1 2.8 2.8 5.8-6"/>',
+    close: '<path d="m6.5 6.5 11 11m0-11-11 11"/>',
+    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+    moon: '<path class="icon-accent" d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>',
+    logout: '<path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9"/><path class="icon-accent" d="M4.5 7.5A1.5 1.5 0 0 1 6 6h2v12H6a1.5 1.5 0 0 1-1.5-1.5v-9Z"/>',
+    arrowLeft: '<path d="M19 12H5m7 7-7-7 7-7"/><path class="icon-accent-strong" d="m5 12 7-7v14l-7-7Z"/>'
+  });
+
+  function uiIcon(name) {
+    const paths = UI_ICON_PATHS[name];
+    if (!paths) return '';
+    return `<svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  }
+
+  function renderIconSlots(root = document) {
+    root.querySelectorAll('[data-ui-icon]').forEach(slot => {
+      slot.innerHTML = uiIcon(slot.dataset.uiIcon);
+      slot.removeAttribute('data-ui-icon');
+    });
+  }
+
   function showLoading(show) {
     document.getElementById('loader').style.display = show ? 'flex' : 'none';
   }
 
   function isFormOpen() {
-    if (!currentConfig) return true;
+    if (!currentConfig) return false;
     const val = String(currentConfig.IsOpen).trim().toLowerCase();
-    return !(val === "false" || val === "0" || val === "no" || val === "بسته");
+    return val === "true" || val === "1";
   }
 
   function toEnglishDigits(value) {
@@ -2312,34 +2519,7 @@
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    const savedUser = localStorage.getItem('food_system_user');
-    if (savedUser) {
-      try {
-        currentUser = JSON.parse(savedUser);
-        // 📌 لایسنس ذخیره‌شده نرمال می‌شود تا با شماره پرونده تغییر‌یافته هماهنگ باشد
-        fetch(SCRIPT_URL, {
-          method: 'POST',
-          body: JSON.stringify({ action: 'login', license: normalizeLicense(currentUser.license) })
-        })
-        .then(res => res.json())
-        .then(data => {
-          if (data.success && data.user) {
-            currentUser = data.user;
-            localStorage.setItem('food_system_user', JSON.stringify(currentUser));
-            proceedAfterLogin();
-          } else {
-            // شماره پرونده دیگر معتبر نیست (تغییر کرده)؛ کاربر باید مجدد وارد شود
-            localStorage.removeItem('food_system_user');
-            currentUser = null;
-          }
-        })
-        .catch(() => {
-          proceedAfterLogin();
-        });
-      } catch (e) {
-        localStorage.removeItem('food_system_user');
-      }
-    }
+    localStorage.removeItem('food_system_user');
   });
 
   // 🔔 اعلان درون‌صفحه‌ای هنگام ورود: نمره منفی جدید، غیبت جدید و مسدود شدن
@@ -2350,56 +2530,70 @@
     const penalty = Number(currentUser.penalty) || 0;
     const isBanned = currentUser.banned === true;
 
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem('food_last_seen') || "null"); } catch (e) {}
+    const saved = lastSeenSnapshot;
 
     if (saved && normalizeLicense(saved.license) === normalizeLicense(currentUser.license)) {
       const sAbs = saved.absences || { breakfast: 0, lunch: 0, dinner: 0 };
       const msgs = [];
 
       if (penalty > (Number(saved.penalty) || 0)) {
-        msgs.push(`⛔ سرورم، ${penalty - Number(saved.penalty)} نمره منفی جدید برای شما ثبت شد.\nمجموع نمره منفی فعلی: ${penalty}`);
+        msgs.push(`سرورم، ${penalty - Number(saved.penalty)} نمره منفی جدید برای شما ثبت شد.\nمجموع نمره منفی فعلی: ${penalty}`);
       }
       if (abs.lunch > (Number(sAbs.lunch) || 0)) {
-        msgs.push(`🍽️ یک غیبت ناهار جدید برای شما ثبت شد.\nتعداد غیبت ناهار فعلی: ${abs.lunch} (نصاب مسدودی: ${BAN_THRESHOLD_LUNCH})`);
+        msgs.push(`یک غیبت ناهار جدید برای شما ثبت شد.\nتعداد غیبت ناهار فعلی: ${abs.lunch} (نصاب مسدودی: ${BAN_THRESHOLD_LUNCH})`);
       }
       if (abs.breakfast > (Number(sAbs.breakfast) || 0)) {
-        msgs.push(`🌅 یک غیبت صبحانه جدید برای شما ثبت شد.\nتعداد غیبت صبحانه فعلی: ${abs.breakfast} (نصاب مسدودی: ${BAN_THRESHOLD_BREAKFAST})`);
+        msgs.push(`یک غیبت صبحانه جدید برای شما ثبت شد.\nتعداد غیبت صبحانه فعلی: ${abs.breakfast} (نصاب مسدودی: ${BAN_THRESHOLD_BREAKFAST})`);
       }
       if (isBanned && !saved.banned) {
-        msgs.push("🚫 سرورم، حساب شما به دلیل رسیدن به نصاب غیبت‌ها مسدود شده است. جهت فعال‌سازی به مدیریت سامانه مراجعه فرمایید.");
+        msgs.push("سرورم، حساب شما به دلیل رسیدن به نصاب غیبت‌ها مسدود شده است. جهت فعال‌سازی به مدیریت سامانه مراجعه فرمایید.");
       }
 
       if (msgs.length > 0) {
-        setTimeout(() => alert("🔔 اعلان سامانه:\n\n" + msgs.join("\n\n—————————\n\n")), 400);
+        setTimeout(() => alert("اعلان سامانه:\n\n" + msgs.join("\n\n—————————\n\n")), 400);
       }
     }
 
-    localStorage.setItem('food_last_seen', JSON.stringify({
+    lastSeenSnapshot = {
       license: normalizeLicense(currentUser.license),
       penalty: penalty,
       absences: abs,
       banned: isBanned
-    }));
+    };
   }
 
   async function login() {
     // 📌 نرمال‌سازی ورودی: ارقام فارسی/عربی به انگلیسی و حذف صفرهای ابتدایی
     const license = normalizeLicense(document.getElementById('license-input').value);
     if (!license) return alert("سرورم، لطفاً شماره پرونده را وارد نمایید!");
+    const adminPassword = document.getElementById('admin-password-input').value;
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      // تنظیمات عمومی مستقل از ورود است؛ هم‌زمان گرفتن آن زمان انتظار پس از ورود را کم می‌کند.
+      const configPromise = loadConfig().then(() => null, error => error);
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
-        body: JSON.stringify({ action: "login", license: license })
+        body: JSON.stringify({ action: "login", license: license, adminPassword: adminPassword })
       });
       const data = await res.json();
 
+      if (data.code === "ADMIN_PASSWORD_REQUIRED") {
+        document.getElementById('admin-password-help').innerText = "حساب مدیر شناسایی شد؛ رمز مدیر را وارد کنید.";
+        document.getElementById('admin-password-group').classList.remove('hidden');
+        document.getElementById('admin-password-input').focus();
+        return;
+      }
+
       if (data.success) {
+        const configError = await configPromise;
+        if (configError) throw configError;
+        const newSessionToken = String(data.sessionToken || "");
+        if (!newSessionToken || !data.user) throw new Error("نشست امن از سرور دریافت نشد.");
+        sessionToken = newSessionToken;
         currentUser = data.user;
-        // 📌 لایسنس نرمال‌شده سرور ذخیره می‌شود تا در همه‌ی درخواست‌ها یکسان باشد
-        localStorage.setItem('food_system_user', JSON.stringify(currentUser));
+        document.getElementById('admin-password-input').value = "";
+        document.getElementById('admin-password-group').classList.add('hidden');
         await proceedAfterLogin();
       } else {
         alert(data.message);
@@ -2407,6 +2601,7 @@
     } catch (err) {
       alert("خطا در ورود: " + err);
     } finally {
+      document.getElementById('admin-password-input').value = "";
       showLoading(false);
     }
   }
@@ -2414,7 +2609,6 @@
   async function proceedAfterLogin() {
     showLoading(true);
     try {
-      await loadConfig();
       document.getElementById('login-section').classList.add('hidden');
 
       // 🔔 نمایش اعلان‌های جدید (نمره منفی / غیبت / مسدودی) به کاربر عادی
@@ -2435,22 +2629,31 @@
   async function loadConfig() {
     const res = await fetch(SCRIPT_URL + "?action=getConfig");
     const data = await res.json();
-    if (data.success) {
+    if (data.success && data.config && typeof data.config === "object") {
       currentConfig = data.config;
+      currentConfig.FormTitle = String(currentConfig.FormTitle || "دوره ماهانه").slice(0, 120);
       if (currentConfig.StartDate) {
         const m = String(currentConfig.StartDate).match(/\d{4}-\d{2}-\d{2}/);
         if (m) currentConfig.StartDate = m[0];
       }
       try {
-        scheduleData = JSON.parse(currentConfig.Schedule);
+        const parsedSchedule = JSON.parse(currentConfig.Schedule || "{}");
+        scheduleData = parsedSchedule && typeof parsedSchedule === "object" && !Array.isArray(parsedSchedule) ? parsedSchedule : {};
       } catch (e) {
         scheduleData = {};
       }
       try {
-        currentPrices = JSON.parse(currentConfig.Prices || "{}");
+        const parsedPrices = JSON.parse(currentConfig.Prices || "{}");
+        currentPrices = {};
+        ALL_MEALS.forEach(meal => {
+          const amount = Number(parsedPrices && parsedPrices[meal]);
+          currentPrices[meal] = Number.isFinite(amount) && amount >= 0 && amount <= 1000000000 ? amount : 0;
+        });
       } catch (e) {
         currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
       }
+    } else {
+      throw new Error("تنظیمات سامانه دریافت نشد.");
     }
   }
   async function initUserPanel() {
@@ -2573,7 +2776,7 @@
     showLoading(true);
 
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
 
         body: JSON.stringify({
@@ -2722,7 +2925,7 @@
 
     for (let dayNum = 1; dayNum <= TOTAL_MONTH_DAYS; dayNum++) {
       const dayKey = "روز " + dayNum;
-      const availableMeals = scheduleData[dayKey] || [];
+      const availableMeals = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
       const shamsiLabel = getDayShamsiInfo(dayNum);
 
       if (availableMeals.length > 0) {
@@ -2808,12 +3011,24 @@
   function renderUserReservationsTable() {
     const tbody = document.getElementById('user-meals-list');
     tbody.innerHTML = "";
+    if (!tbody.dataset.actionsBound) {
+      tbody.dataset.actionsBound = "true";
+      tbody.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        if (button.dataset.action === "cancel") {
+          cancelUserMeal(button.dataset.reservationId, button.dataset.day, button.dataset.meal);
+        } else if (button.dataset.action === "book") {
+          bookSingleMeal(button.dataset.day, button.dataset.meal, Number(button.dataset.price) || 0);
+        }
+      });
+    }
 
     const nowTehran = getTehranNowUTC();
 
     for (let dayNum = 1; dayNum <= TOTAL_MONTH_DAYS; dayNum++) {
       const dayKey = "روز " + dayNum;
-      const availableMeals = scheduleData[dayKey] || [];
+      const availableMeals = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
       if (availableMeals.length === 0) continue;
 
       const shamsiTag = getDayShamsiInfo(dayNum);
@@ -2830,12 +3045,12 @@
 
         if (bookedItem) {
           statusCellHtml = `
-            <span class="status-pill status-open">✅ رزرو شده</span>
+            <span class="status-pill status-open">${uiIcon('check')} رزرو شده</span>
             <div style="font-size:0.75rem; color:#15803d; font-weight:700; margin-top:2px;">${formatMoney(mealPrice)} ت</div>
           `;
           
           if (isBeforeDeadline) {
-            actionCellHtml = `<button class="btn-cancel-meal" onclick="cancelUserMeal('${bookedItem.id}', '${dayKey}', '${meal}')">❌ انصراف</button>`;
+            actionCellHtml = `<button class="btn-cancel-meal" data-action="cancel" data-reservation-id="${escapeHtml(bookedItem.id)}" data-day="${escapeHtml(dayKey)}" data-meal="${escapeHtml(meal)}">${uiIcon('close')} انصراف</button>`;
           } else {
             actionCellHtml = `<span style="font-size:0.75rem; color:#94a3b8; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px; display:inline-block;">مهلت تمام شده</span>`;
           }
@@ -2846,19 +3061,19 @@
           `;
 
           if (isBeforeDeadline) {
-            actionCellHtml = `<button class="btn-book-meal" onclick="bookSingleMeal('${dayKey}', '${meal}', ${mealPrice})">➕ ثبت‌نام</button>`;
+            actionCellHtml = `<button class="btn-book-meal" data-action="book" data-day="${escapeHtml(dayKey)}" data-meal="${escapeHtml(meal)}" data-price="${Number(mealPrice) || 0}">${uiIcon('plus')} ثبت‌نام</button>`;
           } else {
             actionCellHtml = `<span style="font-size:0.75rem; color:#94a3b8; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px; display:inline-block;">مهلت تمام شده</span>`;
           }
         }
 
         const row = `
-          <tr data-day-name="${dayKey}">
+          <tr data-day-name="${escapeHtml(dayKey)}">
             <td style="text-align: right; padding: 8px;">
-              <strong>${dayKey}</strong>
-              <span style="font-size:0.74rem; color:#64748b; font-weight:500; display:block; margin-top:2px;">(${shamsiTag})</span>
+              <strong>${escapeHtml(dayKey)}</strong>
+              <span style="font-size:0.74rem; color:#64748b; font-weight:500; display:block; margin-top:2px;">(${escapeHtml(shamsiTag)})</span>
             </td>
-            <td><strong>${meal}</strong></td>
+            <td><strong>${escapeHtml(meal)}</strong></td>
             <td>${statusCellHtml}</td>
             <td>${actionCellHtml}</td>
           </tr>
@@ -2874,7 +3089,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "cancelMeal",
@@ -2906,7 +3121,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "reserveSingleMeal",
@@ -3037,7 +3252,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "submitReservation",
@@ -3056,7 +3271,6 @@
         if (data.message && (data.message.includes("مسدود") || data.message.includes("نمره منفی"))) {
           currentUser.banned = true;
           currentUser.penalty = Math.max(Number(currentUser.penalty) || 0, 7);
-          localStorage.setItem('food_system_user', JSON.stringify(currentUser));
           await initUserPanel();
         }
       }
@@ -3098,15 +3312,15 @@
     const btn = document.getElementById('toggle-form-status-btn');
 
     if (open) {
-      txt.innerText = "🟢 باز است (کاربران می‌توانند رزرو کنند)";
+      txt.innerHTML = `${uiIcon('check')} باز است (کاربران می‌توانند رزرو کنند)`;
       txt.style.color = "#059669";
-      btn.innerText = "🔒 بستن فرم ثبت‌نام";
+      btn.innerHTML = `${uiIcon('lock')} بستن فرم ثبت‌نام`;
       btn.className = "btn-danger";
       btn.style.width = "100%";
     } else {
-      txt.innerText = "🔒 بسته است (مهلت ثبت‌نام تمام شده)";
+      txt.innerHTML = `${uiIcon('lock')} بسته است (مهلت ثبت‌نام تمام شده)`;
       txt.style.color = "#dc2626";
-      btn.innerText = "🔓 بازگشایی مجدد فرم ثبت‌نام";
+      btn.innerHTML = `${uiIcon('unlock')} بازگشایی مجدد فرم ثبت‌نام`;
       btn.className = "btn-success";
       btn.style.width = "100%";
     }
@@ -3123,7 +3337,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "setFormStatus",
@@ -3149,7 +3363,7 @@
     tbody.innerHTML = '<tr><td colspan="4">در حال محاسبه و بارگذاری مبالغ...</td></tr>';
     
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "getFinancialReport",
@@ -3166,9 +3380,9 @@
           grandTotal += Number(u.totalAmount) || 0;
           tbody.innerHTML += `
             <tr>
-              <td><strong>${u.name}</strong></td>
-              <td><small style="color:#64748b;">${u.license}</small></td>
-              <td><span class="status-pill status-open">${u.mealCount} وعده</span></td>
+              <td><strong>${escapeHtml(u.name)}</strong></td>
+              <td><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
+              <td><span class="status-pill status-open">${Number(u.mealCount) || 0} وعده</span></td>
               <td><strong style="color:#15803d;">${formatMoney(u.totalAmount)}</strong></td>
             </tr>
           `;
@@ -3194,10 +3408,11 @@
 
     cachedFinancialData.forEach((u, idx) => {
       grandTotal += Number(u.totalAmount) || 0;
-      csvContent += `${idx + 1},"${u.name}","${u.license}",${u.mealCount},${u.totalAmount},"${currentConfig.FormTitle}"\n`;
+      csvContent += [idx + 1, csvCell(u.name), csvCell(u.license), Number(u.mealCount) || 0,
+        Number(u.totalAmount) || 0, csvCell(currentConfig.FormTitle)].join(",") + "\n";
     });
 
-    csvContent += `\n,"مجموع کل درآمد دوره",,,${grandTotal},"${currentConfig.FormTitle}"\n`;
+    csvContent += ["", csvCell("مجموع کل درآمد دوره"), "", "", grandTotal, csvCell(currentConfig.FormTitle)].join(",") + "\n";
 
     const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -3207,6 +3422,7 @@
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function renderAdminScheduleBuilder() {
@@ -3220,7 +3436,7 @@
 
     for (let d = 1; d <= TOTAL_MONTH_DAYS; d++) {
       const dayKey = "روز " + d;
-      const activeForDay = scheduleData[dayKey] || ["صبحانه", "ناهار", "شام"];
+      const activeForDay = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
       const shamsiLabel = getDayShamsiInfo(d);
 
       let dHtml = `<div class="day-config-row">
@@ -3245,9 +3461,18 @@
   async function loadBannedUsers() {
     const tbody = document.getElementById('banned-users-list');
     tbody.innerHTML = '<tr><td colspan="4">در حال بارگذاری...</td></tr>';
+    if (!tbody.dataset.actionsBound) {
+      tbody.dataset.actionsBound = "true";
+      tbody.addEventListener('click', event => {
+        const button = event.target.closest('button[data-admin-action]');
+        if (!button) return;
+        if (button.dataset.adminAction === "report") showUserReport(button.dataset.license, button.dataset.name);
+        if (button.dataset.adminAction === "unban") unbanUser(button.dataset.license, button.dataset.name);
+      });
+    }
     
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({ action: "getBannedUsers" })
       });
@@ -3258,24 +3483,24 @@
         data.users.forEach(u => {
           tbody.innerHTML += `
             <tr>
-              <td><strong>${u.name}</strong><br><small style="color:#64748b;">${u.license}</small></td>
-              <td><span class="penalty-pill penalty-danger">${u.penalty}</span></td>
+              <td><strong>${escapeHtml(u.name)}</strong><br><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
+              <td><span class="penalty-pill penalty-danger">${Number(u.penalty) || 0}</span></td>
               <td style="font-size:0.78rem;">
-                🍽️ ${u.lunchAbsences}<br>🌅 ${u.breakfastAbsences}
+                ${uiIcon('food')} ${Number(u.lunchAbsences) || 0}<br>${uiIcon('sunrise')} ${Number(u.breakfastAbsences) || 0}
               </td>
               <td>
-                <button onclick="showUserReport('${u.license}', '${u.name}')" class="btn-report">
-                  📊 گزارش کامل
+                <button data-admin-action="report" data-license="${escapeHtml(u.license)}" data-name="${escapeHtml(u.name)}" class="btn-report">
+                  ${uiIcon('report')} گزارش کامل
                 </button>
-                <button onclick="unbanUser('${u.license}', '${u.name}')" class="btn-unban" style="margin-top:4px;">
-                  🔄 رفع مسدودی
+                <button data-admin-action="unban" data-license="${escapeHtml(u.license)}" data-name="${escapeHtml(u.name)}" class="btn-unban" style="margin-top:4px;">
+                  ${uiIcon('unlock')} رفع مسدودی
                 </button>
               </td>
             </tr>
           `;
         });
       } else {
-        tbody.innerHTML = '<tr><td colspan="4" style="color:#059669; font-weight:bold;">✨ هیچ کاربر مسدودی یافت نشد.</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#059669; font-weight:bold;">${uiIcon('sparkle')} هیچ کاربر مسدودی یافت نشد.</td></tr>`;
       }
     } catch (e) {
       tbody.innerHTML = '<tr><td colspan="4" style="color:red;">خطا در دریافت لیست!</td></tr>';
@@ -3297,7 +3522,7 @@
     modal.classList.remove('hidden');
 
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({ action: "getUserAbsenceReport", license: license })
       });
@@ -3312,16 +3537,16 @@
       const stats = data.stats || { breakfast: 0, lunch: 0, dinner: 0, total: 0 };
 
       if (records.length === 0) {
-        body.innerHTML = '<p style="text-align:center; color:#059669; font-weight:800;">✨ هیچ غیبتی برای این کاربر ثبت نشده است.</p>';
+        body.innerHTML = `<p style="text-align:center; color:#059669; font-weight:800;">${uiIcon('sparkle')} هیچ غیبتی برای این کاربر ثبت نشده است.</p>`;
         return;
       }
 
       let html = `
         <div class="absence-summary">
-          <span>🍽️ ناهار: <strong>${stats.lunch}</strong> (نصاب ۲)</span>
-          <span>🌅 صبحانه: <strong>${stats.breakfast}</strong> (نصاب ۴)</span>
-          <span>🌙 شام: <strong>${stats.dinner}</strong> (معاف)</span>
-          <span>⛔ مجموع: <strong>${stats.total}</strong></span>
+          <span>${uiIcon('food')} ناهار: <strong>${Number(stats.lunch) || 0}</strong> (نصاب ۲)</span>
+          <span>${uiIcon('sunrise')} صبحانه: <strong>${Number(stats.breakfast) || 0}</strong> (نصاب ۴)</span>
+          <span>${uiIcon('moon')} شام: <strong>${Number(stats.dinner) || 0}</strong> (معاف)</span>
+          <span>${uiIcon('chart')} مجموع: <strong>${Number(stats.total) || 0}</strong></span>
         </div>
         <div class="table-container" style="max-height: 320px;">
           <table class="mobile-table">
@@ -3347,10 +3572,10 @@
         html += `
           <tr>
             <td>${idx + 1}</td>
-            <td><strong>${r.day}</strong></td>
+            <td><strong>${escapeHtml(r.day)}</strong></td>
             <td><small>${shamsi}</small></td>
-            <td><strong>${r.meal}</strong></td>
-            <td><small style="color:#64748b;">${r.formTitle || "—"}</small></td>
+            <td><strong>${escapeHtml(r.meal)}</strong></td>
+            <td><small style="color:#64748b;">${escapeHtml(r.formTitle || "—")}</small></td>
           </tr>
         `;
       });
@@ -3367,7 +3592,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({ action: "unbanUser", license: license })
       });
@@ -3393,7 +3618,7 @@
     for (let d = 1; d <= TOTAL_MONTH_DAYS; d++) {
       const dayKey = "روز " + d;
       const shamsiLabel = getDayShamsiInfo(d);
-      if ((scheduleData[dayKey] || []).length > 0) {
+      if ((Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).some(meal => ALL_MEALS.includes(meal))) {
         csvDay.innerHTML += `<option value="${dayKey}">${dayKey} (${shamsiLabel})</option>`;
         expDay.innerHTML += `<option value="${dayKey}">${dayKey} (${shamsiLabel})</option>`;
       }
@@ -3410,7 +3635,7 @@
     const day = document.getElementById('csv-day-select').value;
     const csvMeal = document.getElementById('csv-meal-select');
     csvMeal.innerHTML = "";
-    const meals = scheduleData[day] || [];
+      const meals = (Array.isArray(scheduleData[day]) ? scheduleData[day] : []).filter(meal => ALL_MEALS.includes(meal));
     meals.forEach(m => {
       csvMeal.innerHTML += `<option value="${m}">${m}</option>`;
     });
@@ -3447,7 +3672,7 @@
 
     showLoading(true);
     try {
-      const response = await fetch(SCRIPT_URL, {
+      const response = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "saveConfig",
@@ -3500,7 +3725,7 @@
       if (confirm(`بررسی غایبین برای «${day} - ${meal}» انجام شود؟`)) {
         showLoading(true);
         try {
-          const res = await fetch(SCRIPT_URL, {
+          const res = await apiFetch(SCRIPT_URL, {
             method: 'POST',
             body: JSON.stringify({
               action: "processCsvAttendance",
@@ -3516,7 +3741,7 @@
           // 🔔 اعلان مسدودی‌های جدید این بار حضور و غیاب
           if (data.newlyBanned && data.newlyBanned.length > 0) {
             setTimeout(() => {
-              alert("🚫 کاربران زیر در این بررسی به نصاب مسدودی رسیدند:\n\n" + data.newlyBanned.map(n => "• " + n).join("\n"));
+              alert("کاربران زیر در این بررسی به نصاب مسدودی رسیدند:\n\n" + data.newlyBanned.map(n => "• " + n).join("\n"));
             }, 500);
           }
 
@@ -3538,7 +3763,7 @@
 
     showLoading(true);
     try {
-      const res = await fetch(SCRIPT_URL, {
+      const res = await apiFetch(SCRIPT_URL, {
         method: 'POST',
         body: JSON.stringify({
           action: "exportData",
@@ -3559,7 +3784,9 @@
         if (r.status === "present") st = "حاضر";
         if (r.status === "absent") st = "غایب";
         if (r.status === "pardoned") st = "غیبت عفو شده";
-        csvContent += `${idx + 1},"${r.id}","${r.date}","${r.license}","${r.name}","${r.day}","${r.meal}",${r.price || 0},"${st}","${r.formTitle}"\n`;
+        if (r.status === "cancelled") st = "لغو شده";
+        csvContent += [idx + 1, csvCell(r.id), csvCell(r.date), csvCell(r.license), csvCell(r.name),
+          csvCell(r.day), csvCell(r.meal), Number(r.price) || 0, csvCell(st), csvCell(r.formTitle)].join(",") + "\n";
       });
 
       const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
@@ -3570,6 +3797,7 @@
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (err) {
       alert("خطا در استخراج: " + err);
     } finally {
@@ -3578,13 +3806,13 @@
   }
 
   function logout() {
-    currentUser = null;
-    localStorage.removeItem('food_system_user');
-    document.getElementById('user-section').classList.add('hidden');
-    document.getElementById('admin-section').classList.add('hidden');
-    document.getElementById('login-section').classList.remove('hidden');
-    document.getElementById('license-input').value = "";
+    if (sessionToken) {
+      apiFetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: "logout" }) }).catch(() => {});
+    }
+    expireClientSession();
   }
+
+  renderIconSlots();
 </script>
 
 </body>
