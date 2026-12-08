@@ -1716,7 +1716,7 @@
 <div class="app-wrapper">
   
   <header class="app-header">
-    <h1><img class="app-header-meal-art" src="food-header-3d.png" alt="" width="40" height="40" aria-hidden="true" decoding="async"> سامانه هوشمند رزرو ماهانه غذا</h1>
+    <h1><img class="app-header-meal-art" src="./food-header-3d.png" alt="" width="40" height="40" aria-hidden="true" decoding="async"> سامانه هوشمند رزرو ماهانه غذا</h1>
     <p>رزرواسیون یک‌ماهه، محاسبه مبالغ و مدیریت هوشمند انصراف</p>
   </header>
 
@@ -2127,6 +2127,21 @@
                style="font-size:.72rem; color:#64748b; margin-top:7px;"></p>
           </div>
 
+          <div class="dashboard-search-box">
+            <label for="bulk-mode">مدیریت گروهی وعده‌ها</label>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+              <select id="bulk-mode" onchange="updateBulkMeals(true)">
+                <option value="">عملیات تکی</option>
+                <option value="cancel">انصراف گروهی</option>
+                <option value="book">ثبت‌نام گروهی</option>
+              </select>
+              <label id="bulk-all-label" style="display:none">
+                <input type="checkbox" id="bulk-all" onchange="selectVisibleBulkMeals(this.checked)"> انتخاب همهٔ موارد قابل‌تغییر در جدول
+              </label>
+              <button type="button" id="bulk-apply" class="btn-primary" style="display:none" onclick="applyBulkMeals()"></button>
+            </div>
+          </div>
+
           <div class="dashboard-table-shell">
             <div class="table-container" style="max-height:380px;">
               <table class="mobile-table">
@@ -2432,6 +2447,10 @@
     return Number(num || 0).toLocaleString('fa-IR');
   }
 
+  function formatDisplayNumber(value) {
+    return String(value ?? '').replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  }
+
   function parseDateOnlyAsTehranSafeDate(dateValue) {
     const match = String(dateValue || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!match) return null;
@@ -2479,9 +2498,9 @@
 
     return {
       weekday: getVal("weekday"),
-      year: toEnglishDigits(getVal("year")),
-      month: toEnglishDigits(getVal("month")),
-      day: toEnglishDigits(getVal("day"))
+      year: getVal("year"),
+      month: getVal("month"),
+      day: getVal("day")
     };
   }
 
@@ -2674,13 +2693,13 @@
     const penaltyDisplay =
       document.getElementById('user-penalty-display');
 
-    penaltyDisplay.innerText = penalty;
+    penaltyDisplay.innerText = formatDisplayNumber(penalty);
 
     document.getElementById('user-abs-lunch').innerText =
-      lunchAbsence;
+      formatDisplayNumber(lunchAbsence);
 
     document.getElementById('user-abs-breakfast').innerText =
-      breakfastAbsence;
+      formatDisplayNumber(breakfastAbsence);
 
     /* نوار میزان غیبت */
     const lunchProgress =
@@ -2795,7 +2814,7 @@
 
       calculateAndDisplayUserCost();
 
-      if (userCurrentReservations.length > 0) {
+      if (userCurrentReservations.length > 0 || checkData.hasRegistration) {
         showReservedState();
       } else if (!open) {
         document.getElementById(
@@ -2897,7 +2916,7 @@
       document.getElementById('user-cost-display');
 
     if (selectedCount) {
-      selectedCount.innerText = checkboxes.length;
+      selectedCount.innerText = formatDisplayNumber(checkboxes.length);
     }
 
     if (liveTotalCost) {
@@ -3011,6 +3030,8 @@
   function renderUserReservationsTable() {
     const tbody = document.getElementById('user-meals-list');
     tbody.innerHTML = "";
+    document.getElementById('bulk-mode').value = '';
+    clearReservedDateSearch();
     if (!tbody.dataset.actionsBound) {
       tbody.dataset.actionsBound = "true";
       tbody.addEventListener('click', event => {
@@ -3075,12 +3096,87 @@
             </td>
             <td><strong>${escapeHtml(meal)}</strong></td>
             <td>${statusCellHtml}</td>
-            <td>${actionCellHtml}</td>
+            <td>${actionCellHtml}${isBeforeDeadline ? `<label class="bulk-choice" style="display:none"><input type="checkbox" aria-label="${escapeHtml(meal + '، ' + dayKey)}" onchange="updateBulkMeals()"> انتخاب</label>` : ''}</td>
           </tr>
         `;
         tbody.innerHTML += row;
       });
     }
+    updateBulkMeals();
+  }
+
+  function bulkMealChoices(reset = false) {
+    const mode = document.getElementById('bulk-mode').value;
+    const choices = [];
+    for (const label of document.querySelectorAll('#user-meals-list .bulk-choice')) {
+      const button = label.previousElementSibling;
+      const input = label.querySelector('input');
+      const eligible = button.dataset.action === mode;
+      const visible = label.closest('tr').style.display !== 'none';
+      button.style.display = mode ? 'none' : '';
+      label.style.display = eligible ? 'inline-flex' : 'none';
+      if (reset || !eligible || !visible) input.checked = false;
+      if (eligible && visible) choices.push({input, item: button.dataset});
+    }
+    return choices;
+  }
+
+  function updateBulkMeals(reset = false) {
+    const mode = document.getElementById('bulk-mode').value;
+    const choices = bulkMealChoices(reset);
+    const count = choices.filter(choice => choice.input.checked).length;
+    const all = document.getElementById('bulk-all');
+    all.disabled = !choices.length;
+    all.checked = count > 0 && count === choices.length;
+    all.indeterminate = count > 0 && count < choices.length;
+    document.getElementById('bulk-all-label').style.display = mode ? 'inline-flex' : 'none';
+    const apply = document.getElementById('bulk-apply');
+    apply.style.display = mode ? '' : 'none';
+    apply.disabled = !count;
+    apply.textContent = (mode === 'book' ? 'ثبت‌نام' : 'انصراف') + ' برای ' + count.toLocaleString('fa-IR') + ' وعده';
+  }
+
+  function selectVisibleBulkMeals(checked) {
+    for (const choice of bulkMealChoices()) choice.input.checked = checked;
+    updateBulkMeals();
+  }
+
+  let bulkMealsBusy = false;
+  async function applyBulkMeals() {
+    if (bulkMealsBusy) return;
+    const items = bulkMealChoices().filter(choice => choice.input.checked).map(choice => choice.item);
+    if (!items.length) return;
+    const booking = items[0].action === 'book';
+    const total = items.reduce((sum, item) => sum + Number(item.price || 0), 0);
+    const detail = booking ? 'ثبت‌نام با هزینهٔ ' + formatMoney(total) + ' تومان' : 'انصراف';
+    if (!confirm(detail + ' برای ' + items.length.toLocaleString('fa-IR') + ' وعده انجام شود؟')) return;
+    bulkMealsBusy = true;
+    showLoading(true);
+    let done = 0;
+    const failures = [];
+    try {
+      for (const item of items) {
+        const payload = booking
+          ? {action: 'reserveSingleMeal', name: currentUser.name, formTitle: currentConfig.FormTitle, day: item.day, meal: item.meal, price: Number(item.price)}
+          : {action: 'cancelMeal', reservationId: item.reservationId};
+        payload.license = normalizeLicense(currentUser.license);
+        const response = await apiFetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(payload)});
+        const result = await response.json();
+        if (result.code === 'AUTH_REQUIRED') break;
+        if (result.success) done++;
+        else failures.push(item.day + '، ' + item.meal + ': ' + (result.message || 'انجام نشد'));
+      }
+    } catch {
+      failures.push('ارتباط قطع شد؛ وضعیت وعده‌ها را پیش از تلاش دوباره بررسی کنید.');
+    } finally {
+      try {
+        if (currentUser) await initUserPanel();
+      } finally {
+        bulkMealsBusy = false;
+        showLoading(false);
+      }
+    }
+    alert(['تغییر ' + done.toLocaleString('fa-IR') + ' از ' + items.length.toLocaleString('fa-IR') + ' وعده تأیید شد.', ...failures].join('\n'));
   }
 
   // عملیات انصراف
@@ -3217,6 +3313,7 @@
       if (isMatch) matchCount++;
     });
 
+    updateBulkMeals();
     result.textContent = matchCount > 0 ? `تعداد ${matchCount} وعده برای این تاریخ یافت شد.` : "هیچ رکوردی برای این تاریخ یافت نشد.";
   }
 
@@ -3224,6 +3321,7 @@
     document.getElementById("reserved-date-search").value = "";
     document.getElementById("reserved-date-search-result").textContent = "";
     document.querySelectorAll("#user-meals-list tr").forEach(row => row.style.display = "");
+    updateBulkMeals();
   }
 
   async function submitReservation() {
@@ -3382,7 +3480,7 @@
             <tr>
               <td><strong>${escapeHtml(u.name)}</strong></td>
               <td><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
-              <td><span class="status-pill status-open">${Number(u.mealCount) || 0} وعده</span></td>
+              <td><span class="status-pill status-open">${formatDisplayNumber(Number(u.mealCount) || 0)} وعده</span></td>
               <td><strong style="color:#15803d;">${formatMoney(u.totalAmount)}</strong></td>
             </tr>
           `;
@@ -3391,7 +3489,7 @@
       } else {
         cachedFinancialData = [];
         tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">هیچ رکوردی برای این دوره ثبت نشده است.</td></tr>';
-        document.getElementById('admin-total-income').innerText = "0 تومان";
+        document.getElementById('admin-total-income').innerText = "۰ تومان";
       }
     } catch (e) {
       tbody.innerHTML = '<tr><td colspan="4" style="color:red;">خطا در دریافت گزارش مالی!</td></tr>';
@@ -3484,9 +3582,9 @@
           tbody.innerHTML += `
             <tr>
               <td><strong>${escapeHtml(u.name)}</strong><br><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
-              <td><span class="penalty-pill penalty-danger">${Number(u.penalty) || 0}</span></td>
+              <td><span class="penalty-pill penalty-danger">${formatDisplayNumber(Number(u.penalty) || 0)}</span></td>
               <td style="font-size:0.78rem;">
-                ${uiIcon('food')} ${Number(u.lunchAbsences) || 0}<br>${uiIcon('sunrise')} ${Number(u.breakfastAbsences) || 0}
+                ${uiIcon('food')} ${formatDisplayNumber(Number(u.lunchAbsences) || 0)}<br>${uiIcon('sunrise')} ${formatDisplayNumber(Number(u.breakfastAbsences) || 0)}
               </td>
               <td>
                 <button data-admin-action="report" data-license="${escapeHtml(u.license)}" data-name="${escapeHtml(u.name)}" class="btn-report">
@@ -3571,7 +3669,7 @@
         }
         html += `
           <tr>
-            <td>${idx + 1}</td>
+            <td>${formatDisplayNumber(idx + 1)}</td>
             <td><strong>${escapeHtml(r.day)}</strong></td>
             <td><small>${shamsi}</small></td>
             <td><strong>${escapeHtml(r.meal)}</strong></td>
