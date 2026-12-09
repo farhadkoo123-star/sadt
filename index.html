@@ -2355,23 +2355,33 @@
     document.getElementById('admin-password-group').classList.add('hidden');
   }
 
-  async function apiFetch(url, options) {
-    const requestOptions = { ...options };
-    if (url === SCRIPT_URL && String(requestOptions.method || "GET").toUpperCase() === "POST") {
-      let payload = {};
-      try { payload = JSON.parse(requestOptions.body || "{}"); } catch (e) {}
-      payload.sessionToken = sessionToken;
-      requestOptions.body = JSON.stringify(payload);
+async function apiFetch(url, options) {
+  const requestOptions = { ...options };
+  if (url === SCRIPT_URL && String(requestOptions.method || "GET").toUpperCase() === "POST") {
+    let payload = {};
+    try { payload = JSON.parse(requestOptions.body || "{}"); } catch (e) {}
+    payload.sessionToken = sessionToken;
+    requestOptions.body = JSON.stringify(payload);
+  }
+  
+  const response = await fetch(url, requestOptions);
+  let responseData = null;
+  try { responseData = await response.clone().json(); } catch (e) {}
+
+  if (responseData) {
+    // نمایش هشدار در صورت تلاش برای نفوذ یا دسترسی غیرمجاز
+    if (responseData.hackerDetected || responseData.securityAlert) {
+      alert(responseData.message || "فکر کردی خیلی زرنگی؟! دسترسی مسدود شد.");
+      expireClientSession();
+      return response;
     }
-    const response = await fetch(url, requestOptions);
-    let responseData = null;
-    try { responseData = await response.clone().json(); } catch (e) {}
-    if (responseData && responseData.code === "AUTH_REQUIRED" && currentUser) {
+    if (responseData.code === "AUTH_REQUIRED" && currentUser) {
       expireClientSession();
       alert(responseData.message || "نشست شما منقضی شده است؛ دوباره وارد شوید.");
     }
-    return response;
   }
+  return response;
+}
 
   const UI_ICON_PATHS = Object.freeze({
     food: '<circle cx="14" cy="12" r="7.7"/><circle cx="14" cy="12" r="4.7"/><circle class="icon-accent-strong" cx="14" cy="12" r="1.1"/><path d="M3.5 3v5.2m-2-5.2v3.4m4-3.4v3.4M1.5 6.4c0 2.1.8 3.2 2 3.2s2-.9 2-3.2M3.5 9.6V21"/>',
