@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>خوش‌حضورترین‌ها | سامانه هوشمند رزرو ماهانه غذا</title>
+<!-- Doran Fonts — دقیقاً مثل فایل اصلی سایت (index)؛ فایل‌های ttf باید کنار این صفحه باشند -->
+<style>
+@font-face{font-family:'Doran';src:url('./Doran-Light.ttf') format('truetype');font-weight:300;font-display:swap}
+@font-face{font-family:'Doran';src:url('./Doran-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Doran';src:url('./Doran-Medium.ttf') format('truetype');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Doran';src:url('./Doran-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Doran';src:url('./Doran-ExtraBold.ttf') format('truetype');font-weight:800 950;font-display:swap}
+</style>
+<style>
+/* ===== دقیقاً از :root و بدنه سایت اصلی کپی شده ===== */
+:root{
+--primary:#4f46e5;--primary-hover:#4338ca;--primary-light:#eef2ff;--accent:#06b6d4;
+--bg:#f1f5f9;--surface:#ffffff;--card-bg:rgba(255,255,255,.95);
+--text:#0f172a;--text-muted:#64748b;--border:#e2e8f0;
+--danger:#ef4444;--danger-soft:#fee2e2;--success:#10b981;--success-soft:#d1fae5;
+--warning:#f59e0b;--warning-soft:#fef3c7;
+--radius-sm:10px;--radius-md:16px;--radius-lg:24px;
+--shadow-sm:0 2px 8px rgba(15,23,42,.04);
+--shadow-md:0 10px 30px -5px rgba(15,23,42,.08),0 4px 6px -2px rgba(15,23,42,.04);
+--shadow-glow:0 10px 25px -5px rgba(79,70,229,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Doran',system-ui,-apple-system,sans-serif}
+body{background:linear-gradient(135deg,#e2e8f0 0%,#f8fafc 100%);color:var(--text);display:flex;justify-content:center;min-height:100vh;line-height:1.6}
+.app-wrapper{width:100%;max-width:540px;min-height:100vh;background:var(--surface);display:flex;flex-direction:column;position:relative;box-shadow:0 0 50px rgba(0,0,0,.07)}
+/* ===== هدر: همان گرادیان و فرم سایت اصلی ===== */
+.app-header{background:linear-gradient(135deg,#312e81 0%,#4f46e5 60%,#06b6d4 100%);color:#fff;padding:26px 20px;border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-glow);position:relative;overflow:hidden}
+.app-header h1{font-size:1.3rem;font-weight:900;display:flex;align-items:center;gap:10px}
+.app-header p{margin:6px 0 0;font-size:.82rem;color:#e0e7ff;opacity:.9}
+.content-area{padding:18px 14px;flex:1;overflow-y:auto}
+/* ===== کارت اصلی: همان استایل .card سایت ===== */
+.card{background:var(--card-bg);border-radius:var(--radius-md);padding:18px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow-md);backdrop-filter:blur(10px)}
+.card h2{margin:0 0 6px;font-size:1.05rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
+.card .hint{font-size:.8rem;color:var(--text-muted);margin-bottom:14px}
+/* ===== ردیف هر نفر؛ هم‌خانواده dashboard-stat-card سایت ===== */
+.rank-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px;border:1px solid rgba(226,232,240,.9);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 12px 28px -18px rgba(15,23,42,.36);backdrop-filter:blur(14px);transition:transform .2s ease,box-shadow .2s ease}
+.rank-card:hover{transform:translateY(-2px);box-shadow:0 18px 34px -20px rgba(15,23,42,.45)}
+.rank-card::after{content:"";position:absolute;width:62px;height:62px;left:-28px;bottom:-30px;border-radius:50%;background:#d1fae5;opacity:.7}
+.rank-badge{position:relative;z-index:2;width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--primary-light);color:var(--primary);font-weight:900;font-size:1rem}
+.rank-card:nth-child(-n+3) .rank-badge{background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;box-shadow:var(--shadow-glow)}
+.rank-main{position:relative;z-index:2;flex:1;min-width:0}
+.rank-name{font-weight:800;color:var(--text);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-desc{font-size:.72rem;font-weight:600;color:#94a3b8;margin-top:2px}
+.rank-score{position:relative;z-index:2;text-align:center;flex:0 0 auto}
+.rank-score b{display:block;font-size:1.05rem;font-weight:950;color:var(--text);line-height:1.3}
+.rank-score small{color:var(--text-muted);font-size:.64rem;font-weight:700}
+/* نوار پیشرفت حضور؛ همان absence-progress سایت با رنگ موفقیت */
+.progress{height:6px;overflow:hidden;margin-top:8px;border-radius:999px;background:#e2e8f0}
+.progress-bar{height:100%;border-radius:inherit;background:linear-gradient(90deg,#10b981,#059669);transition:width .4s ease}
+.empty{text-align:center;color:var(--text-muted);font-size:.85rem;font-weight:700;padding:22px 10px}
+button{width:100%;padding:12px 18px;font-size:.92rem;font-weight:700;border-radius:var(--radius-sm);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:var(--shadow-sm)}
+button:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);color:#fff}
+.note{background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.78rem;color:var(--text-muted);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="app-wrapper">
+  <header class="app-header">
+    <h1>🏆 خوش‌حضورترین‌ها</h1>
+    <p>رتبه‌بندی بر اساس درصد حضور از وعده‌های انتخابی هر فرد — فقط ۱۰ نفر اول</p>
+  </header>
+
+  <main class="content-area">
+    <section class="card">
+      <h2>⭐ ۱۰ نفر برتر</h2>
+      <p class="hint">هر نفر بر اساس وعده‌هایی سنجیده شده که خودش انتخاب کرده است؛ درصد حضور بالاتر یعنی رتبه بهتر.</p>
+      <div id="list"><p class="empty">در حال دریافت اطلاعات…</p></div>
+    </section>
+
+    <div class="note">این اطلاعات به‌صورت خودکار از سوابق حضور دوره‌های قبل در سامانه ساخته می‌شود و نیازی به ورود دستی ندارد.</div>
+    <div style="height:14px"></div>
+    <button class="btn-primary" onclick="loadData()">↻ تازه‌سازی اطلاعات</button>
+  </main>
+</div>
+
+<script>
+// همان SCRIPT_URL فعلی سایت اصلی — اکشن getRanking روی همان بک‌اند (Users + Reservations)
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyX4vQmcG1-yHTWkoAFkY0JlRlg3Yy_EeY3_8cpheQjlPtUtpN5sUJsXt3fwe4k88Sh/exec';
+// کلید مخصوص اپ — باید عیناً با RANKING_KEY در بک‌اند یکی باشد
+var RANKING_KEY = '873bdcf796504f37a1488ef8';
+
+// تبدیل همه ارقام انگلیسی به فارسی (۰۱۲۳۴۵۶۷۸۹) — برای نمایش رتبه، درصد و آمار
+function faNum(v){
+  return String(v == null ? '' : v).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
+}
+async function loadData(){
+  const list = document.getElementById('list');
+  list.innerHTML = '<p class="empty">در حال دریافت اطلاعات…</p>';
+  let items = [];
+  try{
+    const r = await fetch(SCRIPT_URL + '?action=getRanking&k=' + encodeURIComponent(RANKING_KEY));
+    const j = await r.json();
+    if(j && j.success && Array.isArray(j.good)) items = j.good.slice(0,10);
+  }catch(e){ console.warn('getRanking failed', e); }
+
+  if(!items.length){
+    list.innerHTML = '<p class="empty">فعلاً اطلاعاتی برای نمایش وجود ندارد.</p>';
+    return;
+  }
+  list.innerHTML = items.map(function(p,i){
+    const pct = Math.round((Number(p.score) || 0) / 5 * 100);
+    const evaluated = Number(p.evaluated) || ((Number(p.present)||0) + (Number(p.absent)||0) + (Number(p.pardoned)||0));
+    const absentAll = (Number(p.absent)||0) + (Number(p.pardoned)||0);
+    const desc = p.desc ? faNum(p.desc) : ('حاضر: ' + faNum(p.present||0) + ' از ' + faNum(evaluated) + ' وعده • غیبت: ' + faNum(absentAll));
+    return '<div class="rank-card">' +
+      '<div class="rank-badge">' + faNum(i+1) + '</div>' +
+      '<div class="rank-main"><div class="rank-name">' + escapeHtml(p.name || '') + '</div>' +
+      '<div class="rank-desc">' + escapeHtml(desc) + '</div>' +
+      '<div class="progress"><div class="progress-bar" style="width:' + pct + '%"></div></div></div>' +
+      '<div class="rank-score"><b>' + faNum(pct) + '٪</b><small>حضور</small></div></div>';
+  }).join('');
+}
+function escapeHtml(s){
+  return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
+}
+loadData();
+</script>
+</body>
+</html>
