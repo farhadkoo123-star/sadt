@@ -3268,15 +3268,17 @@ async function apiFetch(url, options) {
     rows.forEach(row => {
       const dayCell = row.cells[0];
       const dayText = dayCell ? dayCell.innerText : "";
-      const match = dayText.match(/\d+/);
+      // اعداد فارسی/عربی سلول را اول انگلیسی کن؛ \d فقط اعداد انگلیسی را می‌گیرد
+      const match = toEnglishDigits(dayText).match(/\d+/);
       const dayNum = match ? Number(match[0]) : null;
 
       if (!dayNum) return;
       const p = getDayShamsiParts(dayNum);
-      const fullDateStr = `${p.year}/${p.month}/${p.day}`;
+      // خروجی fa-IR اعداد فارسی است؛ برای مقایسه با ورودیِ نرمال‌شده انگلیسی شود
+      const fullDateStr = `${toEnglishDigits(p.year)}/${toEnglishDigits(p.month).padStart(2, "0")}/${toEnglishDigits(p.day).padStart(2, "0")}`;
 
       let isMatch = false;
-      if (query.type === 'dayOnly' && p.day === query.day) isMatch = true;
+      if (query.type === 'dayOnly' && toEnglishDigits(p.day).padStart(2, "0") === query.day) isMatch = true;
       if (query.type === 'full' && fullDateStr === query.str) isMatch = true;
 
       row.style.display = isMatch ? "" : "none";
@@ -3308,15 +3310,17 @@ async function apiFetch(url, options) {
     rows.forEach(row => {
       const dayCell = row.cells[0];
       const dayText = dayCell ? dayCell.innerText : "";
-      const match = dayText.match(/\d+/);
+      // اعداد فارسی/عربی سلول را اول انگلیسی کن؛ \d فقط اعداد انگلیسی را می‌گیرد
+      const match = toEnglishDigits(dayText).match(/\d+/);
       const dayNum = match ? Number(match[0]) : null;
 
       if (!dayNum) return;
       const p = getDayShamsiParts(dayNum);
-      const fullDateStr = `${p.year}/${p.month}/${p.day}`;
+      // خروجی fa-IR اعداد فارسی است؛ برای مقایسه با ورودیِ نرمال‌شده انگلیسی شود
+      const fullDateStr = `${toEnglishDigits(p.year)}/${toEnglishDigits(p.month).padStart(2, "0")}/${toEnglishDigits(p.day).padStart(2, "0")}`;
 
       let isMatch = false;
-      if (query.type === 'dayOnly' && p.day === query.day) isMatch = true;
+      if (query.type === 'dayOnly' && toEnglishDigits(p.day).padStart(2, "0") === query.day) isMatch = true;
       if (query.type === 'full' && fullDateStr === query.str) isMatch = true;
 
       row.style.display = isMatch ? "" : "none";
