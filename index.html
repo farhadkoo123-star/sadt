@@ -3927,5 +3927,36 @@ async function apiFetch(url, options) {
   renderIconSlots();
 </script>
 
+<script>
+  // Show the ranking shortcut only when the App Inventor WebViewer opens
+  // this page with ?app=1. Ordinary browser visits keep the current layout.
+  if (new URLSearchParams(window.location.search).get('app') === '1') {
+    const rankingShortcut = document.createElement('a');
+    rankingShortcut.href = 'https://farhadkoo123-star.github.io/sadt/ranking.html';
+    rankingShortcut.className = 'ranking-app-shortcut';
+    rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
+    rankingShortcut.textContent = '🏆 خوش‌حضورترین‌ها';
+    rankingShortcut.style.cssText = [
+      'position:fixed',
+      'right:16px',
+      'bottom:calc(16px + env(safe-area-inset-bottom, 0px))',
+      'z-index:9999',
+      'display:inline-flex',
+      'align-items:center',
+      'justify-content:center',
+      'min-height:48px',
+      'padding:0 18px',
+      'border-radius:999px',
+      'background:linear-gradient(135deg,#4f46e5,#06b6d4)',
+      'color:#fff',
+      'font:700 14px Doran,system-ui,sans-serif',
+      'text-decoration:none',
+      'box-shadow:0 8px 24px rgba(49,46,129,.3)',
+      'direction:rtl'
+    ].join(';');
+    document.body.appendChild(rankingShortcut);
+  }
+</script>
+
 </body>
 </html>
