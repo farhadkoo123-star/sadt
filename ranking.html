@@ -1,125 +1,3962 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>خوش‌حضورترین‌ها | سامانه هوشمند رزرو ماهانه غذا</title>
-<!-- Doran Fonts — دقیقاً مثل فایل اصلی سایت (index)؛ فایل‌های ttf باید کنار این صفحه باشند -->
-<style>
-@font-face{font-family:'Doran';src:url('./Doran-Light.ttf') format('truetype');font-weight:300;font-display:swap}
-@font-face{font-family:'Doran';src:url('./Doran-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Doran';src:url('./Doran-Medium.ttf') format('truetype');font-weight:500 600;font-display:swap}
-@font-face{font-family:'Doran';src:url('./Doran-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
-@font-face{font-family:'Doran';src:url('./Doran-ExtraBold.ttf') format('truetype');font-weight:800 950;font-display:swap}
-</style>
-<style>
-/* ===== دقیقاً از :root و بدنه سایت اصلی کپی شده ===== */
-:root{
---primary:#4f46e5;--primary-hover:#4338ca;--primary-light:#eef2ff;--accent:#06b6d4;
---bg:#f1f5f9;--surface:#ffffff;--card-bg:rgba(255,255,255,.95);
---text:#0f172a;--text-muted:#64748b;--border:#e2e8f0;
---danger:#ef4444;--danger-soft:#fee2e2;--success:#10b981;--success-soft:#d1fae5;
---warning:#f59e0b;--warning-soft:#fef3c7;
---radius-sm:10px;--radius-md:16px;--radius-lg:24px;
---shadow-sm:0 2px 8px rgba(15,23,42,.04);
---shadow-md:0 10px 30px -5px rgba(15,23,42,.08),0 4px 6px -2px rgba(15,23,42,.04);
---shadow-glow:0 10px 25px -5px rgba(79,70,229,.35);
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>سامانه رزرو الکترونیکی غذا</title>
+  
+    <!-- Doran Fonts -->
+  <style>
+    @font-face {
+      font-family: 'Doran';
+      src: url('./Doran-Light.ttf') format('truetype');
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Doran';
+      src: url('./Doran-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Doran';
+      src: url('./Doran-Medium.ttf') format('truetype');
+      font-weight: 500 600;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Doran';
+      src: url('./Doran-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Doran';
+      src: url('./Doran-ExtraBold.ttf') format('truetype');
+      font-weight: 800 950;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
+
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --accent: #06b6d4;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --danger-soft: #fee2e2;
+      --success: #10b981;
+      --success-soft: #d1fae5;
+      --warning: #f59e0b;
+      --warning-soft: #fef3c7;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
+      --shadow-glow: 0 10px 25px -5px rgba(79, 70, 229, 0.35);
+    }
+
+    .app-icon {
+      display: inline-block;
+      width: 1.15em;
+      height: 1.15em;
+      flex: 0 0 auto;
+      vertical-align: -0.22em;
+      color: currentColor;
+      overflow: visible;
+    }
+
+    .app-icon .icon-accent {
+      fill: currentColor;
+      stroke: none;
+      opacity: 0.16;
+    }
+
+    .app-icon .icon-accent-strong {
+      fill: currentColor;
+      stroke: none;
+      opacity: 0.78;
+    }
+
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+    }
+
+    .stat-card-icon .app-icon { width: 19px; height: 19px; }
+    .stat-cost .stat-card-icon .app-icon { color: #059669; }
+    .stat-penalty .stat-card-icon .app-icon { color: #dc2626; }
+    .stat-lunch .stat-card-icon .app-icon { color: #ea580c; }
+    .stat-breakfast .stat-card-icon .app-icon { color: #2563eb; }
+    .dashboard-state-icon .app-icon { width: 30px; height: 30px; }
+    .user-profile-chip .app-icon { width: 13px; height: 13px; }
+    .dashboard-panel-head > .icon-slot { font-size: 1.55rem; }
+    .dashboard-search-box label .app-icon { margin-inline-end: 4px; }
+    .login-footer .app-icon { width: 15px; height: 15px; }
+    .dashboard-reserved-icon .app-icon { width: 22px; height: 22px; }
+    .modal-header h3 .app-icon { margin-inline-end: 4px; }
+
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      -webkit-tap-highlight-color: transparent; 
+      font-family: 'Doran', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      max-width: 540px;
+      min-height: 100vh;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 50px rgba(0, 0, 0, 0.07);
+    }
+
+    .app-header {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #06b6d4 100%);
+      color: #fff;
+      padding: 26px 20px;
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-header h1 {
+      font-size: 1.3rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .app-header-meal-art {
+      display: block;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 7px rgba(15, 23, 42, 0.28));
+    }
+
+    @media (max-width: 390px) {
+      .app-header-meal-art {
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    .app-header p {
+      margin: 6px 0 0;
+      font-size: 0.82rem;
+      color: #e0e7ff;
+      opacity: 0.9;
+    }
+
+    .content-area {
+      padding: 18px 14px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="text"], input[type="number"], select, input[type="file"], input[type="date"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      background-color: #f8fafc;
+      color: var(--text);
+      outline: none;
+      margin-bottom: 14px;
+      transition: all 0.2s ease;
+    }
+
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, input[type="date"]:focus {
+      border-color: var(--primary);
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); color: white; }
+    .btn-success { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; }
+    .btn-orange { background: linear-gradient(135deg, #f97316 0%, #ea580c 100%); color: white; }
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      width: auto;
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #991b1b;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 20px;
+      width: auto;
+      border: 1px solid #fca5a5;
+    }
+    
+    .btn-cancel-meal {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #fca5a5;
+      width: auto;
+      cursor: pointer;
+    }
+    .btn-cancel-meal:hover {
+      background: #f87171;
+      color: #fff;
+    }
+
+    .btn-book-meal {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 8px;
+      border: 1px solid #a7f3d0;
+      width: auto;
+      cursor: pointer;
+    }
+    .btn-book-meal:hover {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .btn-unban {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    .btn-report {
+      background: #eef2ff;
+      color: #4338ca;
+      border: 1px solid #c7d2fe;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      width: auto;
+    }
+    .btn-report:hover { background: #c7d2fe; }
+
+    .hidden { display: none !important; }
+
+    .user-badge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, var(--primary-light), #f0fdfa);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .penalty-pill {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 1px solid #fca5a5;
+      display: inline-block;
+    }
+
+    .penalty-danger {
+      background: #ef4444;
+      color: #ffffff;
+    }
+
+    .price-pill {
+      background: #ecfdf5;
+      color: #065f46;
+      padding: 3px 10px;
+      border-radius: 30px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 1px solid #a7f3d0;
+      display: inline-block;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .status-open { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .status-closed { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .table-container {
+      max-height: 420px;
+      overflow: auto;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      margin: 10px 0 14px;
+    }
+
+    .mobile-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    .mobile-table th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 800;
+      padding: 10px 6px;
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .mobile-table td {
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checkbox-wrap input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .status-card {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #6ee7b7;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .day-config-row {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .meal-checkboxes {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .date-tag {
+      font-size: 0.75rem;
+      color: #4f46e5;
+      font-weight: 700;
+      background: #e0e7ff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-box-summary {
+      background: #f0fdf4;
+      border: 1.5px dashed #86efac;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-loader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.4);
+      backdrop-filter: blur(6px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .loader-box {
+      background: #ffffff;
+      padding: 20px 28px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* =====================================================
+       داشبورد حرفه‌ای کاربر
+       ===================================================== */
+
+    .user-dashboard {
+      position: relative;
+      direction: rtl;
+    }
+
+    .user-dashboard-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 190px;
+      margin-bottom: 16px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 22px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 8% 20%, rgba(34,211,238,.28), transparent 28%),
+        radial-gradient(circle at 92% 85%, rgba(129,140,248,.32), transparent 32%),
+        linear-gradient(135deg, #172554 0%, #312e81 45%, #4f46e5 100%);
+      box-shadow:
+        0 20px 45px -22px rgba(49,46,129,.85),
+        inset 0 1px 0 rgba(255,255,255,.13);
+    }
+
+    .user-dashboard-hero::before,
+    .user-dashboard-hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .user-dashboard-hero::before {
+      width: 190px;
+      height: 190px;
+      top: -105px;
+      left: -80px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.11);
+    }
+
+    .user-dashboard-hero::after {
+      width: 130px;
+      height: 130px;
+      right: -70px;
+      bottom: -76px;
+      background: rgba(6,182,212,.2);
+      border: 1px solid rgba(255,255,255,.09);
+    }
+
+    .user-hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .user-profile-group {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 54px;
+      min-width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.09));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      font-size: 1.55rem;
+    }
+
+    .user-hello {
+      margin-bottom: 2px;
+      color: #c7d2fe;
+      font-size: .74rem;
+      font-weight: 600;
+    }
+
+    .user-profile-name {
+      max-width: 245px;
+      overflow: hidden;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .user-profile-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 5px;
+      gap: 5px;
+    }
+
+    .user-profile-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 999px;
+      color: #e0e7ff;
+      background: rgba(255,255,255,.1);
+      font-size: .68rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .user-logout-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 12px;
+      color: #fff;
+      background: rgba(255,255,255,.1);
+      box-shadow: none;
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .user-logout-btn:hover {
+      color: #fecaca;
+      background: rgba(239,68,68,.24);
+      border-color: rgba(254,202,202,.4);
+    }
+
+    .user-hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 24px;
+      gap: 12px;
+    }
+
+    .user-period-caption {
+      color: #a5b4fc;
+      font-size: .7rem;
+      font-weight: 700;
+    }
+
+    .user-period-title {
+      margin-top: 2px;
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 800;
+    }
+
+    .user-form-status {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      font-size: .7rem;
+      font-weight: 900;
+      backdrop-filter: blur(10px);
+    }
+
+    .user-form-status.status-open {
+      color: #d1fae5;
+      background: rgba(16,185,129,.2);
+      border-color: rgba(110,231,183,.35);
+    }
+
+    .user-form-status.status-closed {
+      color: #fee2e2;
+      background: rgba(239,68,68,.2);
+      border-color: rgba(252,165,165,.35);
+    }
+
+    .status-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: dashboardPulse 1.8s infinite;
+    }
+
+    @keyframes dashboardPulse {
+      0% { box-shadow: 0 0 0 0 rgba(209,250,229,.45); }
+      70% { box-shadow: 0 0 0 7px rgba(209,250,229,0); }
+      100% { box-shadow: 0 0 0 0 rgba(209,250,229,0); }
+    }
+
+    .dashboard-stats-grid {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: -32px 12px 18px;
+      gap: 10px;
+    }
+
+    .dashboard-stat-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 108px;
+      padding: 14px;
+      border: 1px solid rgba(226,232,240,.9);
+      border-radius: 18px;
+      background: rgba(255,255,255,.96);
+      box-shadow: 0 12px 28px -18px rgba(15,23,42,.36);
+      backdrop-filter: blur(14px);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .dashboard-stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 34px -20px rgba(15,23,42,.45);
+    }
+
+    .dashboard-stat-card::after {
+      content: "";
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      left: -28px;
+      bottom: -30px;
+      border-radius: 50%;
+      opacity: .7;
+    }
+
+    .dashboard-stat-card.stat-cost::after { background: #d1fae5; }
+    .dashboard-stat-card.stat-penalty::after { background: #fee2e2; }
+    .dashboard-stat-card.stat-lunch::after { background: #ffedd5; }
+    .dashboard-stat-card.stat-breakfast::after { background: #dbeafe; }
+
+    .stat-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+
+    .stat-card-label {
+      color: #64748b;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .stat-card-icon {
+      width: 31px;
+      height: 31px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: .92rem;
+    }
+
+    .stat-cost .stat-card-icon { background: #d1fae5; }
+    .stat-penalty .stat-card-icon { background: #fee2e2; }
+    .stat-lunch .stat-card-icon { background: #ffedd5; }
+    .stat-breakfast .stat-card-icon { background: #dbeafe; }
+
+    .stat-card-value {
+      position: relative;
+      z-index: 2;
+      color: #0f172a;
+      font-size: 1.05rem;
+      font-weight: 950;
+      line-height: 1.3;
+    }
+
+    .stat-card-value small {
+      color: #64748b;
+      font-size: .64rem;
+      font-weight: 700;
+    }
+
+    .stat-card-foot {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+      color: #94a3b8;
+      font-size: .65rem;
+      font-weight: 600;
+    }
+
+    .absence-progress {
+      height: 5px;
+      overflow: hidden;
+      margin-top: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+    }
+
+    .absence-progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      transition: width .4s ease;
+    }
+
+    .stat-lunch .absence-progress-bar {
+      background: linear-gradient(90deg, #fb923c, #ea580c);
+    }
+
+    .stat-breakfast .absence-progress-bar {
+      background: linear-gradient(90deg, #60a5fa, #2563eb);
+    }
+
+    .dashboard-main-panel {
+      margin-bottom: 16px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 30px -22px rgba(15,23,42,.35);
+    }
+
+    .dashboard-panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .dashboard-panel-title-wrap {
+      min-width: 0;
+    }
+
+    .dashboard-panel-eyebrow {
+      margin-bottom: 2px;
+      color: #4f46e5;
+      font-size: .68rem;
+      font-weight: 900;
+    }
+
+    .dashboard-panel-title {
+      margin: 0 !important;
+      color: #0f172a !important;
+      font-size: .98rem !important;
+      font-weight: 900 !important;
+    }
+
+    .dashboard-panel-description {
+      margin-top: 4px;
+      color: #64748b;
+      font-size: .73rem;
+      line-height: 1.7;
+    }
+
+    .dashboard-security-note {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      color: #854d0e;
+      background: #fffbeb;
+      gap: 8px;
+      font-size: .72rem;
+      line-height: 1.7;
+    }
+
+    .dashboard-security-note span:first-child {
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .dashboard-search-box {
+      margin-bottom: 12px;
+      padding: 11px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f8fafc, #fff);
+    }
+
+    .dashboard-search-box label {
+      margin-bottom: 6px;
+      color: #475569;
+      font-size: .75rem;
+    }
+
+    .dashboard-search-row {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dashboard-search-row input {
+      min-width: 0;
+      margin: 0;
+      padding: 10px 12px;
+      background: #fff;
+    }
+
+    .dashboard-search-row button {
+      flex-shrink: 0;
+      width: auto;
+      padding: 9px 11px;
+      box-shadow: none;
+      font-size: .74rem;
+    }
+
+    .modern-action-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .modern-action-button {
+      min-height: 43px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      box-shadow: none;
+      font-size: .76rem;
+    }
+
+    .modern-action-button.select-all {
+      color: #3730a3;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+    }
+
+    .modern-action-button.clear-all {
+      color: #475569;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+
+    .modern-price-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 13px;
+      border: 1px solid #bbf7d0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+    }
+
+    .modern-price-summary-item {
+      padding: 11px 12px;
+    }
+
+    .modern-price-summary-item + .modern-price-summary-item {
+      border-right: 1px solid #bbf7d0;
+    }
+
+    .modern-price-label {
+      display: block;
+      margin-bottom: 2px;
+      color: #166534;
+      font-size: .67rem;
+      font-weight: 700;
+    }
+
+    .modern-price-value {
+      color: #14532d;
+      font-size: .9rem;
+      font-weight: 950;
+    }
+
+    .dashboard-table-shell {
+      overflow: hidden;
+      margin: 10px 0 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .dashboard-table-shell .table-container {
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .dashboard-table-shell .mobile-table th {
+      padding: 11px 6px;
+      color: #475569;
+      background: #f8fafc;
+      font-size: .74rem;
+    }
+
+    .dashboard-table-shell .mobile-table td {
+      padding: 10px 6px;
+      font-size: .78rem;
+    }
+
+    .dashboard-primary-action {
+      min-height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 12px 24px -12px rgba(5,150,105,.65);
+      font-size: .84rem;
+    }
+
+    .dashboard-empty-state,
+    .dashboard-closed-state,
+    .dashboard-banned-state {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+      padding: 22px 16px;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .dashboard-closed-state {
+      border: 1px solid #fde68a;
+      color: #78350f;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    }
+
+    .dashboard-banned-state {
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+      background: linear-gradient(135deg, #fff1f2, #fee2e2);
+    }
+
+    .dashboard-state-icon {
+      width: 54px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.65);
+      font-size: 1.65rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .dashboard-state-title {
+      justify-content: center;
+      margin-bottom: 5px !important;
+      color: inherit !important;
+      font-size: .98rem !important;
+    }
+
+    .dashboard-state-text {
+      color: inherit;
+      font-size: .75rem;
+      line-height: 1.8;
+      opacity: .9;
+    }
+
+    .dashboard-reserved-hero {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 13px;
+      border: 1px solid #a7f3d0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+      gap: 11px;
+    }
+
+    .dashboard-reserved-icon {
+      width: 43px;
+      min-width: 43px;
+      height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 10px 20px -12px rgba(5,150,105,.65);
+      font-size: 1.15rem;
+    }
+
+    .dashboard-reserved-title {
+      margin: 0 !important;
+      color: #065f46 !important;
+      font-size: .88rem !important;
+    }
+
+    .dashboard-reserved-description {
+      margin-top: 2px;
+      color: #047857;
+      font-size: .69rem;
+    }
+
+    .dashboard-price-badge {
+      flex-shrink: 0;
+      padding: 6px 9px;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      color: #065f46;
+      background: #ecfdf5;
+      font-size: .7rem;
+      font-weight: 900;
+    }
+
+    @media (max-width: 390px) {
+      .user-dashboard-hero {
+        padding: 17px;
+      }
+
+      .user-profile-name {
+        max-width: 185px;
+        font-size: 1rem;
+      }
+
+      .user-hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 20px;
+      }
+
+      .dashboard-stats-grid {
+        margin-right: 7px;
+        margin-left: 7px;
+        gap: 7px;
+      }
+
+      .dashboard-stat-card {
+        min-height: 104px;
+        padding: 11px;
+      }
+
+      .stat-card-label {
+        font-size: .67rem;
+      }
+
+      .stat-card-value {
+        font-size: .93rem;
+      }
+
+      .dashboard-main-panel {
+        padding: 13px;
+      }
+
+      .dashboard-search-row {
+        flex-wrap: wrap;
+      }
+
+      .dashboard-search-row input {
+        width: 100%;
+        flex-basis: 100%;
+      }
+
+      .dashboard-search-row button {
+        flex: 1;
+      }
+    }
+
+    @media (min-width: 541px) {
+      .dashboard-stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* ===== مودال گزارش کامل غیبت‌های کاربر ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 100%);
+      color: #fff;
+    }
+
+    .modal-header h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+
+    .modal-close {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: none;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .absence-summary {
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    /* تنظیم اختصاصی فضای داشبورد کاربر */
+    #user-section {
+      width: 100%;
+    }
+
+    #user-section.hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .content-area {
+        padding-right: 12px;
+        padding-left: 12px;
+      }
+    }
+    /* ===== طراحی جدید صفحه ورود ===== */
+    .login-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      max-width: 480px;
+      margin: 24px auto 16px;
+      padding: 0;
+      border: 1px solid #dbe4f4;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 65px -25px rgba(30, 41, 100, 0.28);
+      animation: loginAppear 0.55s ease-out both;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      top: -130px;
+      left: -90px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .login-hero {
+      position: relative;
+      padding: 27px 25px 30px;
+      color: #fff;
+      background: linear-gradient(125deg, #312e81 0%, #4f46e5 58%, #0891b2 100%);
+    }
+
+    .login-hero::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      left: -50px;
+      bottom: -105px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .login-brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-brand-icon {
+      display: grid;
+      place-items: center;
+      flex: 0 0 52px;
+      width: 52px;
+      height: 52px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 17px;
+      background: rgba(255, 255, 255, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.23);
+      backdrop-filter: blur(8px);
+      font-size: 25px;
+    }
+
+    .login-eyebrow {
+      display: inline-block;
+      margin-bottom: 3px;
+      color: #c7d2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .login-hero h2 {
+      display: block;
+      margin: 0;
+      color: #fff;
+      font-size: 1.24rem;
+      font-weight: 900;
+      line-height: 1.6;
+    }
+
+    .login-hero p {
+      position: relative;
+      z-index: 1;
+      margin-top: 15px;
+      color: #e0e7ff;
+      font-size: 0.84rem;
+      line-height: 1.9;
+    }
+
+    .login-form-area {
+      padding: 25px;
+    }
+
+    .login-field-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 9px;
+      color: #334155;
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+
+    .login-field-label::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 5px;
+      background: #4f46e5;
+    }
+
+    .login-input-wrap {
+      position: relative;
+    }
+
+    .login-input-icon {
+      position: absolute;
+      top: 50%;
+      right: 16px;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .login-input-wrap #license-input,
+    .login-input-wrap #admin-password-input {
+      height: 56px;
+      margin: 0;
+      padding: 12px 48px 12px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .login-input-wrap #license-input::placeholder,
+    .login-input-wrap #admin-password-input::placeholder {
+      color: #94a3b8;
+      font-size: 0.87rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .login-input-wrap #license-input:focus,
+    .login-input-wrap #admin-password-input:focus {
+      border-color: #6366f1;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+    }
+
+    .login-input-wrap:focus-within .login-input-icon {
+      color: #4f46e5;
+    }
+
+    .login-field-help {
+      margin: 9px 2px 22px;
+      color: #64748b;
+      font-size: 0.76rem;
+      line-height: 1.8;
+    }
+
+    .login-card .login-submit {
+      min-height: 53px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      background: linear-gradient(110deg, #4f46e5, #4338ca);
+      box-shadow: 0 12px 22px -9px rgba(79, 70, 229, 0.55);
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .login-card .login-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 26px -9px rgba(79, 70, 229, 0.58);
+    }
+
+    .login-card .login-submit:active {
+      transform: scale(0.98);
+    }
+
+    .login-submit-arrow {
+      display: inline-flex;
+      align-items: center;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .login-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 14px 18px;
+      border-top: 1px solid #edf2f7;
+      background: #fbfcff;
+      color: #64748b;
+      font-size: 0.74rem;
+      text-align: center;
+    }
+
+    @keyframes loginAppear {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== طراحی جدید صفحه انتظار ===== */
+    .app-loader {
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.66);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+    }
+
+    .app-loader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(99, 102, 241, 0.26), transparent 55%);
+      pointer-events: none;
+    }
+
+    .app-loader .loader-box {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 335px);
+      padding: 32px 25px 27px;
+      gap: 0;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 25px;
+      background: #fff;
+      box-shadow: 0 30px 75px rgba(2, 6, 23, 0.35);
+      text-align: center;
+      animation: loginAppear 0.3s ease-out both;
+    }
+
+    .loader-visual {
+      position: relative;
+      width: min(100%, 190px);
+      height: 112px;
+      margin: 0 auto 18px;
+    }
+
+    .loader-tableware {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .loader-part {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .loader-plate {
+      animation: loaderPlateLoop 5.3s linear infinite both;
+    }
+
+    .loader-fork {
+      animation: loaderForkLoop 5.3s linear infinite both;
+    }
+
+    .loader-spoon {
+      animation: loaderSpoonLoop 5.3s linear infinite both;
+    }
+
+    @keyframes loaderPlateLoop {
+      0%     { opacity: 0; transform: scale(.58) rotate(-14deg) translateY(8px); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      10%    { opacity: 1; transform: scale(1.06) rotate(3deg) translateY(0); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      13%    { opacity: 1; transform: scale(1) rotate(0); }
+      81.5%  { opacity: 1; transform: scale(1) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%    { opacity: 0; transform: scale(.72) rotate(12deg) translateY(7px); }
+      100%   { opacity: 0; transform: scale(.72) rotate(12deg) translateY(7px); }
+    }
+
+    @keyframes loaderForkLoop {
+      0%, 13% { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+      18%    { opacity: 1; transform: translateX(2px) rotate(2deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      22%    { opacity: 1; transform: translateX(0) rotate(0); }
+      81.5%  { opacity: 1; transform: translateX(0) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%    { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+      100%   { opacity: 0; transform: translateX(-20px) rotate(-14deg); }
+    }
+
+    @keyframes loaderSpoonLoop {
+      0%, 15.5% { opacity: 0; transform: translateX(20px) rotate(14deg); }
+      20.5%    { opacity: 1; transform: translateX(-2px) rotate(-2deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      24.5%    { opacity: 1; transform: translateX(0) rotate(0); }
+      81.5%    { opacity: 1; transform: translateX(0) rotate(0); animation-timing-function: cubic-bezier(.4,0,.7,.2); }
+      90%      { opacity: 0; transform: translateX(20px) rotate(14deg); }
+      100%     { opacity: 0; transform: translateX(20px) rotate(14deg); }
+    }
+
+    .loader-title {
+      color: #1e293b;
+      font-size: 1.02rem;
+      font-weight: 900;
+    }
+
+    .loader-description {
+      margin-top: 6px;
+      color: #64748b;
+      font-size: 0.8rem;
+      line-height: 1.8;
+    }
+
+    .loader-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 19px;
+    }
+
+    .loader-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6366f1;
+      animation: loaderPulse 1.1s ease-in-out infinite;
+    }
+
+    .loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes loaderPulse {
+      0%, 65%, 100% { opacity: 0.3; transform: translateY(0); }
+      32%           { opacity: 1; transform: translateY(-5px); }
+    }
+
+    @media (max-width: 420px) {
+      .login-card { margin-top: 14px; border-radius: 20px; }
+      .login-hero { padding: 24px 20px 26px; }
+      .login-form-area { padding: 22px 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .login-card,
+      .app-loader .loader-box,
+      .loader-tableware .loader-part,
+      .loader-dots span {
+        animation: none !important;
+      }
+      .loader-tableware .loader-part {
+        opacity: 1;
+        transform: none;
+      }
+    }
+.login-input-icon .license-input-svg {
+  display: block;
+  width: 21px;
+  height: 21px;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;font-family:'Doran',system-ui,-apple-system,sans-serif}
-body{background:linear-gradient(135deg,#e2e8f0 0%,#f8fafc 100%);color:var(--text);display:flex;justify-content:center;min-height:100vh;line-height:1.6}
-.app-wrapper{width:100%;max-width:540px;min-height:100vh;background:var(--surface);display:flex;flex-direction:column;position:relative;box-shadow:0 0 50px rgba(0,0,0,.07)}
-/* ===== هدر: همان گرادیان و فرم سایت اصلی ===== */
-.app-header{background:linear-gradient(135deg,#312e81 0%,#4f46e5 60%,#06b6d4 100%);color:#fff;padding:26px 20px;border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-glow);position:relative;overflow:hidden}
-.app-header h1{font-size:1.3rem;font-weight:900;display:flex;align-items:center;gap:10px}
-.app-header p{margin:6px 0 0;font-size:.82rem;color:#e0e7ff;opacity:.9}
-.content-area{padding:18px 14px;flex:1;overflow-y:auto}
-/* ===== کارت اصلی: همان استایل .card سایت ===== */
-.card{background:var(--card-bg);border-radius:var(--radius-md);padding:18px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow-md);backdrop-filter:blur(10px)}
-.card h2{margin:0 0 6px;font-size:1.05rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
-.card .hint{font-size:.8rem;color:var(--text-muted);margin-bottom:14px}
-/* ===== ردیف هر نفر؛ هم‌خانواده dashboard-stat-card سایت ===== */
-.rank-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px;border:1px solid rgba(226,232,240,.9);border-radius:18px;background:rgba(255,255,255,.96);box-shadow:0 12px 28px -18px rgba(15,23,42,.36);backdrop-filter:blur(14px);transition:transform .2s ease,box-shadow .2s ease}
-.rank-card:hover{transform:translateY(-2px);box-shadow:0 18px 34px -20px rgba(15,23,42,.45)}
-.rank-card::after{content:"";position:absolute;width:62px;height:62px;left:-28px;bottom:-30px;border-radius:50%;background:#d1fae5;opacity:.7}
-.rank-badge{position:relative;z-index:2;width:38px;height:38px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--primary-light);color:var(--primary);font-weight:900;font-size:1rem}
-.rank-card:nth-child(-n+3) .rank-badge{background:linear-gradient(135deg,var(--primary),var(--primary-hover));color:#fff;box-shadow:var(--shadow-glow)}
-.rank-main{position:relative;z-index:2;flex:1;min-width:0}
-.rank-name{font-weight:800;color:var(--text);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rank-desc{font-size:.72rem;font-weight:600;color:#94a3b8;margin-top:2px}
-.rank-score{position:relative;z-index:2;text-align:center;flex:0 0 auto}
-.rank-score b{display:block;font-size:1.05rem;font-weight:950;color:var(--text);line-height:1.3}
-.rank-score small{color:var(--text-muted);font-size:.64rem;font-weight:700}
-/* نوار پیشرفت حضور؛ همان absence-progress سایت با رنگ موفقیت */
-.progress{height:6px;overflow:hidden;margin-top:8px;border-radius:999px;background:#e2e8f0}
-.progress-bar{height:100%;border-radius:inherit;background:linear-gradient(90deg,#10b981,#059669);transition:width .4s ease}
-.empty{text-align:center;color:var(--text-muted);font-size:.85rem;font-weight:700;padding:22px 10px}
-button{width:100%;padding:12px 18px;font-size:.92rem;font-weight:700;border-radius:var(--radius-sm);border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .2s;box-shadow:var(--shadow-sm)}
-button:active{transform:scale(.97)}
-.btn-primary{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-hover) 100%);color:#fff}
-.note{background:#f8fafc;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:.78rem;color:var(--text-muted);line-height:1.8}
-</style>
+.login-brand-mark {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(145deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
+  transition: transform .25s ease, background .25s ease;
+}
+
+.login-brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.28) 50%, transparent 62%);
+  transform: translateX(-75%) rotate(12deg);
+  animation: brandShine 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.login-brand-mark svg {
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+}
+
+.login-card:hover .login-brand-mark {
+  transform: translateY(-2px) rotate(-3deg);
+  background: linear-gradient(145deg, rgba(255,255,255,.3), rgba(255,255,255,.1));
+}
+
+.login-brand-copy {
+  min-width: 0;
+}
+
+@keyframes brandShine {
+  0%, 55% { transform: translateX(-75%) rotate(12deg); }
+  85%, 100% { transform: translateX(75%) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-brand-mark,
+  .login-brand-mark::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+  </style>
 </head>
 <body>
+<div id="loader" class="app-loader" role="status" aria-live="polite" aria-label="در حال بارگذاری">
+  <div class="loader-box">
+    <div class="loader-visual" aria-hidden="true">
+      <svg class="loader-tableware" viewBox="0 0 190 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="loader-part loader-fork" stroke="#4F46E5" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M26 23V40M34 23V40M42 23V40M50 23V40M26 40C26 49 31 53 38 53V86M50 40C50 49 45 53 38 53" />
+        </g>
+        <g class="loader-part loader-plate">
+          <circle cx="95" cy="55" r="37" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3.5" />
+          <circle cx="95" cy="55" r="28" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="2.5" />
+          <circle cx="95" cy="55" r="21" stroke="#FFFFFF" stroke-width="2" />
+          <ellipse cx="86" cy="39" rx="7" ry="3.5" fill="#FFFFFF" fill-opacity=".8" />
+        </g>
+        <g class="loader-part loader-spoon" stroke="#0891B2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M153 48V86" />
+          <ellipse cx="153" cy="34" rx="10" ry="14" fill="#CFFAFE" />
+        </g>
+      </svg>
+    </div>
+    <div class="loader-title">در حال آماده‌سازی سامانه</div>
+    <div class="loader-description">لطفاً شکیبا باشید؛ اطلاعات شما در حال بارگذاری است.</div>
+    <div class="loader-dots" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- مودال گزارش کامل غیبت‌های کاربر -->
+<div id="report-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3><span class="icon-slot" data-ui-icon="report"></span><span id="report-modal-title">گزارش غیبت‌ها</span></h3>
+      <button class="modal-close" onclick="closeReportModal()"><span class="icon-slot" data-ui-icon="close"></span></button>
+    </div>
+    <div class="modal-body" id="report-modal-body"></div>
+  </div>
+</div>
+
 <div class="app-wrapper">
+  
   <header class="app-header">
-    <h1>🏆 خوش‌حضورترین‌ها</h1>
-    <p>رتبه‌بندی بر اساس درصد حضور از وعده‌های انتخابی هر فرد — فقط ۱۰ نفر اول</p>
+    <h1><img class="app-header-meal-art" src="./food-header-3d.png" alt="" width="40" height="40" aria-hidden="true" decoding="async"> سامانه هوشمند رزرو ماهانه غذا</h1>
+    <p>رزرواسیون یک‌ماهه، محاسبه مبالغ و مدیریت هوشمند انصراف</p>
   </header>
 
-  <main class="content-area">
-    <section class="card">
-      <h2>⭐ ۱۰ نفر برتر</h2>
-      <p class="hint">هر نفر بر اساس وعده‌هایی سنجیده شده که خودش انتخاب کرده است؛ درصد حضور بالاتر یعنی رتبه بهتر.</p>
-      <div id="list"><p class="empty">در حال دریافت اطلاعات…</p></div>
-    </section>
+  <main class="content-area"><!-- بخش ورود -->
+<div id="login-section" class="card login-card">
+  <div class="login-hero">
+    <div class="login-brand">
+  <div class="login-brand-icon login-brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 5.5 39.5 14.25v17.5L24 40.5 8.5 31.75v-17.5L24 5.5Z"
+        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M17 24.5 21.5 29 31.5 19"
+        stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="35.5" cy="11.5" r="3.5" fill="#67E8F9"/>
+    </svg>
+  </div>
+  <div class="login-brand-copy">
+    <span class="login-eyebrow">سامانه هوشمند رزرو غذا</span>
+    <h2>ورود به حساب کاربری</h2>
+  </div>
+</div>
+<p>برای مشاهده برنامه غذایی و مدیریت رزروهای خود، شماره پرونده طلبگی‌تان را وارد کنید.</p>
 
-    <div class="note">این اطلاعات به‌صورت خودکار از سوابق حضور دوره‌های قبل در سامانه ساخته می‌شود و نیازی به ورود دستی ندارد.</div>
-    <div style="height:14px"></div>
-    <button class="btn-primary" onclick="loadData()">↻ تازه‌سازی اطلاعات</button>
+  </div>
+
+  <div class="login-form-area">
+    <label for="license-input" class="login-field-label">شماره پرونده طلبگی</label>
+
+    <div class="login-input-wrap">
+      <span class="login-input-icon" aria-hidden="true">
+  <svg
+    class="license-input-svg"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    fill="none"
+  >
+    <rect x="4.25" y="3.25" width="15.5" height="17.5" rx="3.2"
+      stroke="currentColor" stroke-width="1.6"/>
+    <path d="M8 8h8M8 11.5h5.5"
+      stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="15.9" cy="15.7" r="2.1"
+      fill="#fff" stroke="currentColor" stroke-width="1.5"/>
+    <path d="M17.45 17.25 19 18.8"
+      stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </svg>
+</span>
+
+      <input
+        type="text"
+        id="license-input"
+        placeholder="شماره پرونده خود را وارد کنید"
+        inputmode="numeric"
+        enterkeyhint="go"
+        autocomplete="off"
+        oninput="hideAdminPasswordPrompt()"
+        onkeydown="if (event.key === 'Enter') login()"
+      >
+    </div>
+
+    <p class="login-field-help">می‌توانید شماره پرونده را با ارقام فارسی یا انگلیسی وارد کنید.</p>
+
+    <div id="admin-password-group" class="hidden">
+      <label for="admin-password-input" class="login-field-label">رمز مدیر سامانه</label>
+      <div class="login-input-wrap">
+        <input
+          type="password"
+          id="admin-password-input"
+          placeholder="فقط مدیر سامانه وارد کند"
+          autocomplete="current-password"
+          onkeydown="if (event.key === 'Enter') login()"
+        >
+      </div>
+      <p id="admin-password-help" class="login-field-help">رمز فقط برای مدیر سامانه لازم است.</p>
+    </div>
+
+    <button type="button" onclick="login()" class="login-submit">
+      <span>ورود به سامانه</span>
+      <span class="login-submit-arrow icon-slot" data-ui-icon="arrowLeft" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="login-footer">
+    <span class="icon-slot" data-ui-icon="sparkle" aria-hidden="true"></span>
+    <span>سامانه ثبت‌نام و مدیریت وعده‌های غذایی</span>
+  </div>
+</div>
+
+    <!-- داشبورد حرفه‌ای کاربر -->
+    <div id="user-section" class="user-dashboard hidden">
+      <!-- هدر اختصاصی کاربر -->
+      <section class="user-dashboard-hero">
+        <div class="user-hero-top">
+          <div class="user-profile-group">
+            <div class="user-avatar">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+
+
+            <div style="min-width: 0;">
+              <div class="user-hello">خوش آمدید سرورم</div>
+              <div id="user-name-display" class="user-profile-name"></div>
+
+              <div class="user-profile-meta">
+                <span class="user-profile-chip"><span class="icon-slot" data-ui-icon="lock"></span> حساب کاربری فعال</span>
+                <span class="user-profile-chip"><span class="icon-slot" data-ui-icon="food"></span> رزرو غذای ماهانه</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="button"
+                  onclick="logout()"
+                  class="user-logout-btn"
+                  title="خروج از حساب کاربری"
+                  aria-label="خروج از حساب کاربری">
+            <span class="icon-slot" data-ui-icon="logout"></span>
+          </button>
+        </div>
+
+        <div class="user-hero-bottom">
+          <div>
+            <div class="user-period-caption">دوره فعال سامانه</div>
+            <div id="form-title-display" class="user-period-title">
+              دوره ماهانه
+            </div>
+          </div>
+
+          <span id="form-status-badge" class="user-form-status">
+            <span class="status-pulse"></span>
+            <span class="status-text">در حال بررسی...</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- کارت‌های اطلاعاتی -->
+      <section class="dashboard-stats-grid">
+
+        <article class="dashboard-stat-card stat-cost">
+          <div class="stat-card-head">
+            <span class="stat-card-label">هزینه کل دوره</span>
+            <span class="stat-card-icon" data-ui-icon="card"></span>
+          </div>
+
+          <div id="user-cost-display" class="stat-card-value">
+            ۰ <small>تومان</small>
+          </div>
+
+          <div class="stat-card-foot">
+            براساس وعده‌های رزروشده
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-penalty">
+          <div class="stat-card-head">
+            <span class="stat-card-label">نمره منفی</span>
+            <span class="stat-card-icon" data-ui-icon="warning"></span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-penalty-display">0</span>
+            <small>امتیاز</small>
+          </div>
+
+          <div class="stat-card-foot">
+            محدودیت نهایی در امتیاز ۷
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-lunch">
+          <div class="stat-card-head">
+            <span class="stat-card-label">غیبت ناهار</span>
+            <span class="stat-card-icon" data-ui-icon="food"></span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-abs-lunch">0</span>
+            <small>از نصاب ۲</small>
+          </div>
+
+          <div class="absence-progress">
+            <div id="user-lunch-progress" class="absence-progress-bar"></div>
+          </div>
+
+          <div class="stat-card-foot">
+            با رسیدن به ۲ غیبت، حساب محدود می‌شود
+          </div>
+        </article>
+
+        <article class="dashboard-stat-card stat-breakfast">
+          <div class="stat-card-head">
+            <span class="stat-card-label">غیبت صبحانه</span>
+            <span class="stat-card-icon" data-ui-icon="sunrise"></span>
+          </div>
+
+          <div class="stat-card-value">
+            <span id="user-abs-breakfast">0</span>
+            <small>از نصاب ۴</small>
+          </div>
+
+          <div class="absence-progress">
+            <div id="user-breakfast-progress" class="absence-progress-bar"></div>
+          </div>
+
+          <div class="stat-card-foot">
+            با رسیدن به ۴ غیبت، حساب محدود می‌شود
+          </div>
+        </article>
+
+      </section>
+
+      <!-- پیام مسدودی -->
+      <div id="banned-msg"
+           class="dashboard-banned-state"
+           style="display:none;">
+        <div class="dashboard-state-icon" data-ui-icon="ban"></div>
+
+        <h3 class="dashboard-state-title">
+          حساب کاربری شما محدود شده است
+        </h3>
+
+        <p class="dashboard-state-text">
+          سرورم، حساب شما به‌دلیل رسیدن به نصاب غیبت‌ها
+          (۲ غیبت ناهار یا ۴ غیبت صبحانه) یا نمره منفی مجاز
+          محدود شده است. برای فعال‌سازی مجدد، به مدیریت سامانه
+          مراجعه فرمایید.
+        </p>
+      </div>
+
+      <!-- محتوای فعال داشبورد -->
+      <div id="user-active-content">
+
+        <!-- پیام بسته بودن فرم -->
+        <div id="form-closed-msg"
+             class="dashboard-closed-state"
+             style="display:none;">
+
+          <div class="dashboard-state-icon" data-ui-icon="lock"></div>
+
+          <h3 class="dashboard-state-title">
+            مهلت ثبت‌نام این دوره پایان یافته است
+          </h3>
+
+          <p class="dashboard-state-text">
+            طبق تصمیم مدیریت، ثبت‌نام دوره جاری بسته شده است.
+            اطلاعات رزروهای قبلی شما همچنان از بخش مدیریت وعده‌ها
+            قابل مشاهده خواهد بود.
+          </p>
+        </div>
+
+        <!-- فرم ثبت‌نام اولیه ماهانه -->
+        <section id="reservation-table-container"
+                 class="dashboard-main-panel hidden">
+
+          <div class="dashboard-panel-head">
+            <div class="dashboard-panel-title-wrap">
+              <div class="dashboard-panel-eyebrow">
+                ثبت‌نام دوره جاری
+              </div>
+
+              <h3 class="dashboard-panel-title">
+                انتخاب وعده‌های غذایی
+              </h3>
+
+              <p class="dashboard-panel-description">
+                وعده‌های موردنظر خود را انتخاب کنید؛ مبلغ نهایی
+                هم‌زمان و به‌صورت خودکار محاسبه می‌شود.
+              </p>
+            </div>
+
+            <span class="icon-slot" data-ui-icon="calendar"></span>
+          </div>
+
+          <div class="modern-action-bar">
+            <button type="button"
+                    class="modern-action-button select-all"
+                    onclick="toggleSelectAllMeals(true)">
+              <span class="icon-slot" data-ui-icon="sparkle"></span> انتخاب همه وعده‌ها
+            </button>
+
+            <button type="button"
+                    class="modern-action-button clear-all"
+                    onclick="toggleSelectAllMeals(false)">
+              <span class="icon-slot" data-ui-icon="close"></span> پاک‌کردن انتخاب‌ها
+            </button>
+          </div>
+
+          <div class="modern-price-summary">
+            <div class="modern-price-summary-item">
+              <span class="modern-price-label">تعداد انتخاب‌شده</span>
+
+              <span class="modern-price-value">
+                <span id="selected-count">0</span>
+                <small style="font-size:.65rem;">وعده</small>
+              </span>
+            </div>
+
+            <div class="modern-price-summary-item">
+              <span class="modern-price-label">مبلغ قابل پرداخت</span>
+
+              <span class="modern-price-value">
+                <span id="live-total-cost">0</span>
+                <small style="font-size:.65rem;">تومان</small>
+              </span>
+            </div>
+          </div>
+
+          <div class="dashboard-search-box">
+            <label for="reservation-date-search">
+              <span class="icon-slot" data-ui-icon="search"></span> جست‌وجوی سریع براساس تاریخ شمسی
+            </label>
+
+            <div class="dashboard-search-row">
+              <input type="text"
+                     id="reservation-date-search"
+                     placeholder="مثال: ۱۴۰۳/۰۲/۱۵ یا ۱۵">
+
+              <button type="button"
+                      class="btn-primary"
+                      onclick="searchReservationDate()">
+                جست‌وجو
+              </button>
+
+              <button type="button"
+                      class="btn-secondary"
+                      onclick="clearReservationDateSearch()">
+                همه
+              </button>
+            </div>
+
+            <p id="reservation-date-search-result"
+               style="font-size:.72rem; color:#64748b; margin-top:7px;"></p>
+          </div>
+
+          <div class="dashboard-table-shell">
+            <div class="table-container">
+              <table class="mobile-table" id="meals-grid"></table>
+            </div>
+          </div>
+
+          <button type="button"
+                  onclick="submitReservation()"
+                  class="dashboard-primary-action">
+            <span><span class="icon-slot" data-ui-icon="check"></span> تأیید و ثبت نهایی رزرو ماهانه</span>
+          </button>
+
+        </section>
+
+        <!-- مدیریت رزروها -->
+        <section id="already-reserved-container"
+                 class="dashboard-main-panel hidden">
+
+          <div class="dashboard-reserved-hero">
+            <div class="dashboard-reserved-icon" data-ui-icon="check"></div>
+
+            <div style="flex:1; min-width:0;">
+              <h3 class="dashboard-reserved-title">
+                برنامه غذایی شما ثبت شده است
+              </h3>
+
+              <p class="dashboard-reserved-description">
+                از جدول زیر وضعیت وعده‌ها را مشاهده و مدیریت کنید.
+              </p>
+            </div>
+
+            <span id="reserved-total-cost-badge"
+                  class="dashboard-price-badge">
+              مبلغ: ۰ تومان
+            </span>
+          </div>
+
+          <div class="dashboard-security-note">
+            <span class="icon-slot" data-ui-icon="clock"></span>
+
+            <div>
+              <strong>قانون تغییر رزرو:</strong>
+              انصراف، ثبت مجدد و افزودن وعده جدید فقط تا
+              <strong>ساعت ۱۵:۰۰ روز قبل از وعده</strong>
+              امکان‌پذیر است. بعد از پایان مهلت، آن وعده قفل می‌شود.
+            </div>
+          </div>
+
+          <div class="dashboard-search-box">
+            <label for="reserved-date-search">
+              <span class="icon-slot" data-ui-icon="search"></span> جست‌وجوی وعده براساس تاریخ شمسی
+            </label>
+
+            <div class="dashboard-search-row">
+              <input type="text"
+                     id="reserved-date-search"
+                     placeholder="مثال: ۱۴۰۳/۰۲/۱۵ یا ۱۵">
+
+              <button type="button"
+                      class="btn-primary"
+                      onclick="searchReservedDate()">
+                جست‌وجو
+              </button>
+
+              <button type="button"
+                      class="btn-secondary"
+                      onclick="clearReservedDateSearch()">
+                همه
+              </button>
+            </div>
+
+            <p id="reserved-date-search-result"
+               style="font-size:.72rem; color:#64748b; margin-top:7px;"></p>
+          </div>
+
+          <div class="dashboard-search-box">
+            <label for="bulk-mode">مدیریت گروهی وعده‌ها</label>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+              <select id="bulk-mode" onchange="updateBulkMeals(true)">
+                <option value="">عملیات تکی</option>
+                <option value="cancel">انصراف گروهی</option>
+                <option value="book">ثبت‌نام گروهی</option>
+              </select>
+              <label id="bulk-all-label" style="display:none">
+                <input type="checkbox" id="bulk-all" onchange="selectVisibleBulkMeals(this.checked)"> انتخاب همهٔ موارد قابل‌تغییر در جدول
+              </label>
+              <button type="button" id="bulk-apply" class="btn-primary" style="display:none" onclick="applyBulkMeals()"></button>
+            </div>
+          </div>
+
+          <div class="dashboard-table-shell">
+            <div class="table-container" style="max-height:380px;">
+              <table class="mobile-table">
+                <thead>
+                  <tr>
+                    <th>روز و تاریخ</th>
+                    <th>وعده</th>
+                    <th>وضعیت و هزینه</th>
+                    <th>عملیات</th>
+                  </tr>
+                </thead>
+
+                <tbody id="user-meals-list"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+
+    <!-- پنل مدیریت -->
+    <div id="admin-section" class="hidden">
+      <div class="card">
+        <div class="user-badge">
+          <div>
+            <div><span class="icon-slot" data-ui-icon="crown"></span> <strong>پنل مدیریت سامانه</strong></div>
+            <div style="font-size: 0.82rem; color: var(--text-muted);"><span id="admin-name-display"></span></div>
+          </div>
+          <button onclick="logout()" class="btn-danger">خروج</button>
+        </div>
+
+        <!-- کلید بستن / باز کردن فرم ثبت‌نام -->
+        <div class="card-sub" style="background: #f8fafc; border-color: #cbd5e1;">
+          <h3 style="color: #334155; margin-bottom: 6px;"><span class="icon-slot" data-ui-icon="lock"></span> وضعیت دسترسی و ثبت‌نام فرم</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">
+            وضعیت فعلی فرم: <strong id="admin-form-status-text" style="color: var(--primary);">در حال بررسی...</strong>
+          </p>
+          <button id="toggle-form-status-btn" onclick="toggleFormStatus()" class="btn-orange">
+            تغییر وضعیت فرم
+          </button>
+        </div>
+
+        <!-- گزارش مالی و دریافت مبالغ کاربران -->
+        <div class="card-sub" style="border-color: #a7f3d0; background: #f0fdf4;">
+          <h3 style="color: #065f46;"><span class="icon-slot" data-ui-icon="wallet"></span> گزارش مبالغ نهایی کاربران</h3>
+          <p style="font-size: 0.8rem; color: #166534; margin-bottom: 10px;">
+            مجموع کل درآمدهای دوره فعلی: <strong id="admin-total-income">0 تومان</strong>
+          </p>
+          <div class="table-container" style="max-height: 200px;">
+            <table class="mobile-table">
+              <thead>
+                <tr>
+                  <th>نام کاربر</th>
+                  <th>لایسنس</th>
+                  <th>تعداد وعده</th>
+                  <th>مبلغ نهایی (تومان)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-financial-list"></tbody>
+            </table>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <button onclick="loadFinancialReport()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="refresh"></span> بروزرسانی جدول مالی</button>
+            <button onclick="downloadFinancialCsv()" class="btn-success" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="download"></span> خروجی CSV مبالغ کاربران</button>
+          </div>
+        </div>
+
+        <!-- کاربران مسدود -->
+        <div class="card-sub" style="border-color: #fca5a5; background: #fffaf0;">
+          <h3 style="color: #c2410c;"><span class="icon-slot" data-ui-icon="ban"></span> کاربران مسدود شده</h3>
+          <p style="font-size: 0.75rem; color: #92400e; margin-bottom: 8px;">
+            <span class="icon-slot" data-ui-icon="pin"></span> ملاک مسدودی: ۲ غیبت در وعده‌های ناهار یا ۴ غیبت در وعده‌های صبحانه (وعده شام معاف است).
+          </p>
+          <div class="table-container" style="max-height: 220px;">
+            <table class="mobile-table">
+              <thead>
+                <tr>
+                  <th>کاربر</th>
+                  <th>نمره منفی</th>
+                  <th>غیبت (ن/ص)</th>
+                  <th>عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="banned-users-list"></tbody>
+            </table>
+          </div>
+          <button onclick="loadBannedUsers()" class="btn-primary" style="font-size: 0.82rem; padding: 8px;"><span class="icon-slot" data-ui-icon="refresh"></span> بروزرسانی مسدودی‌ها</button>
+        </div>
+
+        <!-- حضور و غیاب -->
+        <div class="card-sub">
+          <h3 style="color: var(--primary);"><span class="icon-slot" data-ui-icon="clipboard"></span> ثبت حضور و غیاب (CSV)</h3>
+          <label>انتخاب روز دوره ماهانه:</label>
+          <select id="csv-day-select" onchange="updateCsvMeals()"></select>
+
+          <label>وعده غذایی:</label>
+          <select id="csv-meal-select"></select>
+
+          <label>بارگذاری فایل حاضرین:</label>
+          <input type="file" id="csv-file-input" accept=".csv">
+          <button onclick="processAttendanceCsv()" class="btn-primary">بررسی و اعمال نمرات منفی</button>
+        </div>
+
+        <!-- خروجی CSV جزئیات رزروها -->
+        <div class="card-sub">
+          <h3 style="color: #ea580c;"><span class="icon-slot" data-ui-icon="chart"></span> دریافت خروجی ریز رزروها</h3>
+          <label>فیلتر روز:</label>
+          <select id="export-day-select"><option value="all">-- تمام روزهای ماه --</option></select>
+
+          <label>فیلتر وعده:</label>
+          <select id="export-meal-select"><option value="all">-- تمام وعده‌ها --</option></select>
+          <button onclick="downloadCustomCsv()" class="btn-orange">دریافت فایل CSV</button>
+        </div>
+
+        <!-- تنظیم ماه جدید و مبالغ وعده‌ها -->
+        <div class="card-sub">
+          <h3 style="color: #059669;"><span class="icon-slot" data-ui-icon="settings"></span> تعریف و انتشار ماه جدید و قیمت‌ها</h3>
+          <label>عنوان دوره ماهانه:</label>
+          <input type="text" id="cfg-title" value="دوره یک‌ماهه اردیبهشت">
+
+          <label>تاریخ شروع دوره:</label>
+          <input type="date" id="cfg-start-date" onchange="renderAdminScheduleBuilder()">
+
+          <label>وضعیت باز/بسته بودن هنگام انتشار:</label>
+          <select id="cfg-is-open">
+            <option value="true">باز (کاربران می‌توانند رزرو کنند)</option>
+            <option value="false">بسته (ثبت‌نام غیرفعال است)</option>
+          </select>
+
+          <div style="background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
+            <label style="color:#3730a3; margin-bottom:6px;"><span class="icon-slot" data-ui-icon="coins"></span> تعیین قیمت هر وعده (تومان):</label>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <div style="flex:1; min-width: 100px;">
+                <span style="font-size:0.75rem; color:#475569;">صبحانه:</span>
+                <input type="number" id="cfg-price-breakfast" value="15000" style="margin-bottom:0;">
+              </div>
+              <div style="flex:1; min-width: 100px;">
+                <span style="font-size:0.75rem; color:#475569;">ناهار:</span>
+                <input type="number" id="cfg-price-lunch" value="35000" style="margin-bottom:0;">
+              </div>
+              <div style="flex:1; min-width: 100px;">
+                <span style="font-size:0.75rem; color:#475569;">شام:</span>
+                <input type="number" id="cfg-price-dinner" value="30000" style="margin-bottom:0;">
+              </div>
+            </div>
+          </div>
+
+          <label>تنظیم وعده‌های مجاز برای ۳۰ روز ماه:</label>
+          <div id="days-schedule-builder" style="max-height: 280px; overflow-y: auto;"></div>
+
+          <button onclick="saveNewMonthConfig()" class="btn-success" style="margin-top: 12px;">انتشار برنامه ماهانه جدید و قیمت‌ها</button>
+        </div>
+      </div>
+    </div>
+
   </main>
 </div>
 
 <script>
-// همان SCRIPT_URL فعلی سایت اصلی — اکشن getRanking روی همان بک‌اند (Users + Reservations)
-var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyX4vQmcG1-yHTWkoAFkY0JlRlg3Yy_EeY3_8cpheQjlPtUtpN5sUJsXt3fwe4k88Sh/exec';
-// کلید مخصوص اپ — باید عیناً با RANKING_KEY در بک‌اند یکی باشد
-var RANKING_KEY = '873bdcf796504f37a1488ef8';
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyX4vQmcG1-yHTWkoAFkY0JlRlg3Yy_EeY3_8cpheQjlPtUtpN5sUJsXt3fwe4k88Sh/exec";
 
-// تبدیل همه ارقام انگلیسی به فارسی (۰۱۲۳۴۵۶۷۸۹) — برای نمایش رتبه، درصد و آمار
-function faNum(v){
-  return String(v == null ? '' : v).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
-}
-async function loadData(){
-  const list = document.getElementById('list');
-  list.innerHTML = '<p class="empty">در حال دریافت اطلاعات…</p>';
-  let items = [];
-  try{
-    const r = await fetch(SCRIPT_URL + '?action=getRanking&k=' + encodeURIComponent(RANKING_KEY));
-    const j = await r.json();
-    if(j && j.success && Array.isArray(j.good)) items = j.good.slice(0,10);
-  }catch(e){ console.warn('getRanking failed', e); }
+  const TOTAL_MONTH_DAYS = 30;
+  const ALL_MEALS = ["صبحانه", "ناهار", "شام"];
 
-  if(!items.length){
-    list.innerHTML = '<p class="empty">فعلاً اطلاعاتی برای نمایش وجود ندارد.</p>';
-    return;
+  // 📌 نصاب‌های مسدودی جدید
+  const BAN_THRESHOLD_LUNCH = 2;      // ۲ غیبت ناهار
+  const BAN_THRESHOLD_BREAKFAST = 4;  // ۴ غیبت صبحانه (شام معاف)
+
+  let currentUser = null;
+  let sessionToken = "";
+  let lastSeenSnapshot = null;
+  let currentConfig = null;
+  let scheduleData = {};
+  let userCurrentReservations = [];
+  let currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
+  let cachedFinancialData = [];
+
+  function escapeHtml(value) {
+    return String(value ?? "").replace(/[&<>\"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+    })[char]);
   }
-  list.innerHTML = items.map(function(p,i){
-    const pct = Math.round((Number(p.score) || 0) / 5 * 100);
-    const evaluated = Number(p.evaluated) || ((Number(p.present)||0) + (Number(p.absent)||0) + (Number(p.pardoned)||0));
-    const absentAll = (Number(p.absent)||0) + (Number(p.pardoned)||0);
-    const desc = p.desc ? faNum(p.desc) : ('حاضر: ' + faNum(p.present||0) + ' از ' + faNum(evaluated) + ' وعده • غیبت: ' + faNum(absentAll));
-    return '<div class="rank-card">' +
-      '<div class="rank-badge">' + faNum(i+1) + '</div>' +
-      '<div class="rank-main"><div class="rank-name">' + escapeHtml(p.name || '') + '</div>' +
-      '<div class="rank-desc">' + escapeHtml(desc) + '</div>' +
-      '<div class="progress"><div class="progress-bar" style="width:' + pct + '%"></div></div></div>' +
-      '<div class="rank-score"><b>' + faNum(pct) + '٪</b><small>حضور</small></div></div>';
-  }).join('');
+
+  function csvCell(value) {
+    let text = String(value ?? "");
+    if (/^[\s\u0000-\u001f\u200B-\u200D\uFEFF]*[=+\-@]/.test(text)) text = "'" + text;
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+
+  function expireClientSession() {
+    currentUser = null;
+    sessionToken = "";
+    lastSeenSnapshot = null;
+    userCurrentReservations = [];
+    cachedFinancialData = [];
+    currentConfig = null;
+    scheduleData = {};
+    currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
+    document.getElementById('user-section').classList.add('hidden');
+    document.getElementById('admin-section').classList.add('hidden');
+    document.getElementById('login-section').classList.remove('hidden');
+    document.getElementById('license-input').value = "";
+    document.getElementById('admin-password-input').value = "";
+    document.getElementById('admin-password-group').classList.add('hidden');
+  }
+
+  function hideAdminPasswordPrompt() {
+    document.getElementById('admin-password-input').value = "";
+    document.getElementById('admin-password-group').classList.add('hidden');
+  }
+
+async function apiFetch(url, options) {
+  const requestOptions = { ...options };
+  if (url === SCRIPT_URL && String(requestOptions.method || "GET").toUpperCase() === "POST") {
+    let payload = {};
+    try { payload = JSON.parse(requestOptions.body || "{}"); } catch (e) {}
+    payload.sessionToken = sessionToken;
+    requestOptions.body = JSON.stringify(payload);
+  }
+  
+  const response = await fetch(url, requestOptions);
+  let responseData = null;
+  try { responseData = await response.clone().json(); } catch (e) {}
+
+  if (responseData) {
+    // نمایش هشدار در صورت تلاش برای نفوذ یا دسترسی غیرمجاز
+    if (responseData.hackerDetected || responseData.securityAlert) {
+      alert(responseData.message || "فکر کردی خیلی زرنگی؟! دسترسی مسدود شد.");
+      expireClientSession();
+      return response;
+    }
+    if (responseData.code === "AUTH_REQUIRED" && currentUser) {
+      expireClientSession();
+      alert(responseData.message || "نشست شما منقضی شده است؛ دوباره وارد شوید.");
+    }
+  }
+  return response;
 }
-function escapeHtml(s){
-  return String(s||'').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; });
-}
-loadData();
+
+  const UI_ICON_PATHS = Object.freeze({
+    food: '<circle cx="14" cy="12" r="7.7"/><circle cx="14" cy="12" r="4.7"/><circle class="icon-accent-strong" cx="14" cy="12" r="1.1"/><path d="M3.5 3v5.2m-2-5.2v3.4m4-3.4v3.4M1.5 6.4c0 2.1.8 3.2 2 3.2s2-.9 2-3.2M3.5 9.6V21"/>',
+    report: '<path d="M5 3.5h9l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V3.5Z"/><path d="M14 3.5v5h5M8 17v-3m4 3v-6m4 6v-4"/><path class="icon-accent" d="M7.2 18h2v1h-2zm4-6h2v7h-2zm4 2h2v5h-2z"/>',
+    lock: '<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 15.2v2.4"/><circle class="icon-accent-strong" cx="12" cy="14.3" r="1.3"/>',
+    unlock: '<rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 8.3-2.4M12 15.2v2.4"/><circle class="icon-accent-strong" cx="12" cy="14.3" r="1.3"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18M7 14.5h4"/><rect class="icon-accent" x="15.2" y="12.5" width="3.3" height="3.3" rx=".8"/>',
+    warning: '<path class="icon-accent" d="m10.4 4.8-7 12.1a2 2 0 0 0 1.7 3h13.8a2 2 0 0 0 1.7-3l-7-12.1a1.9 1.9 0 0 0-3.2 0Z"/><path d="m10.4 4.8-7 12.1a2 2 0 0 0 1.7 3h13.8a2 2 0 0 0 1.7-3l-7-12.1a1.9 1.9 0 0 0-3.2 0ZM12 9v4m0 3h.01"/>',
+    sunrise: '<path class="icon-accent" d="M7 17a5 5 0 0 1 10 0H7Z"/><path d="M3 18.5h18M5 15a7 7 0 0 1 14 0M12 3v3m-8 1 2 2m14-2-2 2M3 11h3m12 0h3"/>',
+    ban: '<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>',
+    calendar: '<rect x="3.5" y="5.5" width="17" height="15.5" rx="2.5"/><path class="icon-accent" d="M6 9h12v3H6z"/><path d="M7.5 3v5M16.5 3v5M3.5 9.5h17M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01"/>',
+    sparkle: '<path class="icon-accent" d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.5 15.5 4.7 4.7"/><circle class="icon-accent-strong" cx="10.5" cy="10.5" r="2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><circle class="icon-accent-strong" cx="12" cy="12" r="1.15"/>',
+    crown: '<path class="icon-accent" d="m3.5 8 4.7 3.5L12 5l3.8 6.5L20.5 8l-1.8 10H5.3L3.5 8Z"/><path d="m3.5 8 4.7 3.5L12 5l3.8 6.5L20.5 8l-1.8 10H5.3L3.5 8ZM6 21h12M5.8 15.5h12.4"/>',
+    wallet: '<path d="M4 6.5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h11M3 8.5h16M15.5 14h5.3"/><circle class="icon-accent-strong" cx="16" cy="14" r="1"/>',
+    refresh: '<path d="M20 7v5h-5M4 17v-5h5M5.7 9a7 7 0 0 1 11.8-2L20 12M4 12l2.5 5a7 7 0 0 0 11.8-2"/><path class="icon-accent" d="M7.1 7.3A6 6 0 0 1 16.2 6l1.3 1.1-2.2 2.2-1.1-1.1a3 3 0 0 0-4.4 0L7.1 7.3Zm9.8 9.4a6 6 0 0 1-9.1 1.3l-1.3-1.1 2.2-2.2 1.1 1.1a3 3 0 0 0 4.4 0l2.7.9Z"/>',
+    download: '<path d="M12 3v12m-4-4 4 4 4-4M4 17v3h16v-3"/><path class="icon-accent" d="M5 18h14v1H5z"/>',
+    pin: '<path class="icon-accent" d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
+    clipboard: '<rect x="5" y="4.5" width="14" height="17" rx="2.2"/><path d="M9 4.5v-1h6v1M8.5 11h7M8.5 15h7M8.5 19h3.5"/><path class="icon-accent-strong" d="m14 18 1.2 1.2 2.8-3"/>',
+    chart: '<path d="M4 20V5m0 15h17"/><path class="icon-accent" d="M7.5 16h2v4h-2zm4.5-7h2v11h-2zm4.5 3h2v8h-2z"/><path d="M8.5 16v4m4.5-11v11m4.5-8v8"/>',
+    settings: '<path d="M12 3.2v2m0 13.6v2M3.2 12h2m13.6 0h2M5.8 5.8l1.4 1.4m9.6 9.6 1.4 1.4m0-12.4-1.4 1.4m-9.6 9.6-1.4 1.4"/><circle cx="12" cy="12" r="7"/><circle class="icon-accent" cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="2.2"/>',
+    coins: '<ellipse cx="8.5" cy="6" rx="5.5" ry="2.7"/><path d="M3 6v9c0 1.5 2.5 2.7 5.5 2.7 1.2 0 2.2-.2 3.1-.5M3 10.5c0 1.5 2.5 2.7 5.5 2.7 1.1 0 2.1-.2 3-.5"/><ellipse class="icon-accent" cx="16.5" cy="15" rx="4.5" ry="2.3"/><path d="M12 15v4c0 1.3 2 2.3 4.5 2.3S21 20.3 21 19v-4m-9 4c0 1.3 2 2.3 4.5 2.3"/>',
+    check: '<circle class="icon-accent" cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="9"/><path d="m7.8 12.1 2.8 2.8 5.8-6"/>',
+    close: '<path d="m6.5 6.5 11 11m0-11-11 11"/>',
+    plus: '<path d="M12 5.5v13M5.5 12h13"/>',
+    moon: '<path class="icon-accent" d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/><path d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>',
+    logout: '<path d="M10 4H5.5A2.5 2.5 0 0 0 3 6.5v11A2.5 2.5 0 0 0 5.5 20H10M14 16l4-4-4-4M18 12H9"/><path class="icon-accent" d="M4.5 7.5A1.5 1.5 0 0 1 6 6h2v12H6a1.5 1.5 0 0 1-1.5-1.5v-9Z"/>',
+    arrowLeft: '<path d="M19 12H5m7 7-7-7 7-7"/><path class="icon-accent-strong" d="m5 12 7-7v14l-7-7Z"/>'
+  });
+
+  function uiIcon(name) {
+    const paths = UI_ICON_PATHS[name];
+    if (!paths) return '';
+    return `<svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${paths}</svg>`;
+  }
+
+  function renderIconSlots(root = document) {
+    root.querySelectorAll('[data-ui-icon]').forEach(slot => {
+      slot.innerHTML = uiIcon(slot.dataset.uiIcon);
+      slot.removeAttribute('data-ui-icon');
+    });
+  }
+
+  function showLoading(show) {
+    document.getElementById('loader').style.display = show ? 'flex' : 'none';
+  }
+
+  function isFormOpen() {
+    if (!currentConfig) return false;
+    const val = String(currentConfig.IsOpen).trim().toLowerCase();
+    return val === "true" || val === "1";
+  }
+
+  function toEnglishDigits(value) {
+    const persianDigits = "۰۱۲۳۴۵۶۷۸۹";
+    const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+    return String(value || "")
+      .replace(/[۰-۹]/g, d => persianDigits.indexOf(d))
+      .replace(/[٠-٩]/g, d => arabicDigits.indexOf(d));
+  }
+
+  // 📌 نرمال‌سازی شماره پرونده (هماهنگ با سرور):
+  // ارقام فارسی/عربی به انگلیسی تبدیل و صفرهای ابتدایی حذف می‌شوند
+  // تا شماره پرونده‌ای که در شیت به‌صورت عدد یا متن ذخیره شده، همیشه یکسان مقایسه شود.
+  function normalizeLicense(value) {
+    let s = toEnglishDigits(value).replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    if (/^\d+$/.test(s)) s = s.replace(/^0+(?=\d)/, "");
+    return s;
+  }
+
+  function formatMoney(num) {
+    return Number(num || 0).toLocaleString('fa-IR');
+  }
+
+  function formatDisplayNumber(value) {
+    return String(value ?? '').replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
+  }
+
+  function parseDateOnlyAsTehranSafeDate(dateValue) {
+    const match = String(dateValue || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return null;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    if (!year || !month || !day) return null;
+
+    return new Date(Date.UTC(year, month - 1, day, 12, 0, 0));
+  }
+
+  function getDayShamsiParts(dayNum) {
+    let baseDate = parseDateOnlyAsTehranSafeDate(currentConfig && currentConfig.StartDate);
+    
+    if (!baseDate) {
+      const now = new Date();
+      const tehranParts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tehran",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(now);
+
+      const getPart = type => tehranParts.find(p => p.type === type)?.value;
+      baseDate = new Date(Date.UTC(
+        Number(getPart("year")),
+        Number(getPart("month")) - 1,
+        Number(getPart("day")),
+        12, 0, 0
+      ));
+    }
+
+    const targetDate = new Date(baseDate);
+    targetDate.setUTCDate(baseDate.getUTCDate() + Number(dayNum) - 1);
+
+    const formatter = new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+      timeZone: "Asia/Tehran",
+      weekday: "short",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    });
+    const parts = formatter.formatToParts(targetDate);
+    const getVal = type => (parts.find(p => p.type === type) || {}).value || "";
+
+    return {
+      weekday: getVal("weekday"),
+      year: getVal("year"),
+      month: getVal("month"),
+      day: getVal("day")
+    };
+  }
+
+  function getDayShamsiInfo(dayNum) {
+    const p = getDayShamsiParts(dayNum);
+    return `${p.weekday} ${p.year}/${p.month}/${p.day}`;
+  }
+
+  function normalizeShamsiInput(value) {
+    let text = toEnglishDigits(value).replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    const numbers = text.match(/\d+/g);
+    if (!numbers) return null;
+
+    if (numbers.length === 1) {
+      const d = parseInt(numbers[0], 10);
+      if (d >= 1 && d <= 31) return { type: 'dayOnly', day: String(d).padStart(2, "0") };
+      return null;
+    }
+
+    let year, month, day;
+    if (numbers.length === 3) {
+      if (numbers[0].length >= 4) {
+        [year, month, day] = numbers.map(Number);
+      } else if (numbers[2].length >= 4) {
+        [day, month, year] = numbers.map(Number);
+      } else {
+        return null;
+      }
+      return {
+        type: 'full',
+        str: `${year}/${String(month).padStart(2, "0")}/${String(day).padStart(2, "0")}`
+      };
+    }
+    return null;
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    localStorage.removeItem('food_system_user');
+  });
+
+  // 🔔 اعلان درون‌صفحه‌ای هنگام ورود: نمره منفی جدید، غیبت جدید و مسدود شدن
+  function notifyUserOnLogin() {
+    if (!currentUser || currentUser.role === "admin") return;
+
+    const abs = currentUser.absences || { breakfast: 0, lunch: 0, dinner: 0 };
+    const penalty = Number(currentUser.penalty) || 0;
+    const isBanned = currentUser.banned === true;
+
+    const saved = lastSeenSnapshot;
+
+    if (saved && normalizeLicense(saved.license) === normalizeLicense(currentUser.license)) {
+      const sAbs = saved.absences || { breakfast: 0, lunch: 0, dinner: 0 };
+      const msgs = [];
+
+      if (penalty > (Number(saved.penalty) || 0)) {
+        msgs.push(`سرورم، ${penalty - Number(saved.penalty)} نمره منفی جدید برای شما ثبت شد.\nمجموع نمره منفی فعلی: ${penalty}`);
+      }
+      if (abs.lunch > (Number(sAbs.lunch) || 0)) {
+        msgs.push(`یک غیبت ناهار جدید برای شما ثبت شد.\nتعداد غیبت ناهار فعلی: ${abs.lunch} (نصاب مسدودی: ${BAN_THRESHOLD_LUNCH})`);
+      }
+      if (abs.breakfast > (Number(sAbs.breakfast) || 0)) {
+        msgs.push(`یک غیبت صبحانه جدید برای شما ثبت شد.\nتعداد غیبت صبحانه فعلی: ${abs.breakfast} (نصاب مسدودی: ${BAN_THRESHOLD_BREAKFAST})`);
+      }
+      if (isBanned && !saved.banned) {
+        msgs.push("سرورم، حساب شما به دلیل رسیدن به نصاب غیبت‌ها مسدود شده است. جهت فعال‌سازی به مدیریت سامانه مراجعه فرمایید.");
+      }
+
+      if (msgs.length > 0) {
+        setTimeout(() => alert("اعلان سامانه:\n\n" + msgs.join("\n\n—————————\n\n")), 400);
+      }
+    }
+
+    lastSeenSnapshot = {
+      license: normalizeLicense(currentUser.license),
+      penalty: penalty,
+      absences: abs,
+      banned: isBanned
+    };
+  }
+
+  async function login() {
+    // 📌 نرمال‌سازی ورودی: ارقام فارسی/عربی به انگلیسی و حذف صفرهای ابتدایی
+    const license = normalizeLicense(document.getElementById('license-input').value);
+    if (!license) return alert("سرورم، لطفاً شماره پرونده را وارد نمایید!");
+    const adminPassword = document.getElementById('admin-password-input').value;
+
+    showLoading(true);
+    try {
+      // تنظیمات عمومی مستقل از ورود است؛ هم‌زمان گرفتن آن زمان انتظار پس از ورود را کم می‌کند.
+      const configPromise = loadConfig().then(() => null, error => error);
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "login", license: license, adminPassword: adminPassword })
+      });
+      const data = await res.json();
+
+      if (data.code === "ADMIN_PASSWORD_REQUIRED") {
+        document.getElementById('admin-password-help').innerText = "حساب مدیر شناسایی شد؛ رمز مدیر را وارد کنید.";
+        document.getElementById('admin-password-group').classList.remove('hidden');
+        document.getElementById('admin-password-input').focus();
+        return;
+      }
+
+      if (data.success) {
+        const configError = await configPromise;
+        if (configError) throw configError;
+        const newSessionToken = String(data.sessionToken || "");
+        if (!newSessionToken || !data.user) throw new Error("نشست امن از سرور دریافت نشد.");
+        sessionToken = newSessionToken;
+        currentUser = data.user;
+        document.getElementById('admin-password-input').value = "";
+        document.getElementById('admin-password-group').classList.add('hidden');
+        await proceedAfterLogin();
+      } else {
+        alert(data.message);
+      }
+    } catch (err) {
+      alert("خطا در ورود: " + err);
+    } finally {
+      document.getElementById('admin-password-input').value = "";
+      showLoading(false);
+    }
+  }
+
+  async function proceedAfterLogin() {
+    showLoading(true);
+    try {
+      document.getElementById('login-section').classList.add('hidden');
+
+      // 🔔 نمایش اعلان‌های جدید (نمره منفی / غیبت / مسدودی) به کاربر عادی
+      notifyUserOnLogin();
+
+      if (currentUser.role === "admin") {
+        initAdminPanel();
+      } else {
+        await initUserPanel();
+      }
+    } catch (e) {
+      alert("خطا در بارگذاری: " + e);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  async function loadConfig() {
+    const res = await fetch(SCRIPT_URL + "?action=getConfig");
+    const data = await res.json();
+    if (data.success && data.config && typeof data.config === "object") {
+      currentConfig = data.config;
+      currentConfig.FormTitle = String(currentConfig.FormTitle || "دوره ماهانه").slice(0, 120);
+      if (currentConfig.StartDate) {
+        const m = String(currentConfig.StartDate).match(/\d{4}-\d{2}-\d{2}/);
+        if (m) currentConfig.StartDate = m[0];
+      }
+      try {
+        const parsedSchedule = JSON.parse(currentConfig.Schedule || "{}");
+        scheduleData = parsedSchedule && typeof parsedSchedule === "object" && !Array.isArray(parsedSchedule) ? parsedSchedule : {};
+      } catch (e) {
+        scheduleData = {};
+      }
+      try {
+        const parsedPrices = JSON.parse(currentConfig.Prices || "{}");
+        currentPrices = {};
+        ALL_MEALS.forEach(meal => {
+          const amount = Number(parsedPrices && parsedPrices[meal]);
+          currentPrices[meal] = Number.isFinite(amount) && amount >= 0 && amount <= 1000000000 ? amount : 0;
+        });
+      } catch (e) {
+        currentPrices = { "صبحانه": 0, "ناهار": 0, "شام": 0 };
+      }
+    } else {
+      throw new Error("تنظیمات سامانه دریافت نشد.");
+    }
+  }
+  async function initUserPanel() {
+    document.getElementById('user-section').classList.remove('hidden');
+    document.getElementById('user-name-display').innerText =
+      currentUser.name || "کاربر سامانه";
+
+    const penalty = Number(currentUser.penalty) || 0;
+    const abs = currentUser.absences || {
+      breakfast: 0,
+      lunch: 0,
+      dinner: 0
+    };
+
+    const lunchAbsence = Number(abs.lunch) || 0;
+    const breakfastAbsence = Number(abs.breakfast) || 0;
+
+    const penaltyDisplay =
+      document.getElementById('user-penalty-display');
+
+    penaltyDisplay.innerText = formatDisplayNumber(penalty);
+
+    document.getElementById('user-abs-lunch').innerText =
+      formatDisplayNumber(lunchAbsence);
+
+    document.getElementById('user-abs-breakfast').innerText =
+      formatDisplayNumber(breakfastAbsence);
+
+    /* نوار میزان غیبت */
+    const lunchProgress =
+      document.getElementById('user-lunch-progress');
+
+    const breakfastProgress =
+      document.getElementById('user-breakfast-progress');
+
+    if (lunchProgress) {
+      lunchProgress.style.width =
+        Math.min(
+          (lunchAbsence / BAN_THRESHOLD_LUNCH) * 100,
+          100
+        ) + "%";
+    }
+
+    if (breakfastProgress) {
+      breakfastProgress.style.width =
+        Math.min(
+          (breakfastAbsence / BAN_THRESHOLD_BREAKFAST) * 100,
+          100
+        ) + "%";
+    }
+
+    /*
+      بررسی محدودیت:
+      - وضعیت مسدودی اعلام‌شده توسط سرور
+      - نمره منفی ۷ یا بیشتر
+      - رسیدن به نصاب ناهار
+      - رسیدن به نصاب صبحانه
+    */
+    const isBanned =
+      currentUser.banned === true ||
+      penalty >= 7 ||
+      lunchAbsence >= BAN_THRESHOLD_LUNCH ||
+      breakfastAbsence >= BAN_THRESHOLD_BREAKFAST;
+
+    const bannedMessage =
+      document.getElementById('banned-msg');
+
+    const activeContent =
+      document.getElementById('user-active-content');
+
+    if (isBanned) {
+      penaltyDisplay.style.color = "#dc2626";
+
+      bannedMessage.style.display = "block";
+      activeContent.classList.add('hidden');
+    } else {
+      penaltyDisplay.style.color = "";
+
+      bannedMessage.style.display = "none";
+      activeContent.classList.remove('hidden');
+    }
+
+    document.getElementById('form-title-display').innerText =
+      currentConfig.FormTitle || "دوره ماهانه";
+
+    const badge =
+      document.getElementById('form-status-badge');
+
+    const statusText =
+      badge.querySelector('.status-text');
+
+    const open = isFormOpen();
+
+    if (open) {
+      badge.className =
+        "user-form-status status-open";
+
+      statusText.innerText =
+        "ثبت‌نام فعال";
+    } else {
+      badge.className =
+        "user-form-status status-closed";
+
+      statusText.innerText =
+        "ثبت‌نام بسته";
+    }
+
+    /*
+      اگر کاربر مسدود است، برای جلوگیری از درخواست اضافه
+      به سرور، ادامه بارگذاری بخش رزرو متوقف می‌شود.
+    */
+    if (isBanned) {
+      document.getElementById(
+        'user-cost-display'
+      ).innerHTML = `۰ <small>تومان</small>`;
+
+      return;
+    }
+
+    showLoading(true);
+
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+
+        body: JSON.stringify({
+          action: "getUserReservations",
+          license: normalizeLicense(currentUser.license),
+          formTitle: currentConfig.FormTitle
+        })
+      });
+
+      const checkData = await res.json();
+
+      userCurrentReservations =
+        checkData.success && checkData.reservations
+          ? checkData.reservations
+          : [];
+
+      calculateAndDisplayUserCost();
+
+      if (userCurrentReservations.length > 0 || checkData.hasRegistration) {
+        showReservedState();
+      } else if (!open) {
+        document.getElementById(
+          'form-closed-msg'
+        ).style.display = 'block';
+
+        document.getElementById(
+          'reservation-table-container'
+        ).classList.add('hidden');
+
+        document.getElementById(
+          'already-reserved-container'
+        ).classList.add('hidden');
+      } else {
+        document.getElementById(
+          'form-closed-msg'
+        ).style.display = 'none';
+
+        showFormState();
+        buildMealsGrid();
+        updateLiveCostCalculation();
+      }
+    } catch (e) {
+      alert("خطا در بررسی وضعیت: " + e);
+    } finally {
+      showLoading(false);
+    }
+  }
+  function calculateAndDisplayUserCost() {
+    let total = 0;
+
+    userCurrentReservations.forEach(item => {
+      const price =
+        Number(item.price) ||
+        Number(currentPrices[item.meal]) ||
+        0;
+
+      total += price;
+    });
+
+    const formatted = formatMoney(total);
+
+    const costDisplay =
+      document.getElementById('user-cost-display');
+
+    if (costDisplay) {
+      costDisplay.innerHTML =
+        `${formatted} <small>تومان</small>`;
+    }
+
+    const badge =
+      document.getElementById('reserved-total-cost-badge');
+
+    if (badge) {
+      badge.innerText =
+        "مبلغ کل: " + formatted + " تومان";
+    }
+  }
+
+
+  function showReservedState() {
+    document.getElementById('form-closed-msg').style.display = 'none';
+    document.getElementById('reservation-table-container').classList.add('hidden');
+    document.getElementById('already-reserved-container').classList.remove('hidden');
+    renderUserReservationsTable();
+  }
+
+  function showFormState() {
+    document.getElementById('form-closed-msg').style.display = 'none';
+    document.getElementById('already-reserved-container').classList.add('hidden');
+    document.getElementById('reservation-table-container').classList.remove('hidden');
+  }
+
+  function toggleSelectAllMeals(check) {
+    const checkboxes = document.querySelectorAll('#meals-grid input[type="checkbox"]');
+    checkboxes.forEach(cb => { cb.checked = check; });
+    updateLiveCostCalculation();
+  }
+  function updateLiveCostCalculation() {
+    const checkboxes = document.querySelectorAll(
+      '#meals-grid input[type="checkbox"]:checked'
+    );
+
+    let total = 0;
+
+    checkboxes.forEach(cb => {
+      const meal = cb.dataset.meal;
+      const price = Number(currentPrices[meal]) || 0;
+      total += price;
+    });
+
+    const selectedCount =
+      document.getElementById('selected-count');
+
+    const liveTotalCost =
+      document.getElementById('live-total-cost');
+
+    const userCostDisplay =
+      document.getElementById('user-cost-display');
+
+    if (selectedCount) {
+      selectedCount.innerText = formatDisplayNumber(checkboxes.length);
+    }
+
+    if (liveTotalCost) {
+      liveTotalCost.innerText = formatMoney(total);
+    }
+
+    if (userCostDisplay) {
+      userCostDisplay.innerHTML =
+        `${formatMoney(total)} <small>تومان</small>`;
+    }
+  }
+
+
+  function buildMealsGrid() {
+    const table = document.getElementById('meals-grid');
+    table.innerHTML = "";
+
+    let headerHtml = "<tr><th>روز و تاریخ</th>";
+    ALL_MEALS.forEach(m => { 
+      const pr = Number(currentPrices[m]) || 0;
+      headerHtml += `<th>${m}<br><small style="font-size:0.68rem; color:#64748b;">(${formatMoney(pr)} ت)</small></th>`; 
+    });
+    headerHtml += "</tr>";
+    table.innerHTML += headerHtml;
+
+    for (let dayNum = 1; dayNum <= TOTAL_MONTH_DAYS; dayNum++) {
+      const dayKey = "روز " + dayNum;
+      const availableMeals = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
+      const shamsiLabel = getDayShamsiInfo(dayNum);
+
+      if (availableMeals.length > 0) {
+        let rowHtml = `<tr>
+          <td style="text-align: right; padding: 6px 10px; background: #f8fafc;">
+            <div style="font-weight: 800; font-size: 0.85rem;">${dayKey}</div>
+            <span class="date-tag">${shamsiLabel}</span>
+          </td>`;
+        ALL_MEALS.forEach(m => {
+          if (availableMeals.includes(m)) {
+            rowHtml += `<td>
+              <label class="checkbox-wrap">
+                <input type="checkbox" data-day="${dayKey}" data-meal="${m}" onchange="updateLiveCostCalculation()">
+              </label>
+            </td>`;
+          } else {
+            rowHtml += `<td style="color: #cbd5e1;">—</td>`;
+          }
+        });
+        rowHtml += "</tr>";
+        table.innerHTML += rowHtml;
+      }
+    }
+  }
+
+  // زمان فعلی به وقت تهران
+  function getTehranNowUTC() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tehran',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    }).formatToParts(new Date());
+
+    const getVal = type => Number((parts.find(p => p.type === type) || {}).value);
+    return Date.UTC(
+      getVal('year'),
+      getVal('month') - 1,
+      getVal('day'),
+      getVal('hour') === 24 ? 0 : getVal('hour'),
+      getVal('minute'),
+      getVal('second')
+    );
+  }
+
+  function getMealDateUTC(dayStr) {
+    const getDayNumber = (dStr) => {
+      const match = String(dStr).match(/\d+/);
+      return match ? parseInt(match[0], 10) : 1;
+    };
+    const dayNum = getDayNumber(dayStr);
+
+    let baseDate = parseDateOnlyAsTehranSafeDate(currentConfig && currentConfig.StartDate);
+    if (!baseDate) {
+      const nowParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Tehran',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).format(new Date()).split('-');
+      baseDate = new Date(Date.UTC(Number(nowParts[0]), Number(nowParts[1]) - 1, Number(nowParts[2]), 12, 0, 0));
+    }
+
+    const targetDate = new Date(baseDate.getTime());
+    targetDate.setUTCDate(targetDate.getUTCDate() + (dayNum - 1));
+    return targetDate;
+  }
+
+  // مهلت انصراف و رزرو مجدد: ساعت ۱۵:۰۰ روزِ قبل از وعده (به وقت تهران)
+  function getMealCancelDeadlineUTC(dayStr) {
+    const mealDate = getMealDateUTC(dayStr);
+    const deadline = new Date(mealDate.getTime());
+    deadline.setUTCDate(deadline.getUTCDate() - 1);
+    deadline.setUTCHours(15, 0, 0, 0);
+    return deadline.getTime();
+  }
+
+  // رندر هوشمند جدول وعده‌ها (امکان انصراف، رزرو مجدد، و رزرو وعده‌های ثبت‌نشده تا ساعت ۱۵:۰۰ روز قبل)
+  function renderUserReservationsTable() {
+    const tbody = document.getElementById('user-meals-list');
+    tbody.innerHTML = "";
+    document.getElementById('bulk-mode').value = '';
+    clearReservedDateSearch();
+    if (!tbody.dataset.actionsBound) {
+      tbody.dataset.actionsBound = "true";
+      tbody.addEventListener('click', event => {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        if (button.dataset.action === "cancel") {
+          cancelUserMeal(button.dataset.reservationId, button.dataset.day, button.dataset.meal);
+        } else if (button.dataset.action === "book") {
+          bookSingleMeal(button.dataset.day, button.dataset.meal, Number(button.dataset.price) || 0);
+        }
+      });
+    }
+
+    const nowTehran = getTehranNowUTC();
+
+    for (let dayNum = 1; dayNum <= TOTAL_MONTH_DAYS; dayNum++) {
+      const dayKey = "روز " + dayNum;
+      const availableMeals = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
+      if (availableMeals.length === 0) continue;
+
+      const shamsiTag = getDayShamsiInfo(dayNum);
+      const deadline = getMealCancelDeadlineUTC(dayKey);
+      const isBeforeDeadline = (nowTehran < deadline);
+
+      availableMeals.forEach(meal => {
+        // آیا این وعده هم‌اکنون برای کاربر رزرو است؟
+        const bookedItem = userCurrentReservations.find(r => r.day === dayKey && r.meal === meal);
+        const mealPrice = Number(currentPrices[meal]) || (bookedItem ? Number(bookedItem.price) : 0);
+
+        let statusCellHtml = "";
+        let actionCellHtml = "";
+
+        if (bookedItem) {
+          statusCellHtml = `
+            <span class="status-pill status-open">${uiIcon('check')} رزرو شده</span>
+            <div style="font-size:0.75rem; color:#15803d; font-weight:700; margin-top:2px;">${formatMoney(mealPrice)} ت</div>
+          `;
+          
+          if (isBeforeDeadline) {
+            actionCellHtml = `<button class="btn-cancel-meal" data-action="cancel" data-reservation-id="${escapeHtml(bookedItem.id)}" data-day="${escapeHtml(dayKey)}" data-meal="${escapeHtml(meal)}">${uiIcon('close')} انصراف</button>`;
+          } else {
+            actionCellHtml = `<span style="font-size:0.75rem; color:#94a3b8; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px; display:inline-block;">مهلت تمام شده</span>`;
+          }
+        } else {
+          statusCellHtml = `
+            <span style="font-size:0.78rem; color:#64748b; background:#f1f5f9; padding:2px 8px; border-radius:8px; display:inline-block;">رزرو نشده</span>
+            <div style="font-size:0.75rem; color:#64748b; margin-top:2px;">${formatMoney(mealPrice)} ت</div>
+          `;
+
+          if (isBeforeDeadline) {
+            actionCellHtml = `<button class="btn-book-meal" data-action="book" data-day="${escapeHtml(dayKey)}" data-meal="${escapeHtml(meal)}" data-price="${Number(mealPrice) || 0}">${uiIcon('plus')} ثبت‌نام</button>`;
+          } else {
+            actionCellHtml = `<span style="font-size:0.75rem; color:#94a3b8; font-weight:600; background:#f1f5f9; padding:4px 8px; border-radius:6px; display:inline-block;">مهلت تمام شده</span>`;
+          }
+        }
+
+        const row = `
+          <tr data-day-name="${escapeHtml(dayKey)}">
+            <td style="text-align: right; padding: 8px;">
+              <strong>${escapeHtml(dayKey)}</strong>
+              <span style="font-size:0.74rem; color:#64748b; font-weight:500; display:block; margin-top:2px;">(${escapeHtml(shamsiTag)})</span>
+            </td>
+            <td><strong>${escapeHtml(meal)}</strong></td>
+            <td>${statusCellHtml}</td>
+            <td>${actionCellHtml}${isBeforeDeadline ? `<label class="bulk-choice" style="display:none"><input type="checkbox" aria-label="${escapeHtml(meal + '، ' + dayKey)}" onchange="updateBulkMeals()"> انتخاب</label>` : ''}</td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+    updateBulkMeals();
+  }
+
+  function bulkMealChoices(reset = false) {
+    const mode = document.getElementById('bulk-mode').value;
+    const choices = [];
+    for (const label of document.querySelectorAll('#user-meals-list .bulk-choice')) {
+      const button = label.previousElementSibling;
+      const input = label.querySelector('input');
+      const eligible = button.dataset.action === mode;
+      const visible = label.closest('tr').style.display !== 'none';
+      button.style.display = mode ? 'none' : '';
+      label.style.display = eligible ? 'inline-flex' : 'none';
+      if (reset || !eligible || !visible) input.checked = false;
+      if (eligible && visible) choices.push({input, item: button.dataset});
+    }
+    return choices;
+  }
+
+  function updateBulkMeals(reset = false) {
+    const mode = document.getElementById('bulk-mode').value;
+    const choices = bulkMealChoices(reset);
+    const count = choices.filter(choice => choice.input.checked).length;
+    const all = document.getElementById('bulk-all');
+    all.disabled = !choices.length;
+    all.checked = count > 0 && count === choices.length;
+    all.indeterminate = count > 0 && count < choices.length;
+    document.getElementById('bulk-all-label').style.display = mode ? 'inline-flex' : 'none';
+    const apply = document.getElementById('bulk-apply');
+    apply.style.display = mode ? '' : 'none';
+    apply.disabled = !count;
+    apply.textContent = (mode === 'book' ? 'ثبت‌نام' : 'انصراف') + ' برای ' + count.toLocaleString('fa-IR') + ' وعده';
+  }
+
+  function selectVisibleBulkMeals(checked) {
+    for (const choice of bulkMealChoices()) choice.input.checked = checked;
+    updateBulkMeals();
+  }
+
+  let bulkMealsBusy = false;
+  async function applyBulkMeals() {
+    if (bulkMealsBusy) return;
+    const items = bulkMealChoices().filter(choice => choice.input.checked).map(choice => choice.item);
+    if (!items.length) return;
+    const booking = items[0].action === 'book';
+    const total = items.reduce((sum, item) => sum + Number(item.price || 0), 0);
+    const detail = booking ? 'ثبت‌نام با هزینهٔ ' + formatMoney(total) + ' تومان' : 'انصراف';
+    if (!confirm(detail + ' برای ' + items.length.toLocaleString('fa-IR') + ' وعده انجام شود؟')) return;
+    bulkMealsBusy = true;
+    showLoading(true);
+    let done = 0;
+    const failures = [];
+    try {
+      for (const item of items) {
+        const payload = booking
+          ? {action: 'reserveSingleMeal', name: currentUser.name, formTitle: currentConfig.FormTitle, day: item.day, meal: item.meal, price: Number(item.price)}
+          : {action: 'cancelMeal', reservationId: item.reservationId};
+        payload.license = normalizeLicense(currentUser.license);
+        const response = await apiFetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(payload)});
+        const result = await response.json();
+        if (result.code === 'AUTH_REQUIRED') break;
+        if (result.success) done++;
+        else failures.push(item.day + '، ' + item.meal + ': ' + (result.message || 'انجام نشد'));
+      }
+    } catch {
+      failures.push('ارتباط قطع شد؛ وضعیت وعده‌ها را پیش از تلاش دوباره بررسی کنید.');
+    } finally {
+      try {
+        if (currentUser) await initUserPanel();
+      } finally {
+        bulkMealsBusy = false;
+        showLoading(false);
+      }
+    }
+    alert(['تغییر ' + done.toLocaleString('fa-IR') + ' از ' + items.length.toLocaleString('fa-IR') + ' وعده تأیید شد.', ...failures].join('\n'));
+  }
+
+  // عملیات انصراف
+  async function cancelUserMeal(resId, day, meal) {
+    if (!confirm(`سرورم، آیا از انصراف وعده «${meal} - ${day}» اطمینان دارید؟\n(تا ساعت ۱۵:۰۰ روز قبل همچنان می‌توانید دوباره این وعده را ثبت کنید)`)) return;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "cancelMeal",
+          reservationId: resId,
+          license: normalizeLicense(currentUser.license)
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+
+      if (data.success) {
+        await initUserPanel();
+      }
+    } catch (e) {
+      alert("خطا در اعمال انصراف: " + e);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  // عملیات ثبت مجدد یا ثبت‌نام وعده جدید
+  async function bookSingleMeal(day, meal, price) {
+    // 📌 ملاک جدید مسدودی
+    if (currentUser.banned === true || Number(currentUser.penalty) >= 7) {
+      return alert("سرورم، به دلیل رسیدن به نصاب غیبت‌ها (۲ غیبت ناهار یا ۴ غیبت صبحانه) یا نمره منفی ۷، امکان رزرو ندارید.");
+    }
+
+    if (!confirm(`آیا مایلید وعده «${meal} - ${day}» به مبلغ ${formatMoney(price)} تومان برای شما ثبت گردد؟`)) return;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "reserveSingleMeal",
+          license: normalizeLicense(currentUser.license),
+          name: currentUser.name,
+          formTitle: currentConfig.FormTitle,
+          day: day,
+          meal: meal,
+          price: price
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+
+      if (data.success) {
+        await initUserPanel();
+      }
+    } catch (e) {
+      alert("خطا در ثبت وعده: " + e);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  function searchReservationDate() {
+    const input = document.getElementById("reservation-date-search");
+    const result = document.getElementById("reservation-date-search-result");
+    const query = normalizeShamsiInput(input.value);
+
+    if (!query) {
+      result.textContent = "سرورم، لطفاً تاریخ را صحیح وارد کنید (مثال: 1403/02/15 یا فقط روز مثل 15).";
+      return;
+    }
+
+    const rows = Array.from(document.querySelectorAll("#meals-grid tr")).slice(1);
+    let matchCount = 0;
+
+    rows.forEach(row => {
+      const dayCell = row.cells[0];
+      const dayText = dayCell ? dayCell.innerText : "";
+      // اعداد فارسی/عربی سلول را اول انگلیسی کن؛ \d فقط اعداد انگلیسی را می‌گیرد
+      const match = toEnglishDigits(dayText).match(/\d+/);
+      const dayNum = match ? Number(match[0]) : null;
+
+      if (!dayNum) return;
+      const p = getDayShamsiParts(dayNum);
+      // خروجی fa-IR اعداد فارسی است؛ برای مقایسه با ورودیِ نرمال‌شده انگلیسی شود
+      const fullDateStr = `${toEnglishDigits(p.year)}/${toEnglishDigits(p.month).padStart(2, "0")}/${toEnglishDigits(p.day).padStart(2, "0")}`;
+
+      let isMatch = false;
+      if (query.type === 'dayOnly' && toEnglishDigits(p.day).padStart(2, "0") === query.day) isMatch = true;
+      if (query.type === 'full' && fullDateStr === query.str) isMatch = true;
+
+      row.style.display = isMatch ? "" : "none";
+      if (isMatch) matchCount++;
+    });
+
+    result.textContent = matchCount > 0 ? `تعداد ${matchCount} روز منطبق یافت شد.` : "هیچ روزی با این تاریخ یافت نشد.";
+  }
+
+  function clearReservationDateSearch() {
+    document.getElementById("reservation-date-search").value = "";
+    document.getElementById("reservation-date-search-result").textContent = "";
+    document.querySelectorAll("#meals-grid tr").forEach(row => row.style.display = "");
+  }
+
+  function searchReservedDate() {
+    const input = document.getElementById("reserved-date-search");
+    const result = document.getElementById("reserved-date-search-result");
+    const query = normalizeShamsiInput(input.value);
+
+    if (!query) {
+      result.textContent = "سرورم، لطفاً تاریخ را صحیح وارد کنید (مثال: 1403/02/15 یا فقط روز مثل 15).";
+      return;
+    }
+
+    const rows = Array.from(document.querySelectorAll("#user-meals-list tr"));
+    let matchCount = 0;
+
+    rows.forEach(row => {
+      const dayCell = row.cells[0];
+      const dayText = dayCell ? dayCell.innerText : "";
+      // اعداد فارسی/عربی سلول را اول انگلیسی کن؛ \d فقط اعداد انگلیسی را می‌گیرد
+      const match = toEnglishDigits(dayText).match(/\d+/);
+      const dayNum = match ? Number(match[0]) : null;
+
+      if (!dayNum) return;
+      const p = getDayShamsiParts(dayNum);
+      // خروجی fa-IR اعداد فارسی است؛ برای مقایسه با ورودیِ نرمال‌شده انگلیسی شود
+      const fullDateStr = `${toEnglishDigits(p.year)}/${toEnglishDigits(p.month).padStart(2, "0")}/${toEnglishDigits(p.day).padStart(2, "0")}`;
+
+      let isMatch = false;
+      if (query.type === 'dayOnly' && toEnglishDigits(p.day).padStart(2, "0") === query.day) isMatch = true;
+      if (query.type === 'full' && fullDateStr === query.str) isMatch = true;
+
+      row.style.display = isMatch ? "" : "none";
+      if (isMatch) matchCount++;
+    });
+
+    updateBulkMeals();
+    result.textContent = matchCount > 0 ? `تعداد ${matchCount} وعده برای این تاریخ یافت شد.` : "هیچ رکوردی برای این تاریخ یافت نشد.";
+  }
+
+  function clearReservedDateSearch() {
+    document.getElementById("reserved-date-search").value = "";
+    document.getElementById("reserved-date-search-result").textContent = "";
+    document.querySelectorAll("#user-meals-list tr").forEach(row => row.style.display = "");
+    updateBulkMeals();
+  }
+
+  async function submitReservation() {
+    if (!isFormOpen()) {
+      return alert("سرورم، مهلت ثبت‌نام برای این دوره به اتمام رسیده و فرم بسته شده است.");
+    }
+
+    // 📌 ملاک جدید مسدودی
+    if (currentUser.banned === true || Number(currentUser.penalty) >= 7) {
+      return alert("سرورم، به دلیل رسیدن به نصاب غیبت‌ها (۲ غیبت ناهار یا ۴ غیبت صبحانه) یا نمره منفی ۷، امکان رزرو ندارید.");
+    }
+
+    const checkboxes = document.querySelectorAll('#meals-grid input[type="checkbox"]:checked');
+    if (checkboxes.length === 0) return alert("لطفاً حداقل یک وعده را انتخاب فرمایید.");
+
+    let totalCost = 0;
+    const selections = [];
+    checkboxes.forEach(cb => {
+      const meal = cb.dataset.meal;
+      const price = Number(currentPrices[meal]) || 0;
+      totalCost += price;
+      selections.push({ day: cb.dataset.day, meal: meal, price: price });
+    });
+
+    if (!confirm(`آیا از ثبت نهایی ${checkboxes.length} وعده غذایی به مبلغ کل ${formatMoney(totalCost)} تومان اطمینان دارید؟`)) return;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "submitReservation",
+          license: normalizeLicense(currentUser.license),
+          name: currentUser.name,
+          formTitle: currentConfig.FormTitle,
+          selections: selections
+        })
+      });
+      const data = await res.json();
+      if (data.success) {
+        alert(data.message);
+        await initUserPanel();
+      } else {
+        alert(data.message);
+        if (data.message && (data.message.includes("مسدود") || data.message.includes("نمره منفی"))) {
+          currentUser.banned = true;
+          currentUser.penalty = Math.max(Number(currentUser.penalty) || 0, 7);
+          await initUserPanel();
+        }
+      }
+    } catch (err) {
+      alert("خطا در ثبت: " + err);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  function initAdminPanel() {
+    document.getElementById('admin-section').classList.remove('hidden');
+    document.getElementById('admin-name-display').innerText = currentUser.name;
+
+    if (currentConfig && currentConfig.StartDate) {
+      const cleanDate = String(currentConfig.StartDate).match(/\d{4}-\d{2}-\d{2}/);
+      document.getElementById('cfg-start-date').value = cleanDate ? cleanDate[0] : "";
+    } else {
+      document.getElementById('cfg-start-date').value = new Date().toISOString().split('T')[0];
+    }
+
+    document.getElementById('cfg-price-breakfast').value = currentPrices["صبحانه"] || 0;
+    document.getElementById('cfg-price-lunch').value = currentPrices["ناهار"] || 0;
+    document.getElementById('cfg-price-dinner').value = currentPrices["شام"] || 0;
+
+    const open = isFormOpen();
+    document.getElementById('cfg-is-open').value = open ? "true" : "false";
+    updateAdminFormStatusUI();
+
+    renderAdminScheduleBuilder();
+    updateAdminDropdowns();
+    loadBannedUsers();
+    loadFinancialReport();
+  }
+
+  function updateAdminFormStatusUI() {
+    const open = isFormOpen();
+    const txt = document.getElementById('admin-form-status-text');
+    const btn = document.getElementById('toggle-form-status-btn');
+
+    if (open) {
+      txt.innerHTML = `${uiIcon('check')} باز است (کاربران می‌توانند رزرو کنند)`;
+      txt.style.color = "#059669";
+      btn.innerHTML = `${uiIcon('lock')} بستن فرم ثبت‌نام`;
+      btn.className = "btn-danger";
+      btn.style.width = "100%";
+    } else {
+      txt.innerHTML = `${uiIcon('lock')} بسته است (مهلت ثبت‌نام تمام شده)`;
+      txt.style.color = "#dc2626";
+      btn.innerHTML = `${uiIcon('unlock')} بازگشایی مجدد فرم ثبت‌نام`;
+      btn.className = "btn-success";
+      btn.style.width = "100%";
+    }
+  }
+
+  async function toggleFormStatus() {
+    const currentlyOpen = isFormOpen();
+    const newStatus = !currentlyOpen;
+    const promptText = newStatus 
+      ? "آیا مایلید فرم ثبت‌نام مجدداً برای کاربران باز شود؟"
+      : "آیا مطمئن هستید که می‌خواهید فرم ثبت‌نام را ببندید تا دیگر کاربری امکان رزرو نداشته باشد؟";
+
+    if (!confirm(promptText)) return;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "setFormStatus",
+          isOpen: newStatus
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.success) {
+        if (!currentConfig) currentConfig = {};
+        currentConfig.IsOpen = String(newStatus);
+        updateAdminFormStatusUI();
+      }
+    } catch (e) {
+      alert("خطا در تغییر وضعیت فرم: " + e);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  async function loadFinancialReport() {
+    const tbody = document.getElementById('admin-financial-list');
+    tbody.innerHTML = '<tr><td colspan="4">در حال محاسبه و بارگذاری مبالغ...</td></tr>';
+    
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "getFinancialReport",
+          formTitle: currentConfig.FormTitle
+        })
+      });
+      const data = await res.json();
+
+      if (data.success && data.users && data.users.length > 0) {
+        cachedFinancialData = data.users;
+        tbody.innerHTML = "";
+        let grandTotal = 0;
+        data.users.forEach(u => {
+          grandTotal += Number(u.totalAmount) || 0;
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${escapeHtml(u.name)}</strong></td>
+              <td><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
+              <td><span class="status-pill status-open">${formatDisplayNumber(Number(u.mealCount) || 0)} وعده</span></td>
+              <td><strong style="color:#15803d;">${formatMoney(u.totalAmount)}</strong></td>
+            </tr>
+          `;
+        });
+        document.getElementById('admin-total-income').innerText = formatMoney(grandTotal) + " تومان";
+      } else {
+        cachedFinancialData = [];
+        tbody.innerHTML = '<tr><td colspan="4" style="color:#64748b;">هیچ رکوردی برای این دوره ثبت نشده است.</td></tr>';
+        document.getElementById('admin-total-income').innerText = "۰ تومان";
+      }
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:red;">خطا در دریافت گزارش مالی!</td></tr>';
+    }
+  }
+
+  function downloadFinancialCsv() {
+    if (!cachedFinancialData || cachedFinancialData.length === 0) {
+      return alert("هیچ داده مالی برای خروجی وجود ندارد!");
+    }
+
+    let csvContent = "ردیف,نام و نام خانوادگی,کد لایسنس,تعداد وعده انتخاب شده,مبلغ نهایی (تومان),عنوان دوره\n";
+    let grandTotal = 0;
+
+    cachedFinancialData.forEach((u, idx) => {
+      grandTotal += Number(u.totalAmount) || 0;
+      csvContent += [idx + 1, csvCell(u.name), csvCell(u.license), Number(u.mealCount) || 0,
+        Number(u.totalAmount) || 0, csvCell(currentConfig.FormTitle)].join(",") + "\n";
+    });
+
+    csvContent += ["", csvCell("مجموع کل درآمد دوره"), "", "", grandTotal, csvCell(currentConfig.FormTitle)].join(",") + "\n";
+
+    const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `گزارش_مالی_کاربران_${currentConfig.FormTitle}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function renderAdminScheduleBuilder() {
+    const builder = document.getElementById('days-schedule-builder');
+    builder.innerHTML = "";
+
+    const selectedStartDate = document.getElementById('cfg-start-date').value;
+    if (selectedStartDate && currentConfig) {
+      currentConfig.StartDate = selectedStartDate;
+    }
+
+    for (let d = 1; d <= TOTAL_MONTH_DAYS; d++) {
+      const dayKey = "روز " + d;
+      const activeForDay = (Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).filter(meal => ALL_MEALS.includes(meal));
+      const shamsiLabel = getDayShamsiInfo(d);
+
+      let dHtml = `<div class="day-config-row">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <span style="font-weight: 800; color: var(--primary); font-size: 0.88rem;">${dayKey}</span>
+          <span class="date-tag">${shamsiLabel}</span>
+        </div>
+        <div class="meal-checkboxes">`;
+      
+      ALL_MEALS.forEach(meal => {
+        const isChecked = activeForDay.includes(meal) ? "checked" : "";
+        dHtml += `<label style="display:inline-flex; align-items:center; gap:4px; font-size:0.8rem; cursor:pointer;">
+          <input type="checkbox" class="schedule-checkbox" data-day="${dayKey}" data-meal="${meal}" ${isChecked}> ${meal}
+        </label>`;
+      });
+
+      dHtml += `</div></div>`;
+      builder.innerHTML += dHtml;
+    }
+  }
+
+  async function loadBannedUsers() {
+    const tbody = document.getElementById('banned-users-list');
+    tbody.innerHTML = '<tr><td colspan="4">در حال بارگذاری...</td></tr>';
+    if (!tbody.dataset.actionsBound) {
+      tbody.dataset.actionsBound = "true";
+      tbody.addEventListener('click', event => {
+        const button = event.target.closest('button[data-admin-action]');
+        if (!button) return;
+        if (button.dataset.adminAction === "report") showUserReport(button.dataset.license, button.dataset.name);
+        if (button.dataset.adminAction === "unban") unbanUser(button.dataset.license, button.dataset.name);
+      });
+    }
+    
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "getBannedUsers" })
+      });
+      const data = await res.json();
+
+      if (data.success && data.users && data.users.length > 0) {
+        tbody.innerHTML = "";
+        data.users.forEach(u => {
+          tbody.innerHTML += `
+            <tr>
+              <td><strong>${escapeHtml(u.name)}</strong><br><small style="color:#64748b;">${escapeHtml(u.license)}</small></td>
+              <td><span class="penalty-pill penalty-danger">${formatDisplayNumber(Number(u.penalty) || 0)}</span></td>
+              <td style="font-size:0.78rem;">
+                ${uiIcon('food')} ${formatDisplayNumber(Number(u.lunchAbsences) || 0)}<br>${uiIcon('sunrise')} ${formatDisplayNumber(Number(u.breakfastAbsences) || 0)}
+              </td>
+              <td>
+                <button data-admin-action="report" data-license="${escapeHtml(u.license)}" data-name="${escapeHtml(u.name)}" class="btn-report">
+                  ${uiIcon('report')} گزارش کامل
+                </button>
+                <button data-admin-action="unban" data-license="${escapeHtml(u.license)}" data-name="${escapeHtml(u.name)}" class="btn-unban" style="margin-top:4px;">
+                  ${uiIcon('unlock')} رفع مسدودی
+                </button>
+              </td>
+            </tr>
+          `;
+        });
+      } else {
+        tbody.innerHTML = `<tr><td colspan="4" style="color:#059669; font-weight:bold;">${uiIcon('sparkle')} هیچ کاربر مسدودی یافت نشد.</td></tr>`;
+      }
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="4" style="color:red;">خطا در دریافت لیست!</td></tr>';
+    }
+  }
+
+  // 📊 مودال گزارش کامل غیبت‌های یک کاربر
+  function closeReportModal() {
+    document.getElementById('report-modal').classList.add('hidden');
+  }
+
+  async function showUserReport(license, name) {
+    const modal = document.getElementById('report-modal');
+    const body = document.getElementById('report-modal-body');
+    const title = document.getElementById('report-modal-title');
+
+    title.innerText = `گزارش غیبت‌های ${name}`;
+    body.innerHTML = '<p style="text-align:center; font-weight:700; color:#64748b;">در حال دریافت گزارش...</p>';
+    modal.classList.remove('hidden');
+
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "getUserAbsenceReport", license: license })
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        body.innerHTML = '<p style="color:red; text-align:center; font-weight:700;">خطا در دریافت گزارش!</p>';
+        return;
+      }
+
+      const records = data.records || [];
+      const stats = data.stats || { breakfast: 0, lunch: 0, dinner: 0, total: 0 };
+
+      if (records.length === 0) {
+        body.innerHTML = `<p style="text-align:center; color:#059669; font-weight:800;">${uiIcon('sparkle')} هیچ غیبتی برای این کاربر ثبت نشده است.</p>`;
+        return;
+      }
+
+      let html = `
+        <div class="absence-summary">
+          <span>${uiIcon('food')} ناهار: <strong>${Number(stats.lunch) || 0}</strong> (نصاب ۲)</span>
+          <span>${uiIcon('sunrise')} صبحانه: <strong>${Number(stats.breakfast) || 0}</strong> (نصاب ۴)</span>
+          <span>${uiIcon('moon')} شام: <strong>${Number(stats.dinner) || 0}</strong> (معاف)</span>
+          <span>${uiIcon('chart')} مجموع: <strong>${Number(stats.total) || 0}</strong></span>
+        </div>
+        <div class="table-container" style="max-height: 320px;">
+          <table class="mobile-table">
+            <thead>
+              <tr>
+                <th>ردیف</th>
+                <th>روز</th>
+                <th>تاریخ شمسی</th>
+                <th>وعده</th>
+                <th>دوره</th>
+              </tr>
+            </thead>
+            <tbody>
+      `;
+
+      records.forEach((r, idx) => {
+        // تاریخ شمسی فقط برای دوره فعلی قابل محاسبه است
+        let shamsi = "—";
+        const dayMatch = String(r.day).match(/\d+/);
+        if (dayMatch && currentConfig && String(r.formTitle) === String(currentConfig.FormTitle)) {
+          shamsi = getDayShamsiInfo(Number(dayMatch[0]));
+        }
+        html += `
+          <tr>
+            <td>${formatDisplayNumber(idx + 1)}</td>
+            <td><strong>${escapeHtml(r.day)}</strong></td>
+            <td><small>${shamsi}</small></td>
+            <td><strong>${escapeHtml(r.meal)}</strong></td>
+            <td><small style="color:#64748b;">${escapeHtml(r.formTitle || "—")}</small></td>
+          </tr>
+        `;
+      });
+
+      html += "</tbody></table></div>";
+      body.innerHTML = html;
+    } catch (e) {
+      body.innerHTML = '<p style="color:red; text-align:center; font-weight:700;">خطا در دریافت گزارش!</p>';
+    }
+  }
+
+  async function unbanUser(license, name) {
+    if (!confirm(`سرورم، آیا از رفع مسدودی «${name}» اطمینان دارید؟\n(نمره منفی صفر می‌شود و غیبت‌های ثبت‌شده او عفو داده می‌شوند؛ هیچ سابقه‌ای حذف نمی‌شود.)`)) return;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: "unbanUser", license: license })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.success) await loadBannedUsers();
+    } catch (err) {
+      alert("خطا در عملیات: " + err);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  function updateAdminDropdowns() {
+    const csvDay = document.getElementById('csv-day-select');
+    const expDay = document.getElementById('export-day-select');
+    const expMeal = document.getElementById('export-meal-select');
+
+    csvDay.innerHTML = "";
+    expDay.innerHTML = '<option value="all">-- تمام روزهای ماه --</option>';
+    expMeal.innerHTML = '<option value="all">-- تمام وعده‌ها --</option>';
+
+    for (let d = 1; d <= TOTAL_MONTH_DAYS; d++) {
+      const dayKey = "روز " + d;
+      const shamsiLabel = getDayShamsiInfo(d);
+      if ((Array.isArray(scheduleData[dayKey]) ? scheduleData[dayKey] : []).some(meal => ALL_MEALS.includes(meal))) {
+        csvDay.innerHTML += `<option value="${dayKey}">${dayKey} (${shamsiLabel})</option>`;
+        expDay.innerHTML += `<option value="${dayKey}">${dayKey} (${shamsiLabel})</option>`;
+      }
+    }
+
+    ALL_MEALS.forEach(m => {
+      expMeal.innerHTML += `<option value="${m}">${m}</option>`;
+    });
+
+    updateCsvMeals();
+  }
+
+  function updateCsvMeals() {
+    const day = document.getElementById('csv-day-select').value;
+    const csvMeal = document.getElementById('csv-meal-select');
+    csvMeal.innerHTML = "";
+      const meals = (Array.isArray(scheduleData[day]) ? scheduleData[day] : []).filter(meal => ALL_MEALS.includes(meal));
+    meals.forEach(m => {
+      csvMeal.innerHTML += `<option value="${m}">${m}</option>`;
+    });
+  }
+
+  async function saveNewMonthConfig() {
+    const title = document.getElementById('cfg-title').value.trim();
+    const startDate = document.getElementById('cfg-start-date').value;
+    const isOpen = document.getElementById('cfg-is-open').value === "true";
+
+    const prices = {
+      "صبحانه": Number(document.getElementById('cfg-price-breakfast').value) || 0,
+      "ناهار": Number(document.getElementById('cfg-price-lunch').value) || 0,
+      "شام": Number(document.getElementById('cfg-price-dinner').value) || 0
+    };
+
+    if (!title) return alert("لطفاً عنوان دوره ماهانه را وارد فرمایید.");
+    if (!startDate) return alert("لطفاً تاریخ شروع دوره را انتخاب فرمایید.");
+
+    const newSchedule = {};
+    for (let d = 1; d <= TOTAL_MONTH_DAYS; d++) {
+      const dayKey = "روز " + d;
+      const checkedBoxes = document.querySelectorAll(`.schedule-checkbox[data-day="${dayKey}"]:checked`);
+      if (checkedBoxes.length > 0) {
+        newSchedule[dayKey] = Array.from(checkedBoxes).map(cb => cb.dataset.meal);
+      }
+    }
+
+    if (Object.keys(newSchedule).length === 0) {
+      return alert("حداقل باید یک روز و وعده فعال انتخاب گردد!");
+    }
+
+    if (!confirm("آیا از انتشار ساختار دوره ماهانه و ثبت تعرفه قیمت‌ها اطمینان دارید؟")) return;
+
+    showLoading(true);
+    try {
+      const response = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "saveConfig",
+          formTitle: title,
+          startDate: startDate,
+          isOpen: isOpen,
+          prices: prices,
+          schedule: newSchedule
+        })
+      });
+
+      const result = await response.json();
+      
+      if (result.success) {
+        alert("سرورم، تنظیمات و تعرفه‌ها با موفقیت ذخیره شد!");
+        await loadConfig();
+        initAdminPanel();
+      } else {
+        alert("خطا در ذخیره: " + result.message);
+      }
+    } catch (err) {
+      alert("خطا در ذخیره اطلاعات: " + err.message);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  async function processAttendanceCsv() {
+    const fileInput = document.getElementById('csv-file-input');
+    const day = document.getElementById('csv-day-select').value;
+    const meal = document.getElementById('csv-meal-select').value;
+
+    if (!fileInput.files[0]) return alert("لطفاً فایل CSV حاضرین را انتخاب نمایید!");
+    if (!day || !meal) return alert("روز یا وعده انتخاب نشده است!");
+
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+      const lines = e.target.result.split(/\r?\n/);
+      const presentNames = [];
+      lines.forEach(line => {
+        const trimmed = line.trim();
+        if (trimmed) {
+          const name = trimmed.split(/[,;\t]/)[0].replace(/["']/g, '').trim();
+          if (name) presentNames.push(name);
+        }
+      });
+
+      if (presentNames.length === 0) return alert("فایل خالی است!");
+
+      if (confirm(`بررسی غایبین برای «${day} - ${meal}» انجام شود؟`)) {
+        showLoading(true);
+        try {
+          const res = await apiFetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify({
+              action: "processCsvAttendance",
+              day: day,
+              meal: meal,
+              formTitle: currentConfig.FormTitle,
+              presentNames: presentNames
+            })
+          });
+          const data = await res.json();
+          alert(data.message);
+
+          // 🔔 اعلان مسدودی‌های جدید این بار حضور و غیاب
+          if (data.newlyBanned && data.newlyBanned.length > 0) {
+            setTimeout(() => {
+              alert("کاربران زیر در این بررسی به نصاب مسدودی رسیدند:\n\n" + data.newlyBanned.map(n => "• " + n).join("\n"));
+            }, 500);
+          }
+
+          fileInput.value = "";
+          await loadBannedUsers();
+        } catch (err) {
+          alert("خطا: " + err);
+        } finally {
+          showLoading(false);
+        }
+      }
+    };
+    reader.readAsText(fileInput.files[0], "UTF-8");
+  }
+
+  async function downloadCustomCsv() {
+    const day = document.getElementById('export-day-select').value;
+    const meal = document.getElementById('export-meal-select').value;
+
+    showLoading(true);
+    try {
+      const res = await apiFetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: "exportData",
+          formTitle: currentConfig.FormTitle,
+          day: day,
+          meal: meal
+        })
+      });
+      const data = await res.json();
+
+      if (!data.success || !data.rows || data.rows.length === 0) {
+        return alert("هیچ رکوردی یافت نشد!");
+      }
+
+      let csvContent = "ردیف,شناسه,تاریخ ثبت,لایسنس,نام,روز,وعده,مبلغ (تومان),وضعیت حضور,عنوان دوره\n";
+      data.rows.forEach((r, idx) => {
+        let st = "در انتظار";
+        if (r.status === "present") st = "حاضر";
+        if (r.status === "absent") st = "غایب";
+        if (r.status === "pardoned") st = "غیبت عفو شده";
+        if (r.status === "cancelled") st = "لغو شده";
+        csvContent += [idx + 1, csvCell(r.id), csvCell(r.date), csvCell(r.license), csvCell(r.name),
+          csvCell(r.day), csvCell(r.meal), Number(r.price) || 0, csvCell(st), csvCell(r.formTitle)].join(",") + "\n";
+      });
+
+      const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `گزارش_ریز_رزروها_${currentConfig.FormTitle}_${day}_${meal}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (err) {
+      alert("خطا در استخراج: " + err);
+    } finally {
+      showLoading(false);
+    }
+  }
+
+  function logout() {
+    if (sessionToken) {
+      apiFetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: "logout" }) }).catch(() => {});
+    }
+    expireClientSession();
+  }
+
+  renderIconSlots();
 </script>
+
+<script>
+  // Show the ranking shortcut only when the App Inventor WebViewer opens
+  // this page with ?app=1. Ordinary browser visits keep the current layout.
+  if (new URLSearchParams(window.location.search).get('app') === '1') {
+    const rankingShortcut = document.createElement('a');
+    rankingShortcut.href = 'https://farhadkoo123-star.github.io/sadt/ranking.html';
+    rankingShortcut.className = 'ranking-app-shortcut';
+    rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
+    rankingShortcut.textContent = '🏆 خوش‌حضورترین‌ها';
+    rankingShortcut.style.cssText = [
+      'position:fixed',
+      'right:16px',
+      'bottom:calc(16px + env(safe-area-inset-bottom, 0px))',
+      'z-index:9999',
+      'display:inline-flex',
+      'align-items:center',
+      'justify-content:center',
+      'min-height:48px',
+      'padding:0 18px',
+      'border-radius:999px',
+      'background:linear-gradient(135deg,#4f46e5,#06b6d4)',
+      'color:#fff',
+      'font:700 14px Doran,system-ui,sans-serif',
+      'text-decoration:none',
+      'box-shadow:0 8px 24px rgba(49,46,129,.3)',
+      'direction:rtl'
+    ].join(';');
+    document.body.appendChild(rankingShortcut);
+  }
+</script>
+
 </body>
 </html>
