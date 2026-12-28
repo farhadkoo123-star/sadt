@@ -2348,6 +2348,7 @@
     document.getElementById('license-input').value = "";
     document.getElementById('admin-password-input').value = "";
     document.getElementById('admin-password-group').classList.add('hidden');
+    if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
   }
 
   function hideAdminPasswordPrompt() {
@@ -2648,6 +2649,7 @@ async function apiFetch(url, options) {
       } else {
         await initUserPanel();
       }
+      if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
     } catch (e) {
       alert("خطا در بارگذاری: " + e);
     } finally {
@@ -3928,33 +3930,91 @@ async function apiFetch(url, options) {
 </script>
 
 <script>
-  // Show the ranking shortcut only when the App Inventor WebViewer opens
-  // this page with ?app=1. Ordinary browser visits keep the current layout.
-  if (new URLSearchParams(window.location.search).get('app') === '1') {
-    const rankingShortcut = document.createElement('a');
-    rankingShortcut.href = 'https://farhadkoo123-star.github.io/sadt/ranking.html';
-    rankingShortcut.className = 'ranking-app-shortcut';
-    rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
-    rankingShortcut.textContent = '🏆 خوش‌حضورترین‌ها';
-    rankingShortcut.style.cssText = [
-      'position:fixed',
-      'right:16px',
-      'bottom:calc(16px + env(safe-area-inset-bottom, 0px))',
-      'z-index:9999',
-      'display:inline-flex',
-      'align-items:center',
-      'justify-content:center',
-      'min-height:48px',
-      'padding:0 18px',
-      'border-radius:999px',
-      'background:linear-gradient(135deg,#4f46e5,#06b6d4)',
-      'color:#fff',
-      'font:700 14px Doran,system-ui,sans-serif',
-      'text-decoration:none',
-      'box-shadow:0 8px 24px rgba(49,46,129,.3)',
-      'direction:rtl'
-    ].join(';');
-    document.body.appendChild(rankingShortcut);
+  // Detect the existing App Inventor WebViewer without requiring a URL change.
+  const rankingShortcutStyle = document.createElement('style');
+  rankingShortcutStyle.textContent = `
+    .ranking-app-shortcut {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 9999;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      max-width: calc(100vw - 32px);
+      padding: 0 17px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      background: linear-gradient(135deg,#312e81,#4f46e5 60%,#06b6d4);
+      color: #fff;
+      font: 700 14px Doran,system-ui,sans-serif;
+      text-decoration: none;
+      white-space: nowrap;
+      direction: rtl;
+      box-shadow: 0 9px 26px rgba(49,46,129,.34);
+      animation: rankingFabTravel 3.2s ease-in-out infinite;
+      transform-origin: center;
+      transition: box-shadow .25s ease, filter .25s ease;
+    }
+    .ranking-app-shortcut[hidden] { display: none; }
+    .ranking-app-shortcut:active { filter: brightness(1.12); }
+    .ranking-app-shortcut-icon {
+      flex: 0 0 auto;
+      font-size: 21px;
+      line-height: 1;
+      animation: rankingMedalTurn 2.8s ease-in-out infinite;
+    }
+    .ranking-app-shortcut-label {
+      max-width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-width .55s ease, opacity .35s ease;
+    }
+    .ranking-app-shortcut.is-open .ranking-app-shortcut-label {
+      max-width: 150px;
+      opacity: 1;
+    }
+    @keyframes rankingFabTravel {
+      0%,100% { transform: translate(0,0); }
+      50% { transform: translate(-7px,-5px); }
+    }
+    @keyframes rankingMedalTurn {
+      0%,75%,100% { transform: rotate(0deg) scale(1); }
+      85% { transform: rotate(-16deg) scale(1.12); }
+      92% { transform: rotate(13deg) scale(1.08); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
+      .ranking-app-shortcut-label { transition: none; }
+    }
+  `;
+  document.head.appendChild(rankingShortcutStyle);
+
+  const rankingShortcut = document.createElement('a');
+  rankingShortcut.href = 'https://farhadkoo123-star.github.io/sadt/ranking.html';
+  rankingShortcut.className = 'ranking-app-shortcut';
+  rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
+  rankingShortcut.innerHTML = '<span class="ranking-app-shortcut-icon" aria-hidden="true">🏆</span><span class="ranking-app-shortcut-label">خوش‌حضورترین‌ها</span>';
+  rankingShortcut.hidden = true;
+  document.body.appendChild(rankingShortcut);
+
+  const appRankingMode = Boolean(window.AppInventor) || /;\s*wv\)/i.test(navigator.userAgent);
+  window.syncRankingShortcut = function () {
+    const loggedIn = Boolean(typeof currentUser !== 'undefined' && currentUser && sessionToken);
+    rankingShortcut.hidden = !(appRankingMode && loggedIn);
+    if (rankingShortcut.hidden) rankingShortcut.classList.remove('is-open');
+    else rankingShortcut.classList.add('is-open');
+  };
+  window.syncRankingShortcut();
+
+  // Expand on arrival, then gently collapse and reopen until the user taps it.
+  if (appRankingMode) {
+    window.setInterval(function () {
+      if (!rankingShortcut.hidden) rankingShortcut.classList.toggle('is-open');
+    }, 3200);
   }
 </script>
 
