@@ -4839,16 +4839,23 @@ async function apiFetch(url, options) {
       max-width: 150px;
       opacity: 1;
     }
-    .ranking-app-shortcut:not(.is-open) {
-      width: 50px;
-      min-width: 50px;
-      max-width: 50px;
-      padding-left: 0;
-      padding-right: 0;
-      gap: 0;
+    button.ranking-app-shortcut:not(.is-open) {
+      box-sizing: border-box !important;
+      width: 50px !important;
+      min-width: 50px !important;
+      max-width: 50px !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      justify-content: center !important;
+      text-align: center !important;
     }
-    .ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
+    button.ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
+      display: block;
+      width: 21px;
+      min-width: 21px;
+      flex: 0 0 21px;
       margin: 0;
+      text-align: center;
     }
     .ranking-app-shortcut.is-peeking {
       transform: translateX(calc(100% + 32px));
