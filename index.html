@@ -4583,5 +4583,29 @@ async function apiFetch(url, options) {
   }
 </script>
 
+<script>
+  // Discourage the common browser shortcuts used to open developer tools.
+  // This is only a UI deterrent; client-side source remains public by design.
+  (function () {
+    document.addEventListener("contextmenu", function (event) {
+      event.preventDefault();
+    }, true);
+
+    document.addEventListener("keydown", function (event) {
+      const key = String(event.key || "").toLowerCase();
+      const devToolsShortcut = event.key === "F12" ||
+        ((event.ctrlKey || event.metaKey) && event.shiftKey && ["i", "j", "c", "k"].includes(key)) ||
+        (event.metaKey && event.altKey && ["i", "j", "c"].includes(key)) ||
+        (event.ctrlKey && key === "u");
+
+      if (devToolsShortcut) {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+  })();
+</script>
+
 </body>
 </html>
