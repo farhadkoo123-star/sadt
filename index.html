@@ -2200,6 +2200,32 @@ input, select, textarea, button {
   }
 }
 
+  /* === Final responsive layer (tablet + small phones) === */
+  img, svg, video, canvas { max-width: 100%; height: auto; }
+  .table-container { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (min-width: 541px) and (max-width: 1024px) {
+    .app-wrapper { width: 94vw; max-width: 880px; }
+    .content-area { padding: 22px; }
+    .login-card { width: min(100%, 560px); margin-inline: auto; }
+    .dashboard-stats-grid { grid-template-columns: repeat(4, minmax(0,1fr)); margin-inline: 0; }
+    .dashboard-stat-card { min-width: 0; }
+  }
+  @media (max-width: 540px) {
+    html, body { overflow-x: hidden; }
+    .app-wrapper { width: 100%; }
+    .dashboard-stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    [style*="min-width: 100px"] { min-width: 0 !important; flex: 1 1 30% !important; }
+    .meal-checkboxes, .action-bar { flex-wrap: wrap; }
+    .mobile-table { font-size: .8rem; }
+    .modal-box { width: calc(100vw - 16px); }
+    input, select, textarea { font-size: 16px; } /* جلوگیری از زوم خودکار iOS */
+  }
+  @media (max-width: 340px) {
+    .content-area { padding-inline: 7px; }
+    .card, .dashboard-main-panel { padding: 10px; }
+    .app-header h1 { font-size: 1rem; }
+    .dashboard-stats-grid { grid-template-columns: 1fr; margin-inline: 0; }
+  }
   </style>
 </head>
 <body>
