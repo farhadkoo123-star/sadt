@@ -98,16 +98,15 @@ button:active{transform:scale(.97)}
 <script>
 // همان SCRIPT_URL فعلی سایت اصلی — اکشن getRanking روی همان بک‌اند (Users + Reservations)
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyX4vQmcG1-yHTWkoAFkY0JlRlg3Yy_EeY3_8cpheQjlPtUtpN5sUJsXt3fwe4k88Sh/exec';
-// کلید مخصوص اپ — باید عیناً با RANKING_KEY در بک‌اند یکی باشد
-var RANKING_KEY = '873bdcf796504f37a1488ef8';
 
 // تبدیل همه ارقام انگلیسی به فارسی (۰۱۲۳۴۵۶۷۸۹) — برای نمایش رتبه، درصد و آمار
 function faNum(v){
   return String(v == null ? '' : v).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; });
 }
 function goBackToPanel(){
-  if(window.history.length > 1) window.history.back();
-  else window.location.assign('https://farhadkoo123-star.github.io/sadt/');
+  // WebView may have no useful history entry (or may point at the login URL).
+  // A dedicated return flag lets the main page restore this tab's live session.
+  window.location.replace('https://farhadkoo123-star.github.io/sadt/?returnFromRanking=1');
 }
 function showPersonalRank(me, message){
   const box = document.getElementById('personal-rank');
@@ -153,7 +152,7 @@ async function loadData(){
   list.innerHTML = '<p class="empty">در حال دریافت اطلاعات…</p>';
   let items = [];
   try{
-    const r = await fetch(SCRIPT_URL + '?action=getRanking&k=' + encodeURIComponent(RANKING_KEY));
+    const r = await fetch(SCRIPT_URL + '?action=getRanking');
     const j = await r.json();
     if(j && j.success && Array.isArray(j.good)) items = j.good.slice(0,10);
   }catch(e){ console.warn('getRanking failed', e); }
