@@ -2336,6 +2336,7 @@
   function expireClientSession() {
     currentUser = null;
     sessionToken = "";
+    try { sessionStorage.removeItem("food_ranking_session"); } catch (e) {}
     lastSeenSnapshot = null;
     userCurrentReservations = [];
     cachedFinancialData = [];
@@ -2621,6 +2622,7 @@ async function apiFetch(url, options) {
         const newSessionToken = String(data.sessionToken || "");
         if (!newSessionToken || !data.user) throw new Error("نشست امن از سرور دریافت نشد.");
         sessionToken = newSessionToken;
+        try { sessionStorage.setItem("food_ranking_session", sessionToken); } catch (e) {}
         currentUser = data.user;
         document.getElementById('admin-password-input').value = "";
         document.getElementById('admin-password-group').classList.add('hidden');
