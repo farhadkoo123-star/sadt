@@ -2226,6 +2226,32 @@ input, select, textarea, button {
     .app-header h1 { font-size: 1rem; }
     .dashboard-stats-grid { grid-template-columns: 1fr; margin-inline: 0; }
   }
+  /* جدول مدیریت انصراف/ثبت‌نام: همه ستون‌ها در نگاه اول، بدون اسکرول افقی */
+  @media (max-width: 540px) {
+    #already-reserved-container .table-container { overflow-x: hidden; }
+    #already-reserved-container .mobile-table {
+      width: 100%; min-width: 0 !important; table-layout: fixed; font-size: .72rem;
+    }
+    #already-reserved-container .mobile-table th,
+    #already-reserved-container .mobile-table td {
+      padding: 6px 3px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere;
+    }
+    #already-reserved-container .mobile-table th:nth-child(1) { width: 27%; }
+    #already-reserved-container .mobile-table th:nth-child(2) { width: 17%; }
+    #already-reserved-container .mobile-table th:nth-child(3) { width: 29%; }
+    #already-reserved-container .mobile-table th:nth-child(4) { width: 27%; }
+    #already-reserved-container .mobile-table button {
+      width: auto; min-height: 34px; padding: 4px 6px; font-size: .68rem; line-height: 1.4;
+    }
+    /* کادر «برنامه غذایی شما ثبت شده است»: جمع‌وجور در موبایل */
+    .dashboard-reserved-hero { padding: 8px 10px; gap: 8px; margin-bottom: 8px; border-radius: 12px; }
+    .dashboard-reserved-icon { width: 30px; min-width: 30px; height: 30px; border-radius: 9px; font-size: .95rem; }
+    .dashboard-reserved-icon .app-icon { width: 16px; height: 16px; }
+    .dashboard-reserved-title { font-size: .8rem !important; line-height: 1.5; }
+    .dashboard-reserved-description { margin-top: 1px; font-size: .62rem; line-height: 1.5; }
+    .dashboard-price-badge { padding: 4px 6px; font-size: .62rem; border-radius: 8px; }
+    .dashboard-security-note { padding: 6px 8px; margin-bottom: 8px; font-size: .68rem; line-height: 1.6; border-radius: 10px; }
+  }
   </style>
 </head>
 <body>
