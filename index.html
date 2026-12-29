@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>سامانه رزرو الکترونیکی غذا</title>
   
     <!-- Doran Fonts -->
@@ -186,6 +186,49 @@
       flex: 1;
       overflow-y: auto;
     }
+
+    .app-wrapper.ranking-mode > .app-header { display: none; }
+    .ranking-view { width: 100%; }
+    .ranking-view-header {
+      margin: -18px -14px 18px;
+      padding: 22px 18px 18px;
+      color: #fff;
+      background: linear-gradient(135deg,#312e81 0%,#4f46e5 60%,#06b6d4 100%);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      box-shadow: var(--shadow-glow);
+    }
+    .ranking-view-title-row { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .ranking-view-title { margin:0; font-size:1.2rem; font-weight:900; }
+    .ranking-view-header p { margin:7px 0 0; color:#e0e7ff; font-size:.8rem; }
+    .ranking-back-button {
+      width:auto; min-height:40px; flex:0 0 auto; padding:8px 13px;
+      border:1px solid rgba(255,255,255,.35); border-radius:12px;
+      background:rgba(255,255,255,.16); color:#fff; box-shadow:none; font-size:.76rem;
+    }
+    .ranking-card-row {
+      position:relative; overflow:hidden; display:flex; align-items:center; gap:12px;
+      padding:14px; margin-bottom:12px; border:1px solid rgba(226,232,240,.9);
+      border-radius:18px; background:rgba(255,255,255,.96);
+      box-shadow:0 12px 28px -18px rgba(15,23,42,.36);
+    }
+    .ranking-badge {
+      width:38px; height:38px; flex:0 0 auto; display:grid; place-items:center;
+      border-radius:12px; background:var(--primary-light); color:var(--primary); font-weight:900;
+    }
+    .ranking-card-row:nth-child(-n+3) .ranking-badge { background:linear-gradient(135deg,var(--primary),var(--primary-hover)); color:#fff; }
+    .ranking-main { flex:1; min-width:0; }
+    .ranking-name { overflow:hidden; color:var(--text); font-size:.92rem; font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+    .ranking-score { flex:0 0 auto; text-align:center; }
+    .ranking-score b { display:block; color:var(--text); font-size:1rem; }
+    .ranking-score small { color:var(--text-muted); font-size:.65rem; }
+    .ranking-progress { height:6px; margin-top:8px; overflow:hidden; border-radius:999px; background:#e2e8f0; }
+    .ranking-progress-bar { height:100%; border-radius:inherit; background:linear-gradient(90deg,#10b981,#059669); }
+    .ranking-personal { display:flex; align-items:center; gap:12px; min-height:70px; padding:12px; border:1px solid #c7d2fe; border-radius:15px; background:linear-gradient(135deg,#eef2ff,#ecfeff); }
+    .ranking-personal-badge { width:42px; height:42px; flex:0 0 auto; display:grid; place-items:center; border-radius:13px; background:linear-gradient(135deg,var(--primary),var(--accent)); color:#fff; font-weight:900; }
+    .ranking-personal-copy { min-width:0; flex:1; }
+    .ranking-personal-title { color:var(--text); font-size:.84rem; font-weight:800; }
+    .ranking-personal-hint { margin-top:2px; color:var(--text-muted); font-size:.72rem; }
+    @media (max-width:380px) { .ranking-view-title { font-size:1.05rem; } .ranking-back-button { padding-inline:10px; font-size:.7rem; } }
 
     .card {
       background: var(--card-bg);
@@ -1671,6 +1714,322 @@
   }
 }
 
+/* Responsive layout for phone browsers and Android WebView. */
+html {
+  min-width: 320px;
+  scroll-padding-block: 12px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.app-wrapper {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.content-area {
+  min-width: 0;
+  min-height: 0;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+input, select, textarea, button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 540px) {
+  .app-wrapper {
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+  }
+
+  .app-header {
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px 20px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .app-header h1 {
+    font-size: clamp(1.05rem, 4.6vw, 1.25rem);
+    line-height: 1.45;
+  }
+
+  .content-area {
+    padding: 14px 12px calc(18px + env(safe-area-inset-bottom, 0px));
+    overflow-x: hidden;
+  }
+
+  .card {
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+  }
+
+  .card h2, .card h3 {
+    font-size: .98rem;
+    line-height: 1.55;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 10px 12px;
+    line-height: 1.45;
+  }
+
+  input[type="text"], input[type="number"], input[type="date"],
+  input[type="file"], select, textarea {
+    min-height: 46px;
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .login-card {
+    width: 100%;
+    max-width: none;
+    margin: 6px 0 12px;
+    border-radius: 19px;
+  }
+
+  .login-hero {
+    padding: 20px 17px 21px;
+  }
+
+  .login-hero h2 {
+    font-size: 1.1rem;
+  }
+
+  .login-hero p {
+    margin-top: 10px;
+    font-size: .8rem;
+  }
+
+  .login-form-area {
+    padding: 18px 17px;
+  }
+
+  .login-footer {
+    padding: 12px;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .user-dashboard-hero {
+    min-height: 0;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .user-hero-top {
+    gap: 8px;
+  }
+
+  .user-profile-group {
+    gap: 9px;
+  }
+
+  .user-avatar {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .user-profile-name {
+    max-width: min(54vw, 245px);
+    font-size: 1rem;
+  }
+
+  .user-profile-meta {
+    align-items: flex-start;
+  }
+
+  .user-profile-chip {
+    max-width: 100%;
+    font-size: .63rem;
+    white-space: normal;
+  }
+
+  .user-hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 16px;
+    gap: 8px;
+  }
+
+  .user-form-status {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .dashboard-stats-grid {
+    margin: -22px 6px 14px;
+    gap: 8px;
+  }
+
+  .dashboard-stat-card {
+    min-width: 0;
+    min-height: 98px;
+    padding: 10px;
+    border-radius: 14px;
+  }
+
+  .stat-card-head {
+    gap: 5px;
+  }
+
+  .stat-card-label {
+    font-size: .66rem;
+    line-height: 1.45;
+  }
+
+  .stat-card-foot {
+    font-size: .61rem;
+    line-height: 1.5;
+  }
+
+  .dashboard-main-panel {
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .dashboard-panel-head {
+    gap: 7px;
+  }
+
+  .dashboard-panel-title-wrap {
+    min-width: 0;
+  }
+
+  .modern-action-bar {
+    gap: 6px;
+  }
+
+  .modern-action-button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 6px;
+    font-size: .7rem;
+    line-height: 1.45;
+  }
+
+  .dashboard-search-row {
+    flex-wrap: wrap;
+  }
+
+  .dashboard-search-row input {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  .dashboard-search-row button {
+    min-height: 42px;
+    flex: 1 1 auto;
+  }
+
+  .modern-price-summary-item {
+    min-width: 0;
+    padding: 10px;
+  }
+
+  .modern-price-value {
+    overflow-wrap: anywhere;
+    font-size: .82rem;
+  }
+
+  .table-container {
+    max-width: 100%;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-table {
+    min-width: 480px;
+  }
+
+  #meals-grid {
+    min-width: 620px;
+  }
+
+  .mobile-table th,
+  .mobile-table td {
+    padding: 9px 5px;
+    line-height: 1.5;
+  }
+
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .modal-box {
+    width: 100%;
+    max-height: min(90vh, 760px);
+    max-height: min(90dvh, 760px);
+    border-radius: 18px 18px 12px 12px;
+  }
+
+  .modal-body {
+    padding: 13px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ranking-view-header {
+    margin-right: -12px;
+    margin-left: -12px;
+    padding-top: calc(18px + env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 360px) {
+  .app-header {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .content-area {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .login-hero,
+  .login-form-area {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .dashboard-stats-grid {
+    grid-template-columns: 1fr;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .dashboard-stat-card {
+    min-height: 88px;
+  }
+
+  .modern-action-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .modern-action-button {
+    justify-content: flex-start;
+    padding-inline: 12px;
+  }
+
+  .ranking-view-header {
+    margin-right: -9px;
+    margin-left: -9px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -2299,6 +2658,28 @@
       </div>
     </div>
 
+    <section id="ranking-view" class="ranking-view hidden" aria-hidden="true">
+      <header class="ranking-view-header">
+        <div class="ranking-view-title-row">
+          <h1 class="ranking-view-title">🏆 خوش‌حضورترین‌ها</h1>
+          <button class="ranking-back-button" type="button" onclick="goToPage('panel')">بازگشت</button>
+        </div>
+        <p>رتبه‌بندی بر اساس درصد حضور از وعده‌های انتخابی هر فرد — فقط ۱۰ نفر اول</p>
+      </header>
+      <section class="card">
+        <h2>🎯 رتبهٔ شما</h2>
+        <div id="ranking-personal" class="ranking-personal" aria-live="polite">
+          <div class="ranking-personal-badge">…</div>
+          <div class="ranking-personal-copy"><div class="ranking-personal-title">در حال دریافت رتبهٔ شما</div></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>⭐ ۱۰ نفر برتر</h2>
+        <p class="hint">هر نفر بر اساس وعده‌هایی سنجیده شده که خودش انتخاب کرده است؛ درصد حضور بالاتر یعنی رتبه بهتر.</p>
+        <div id="ranking-list"><p class="empty">در حال دریافت اطلاعات…</p></div>
+      </section>
+      <div class="note">این اطلاعات به‌صورت خودکار از سوابق حضور دوره‌های قبل در سامانه ساخته می‌شود و نیازی به ورود دستی ندارد.</div>
+    </section>
   </main>
 </div>
 
@@ -2315,6 +2696,7 @@
   let currentUser = null;
   let sessionToken = "";
   let returningFromRanking = false;
+  let activeAppPage = "panel";
   let lastSeenSnapshot = null;
   let currentConfig = null;
   let scheduleData = {};
@@ -2326,6 +2708,125 @@
     return String(value ?? "").replace(/[&<>\"']/g, char => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
     })[char]);
+  }
+
+  function faNum(value) {
+    return String(value == null ? "" : value).replace(/[0-9]/g, digit => "۰۱۲۳۴۵۶۷۸۹"[digit]);
+  }
+
+  function renderAppPage(page) {
+    const showRanking = page === "ranking";
+    activeAppPage = showRanking ? "ranking" : "panel";
+    const wrapper = document.querySelector(".app-wrapper");
+    const rankingView = document.getElementById("ranking-view");
+    const loginSection = document.getElementById("login-section");
+    const userSection = document.getElementById("user-section");
+    const adminSection = document.getElementById("admin-section");
+
+    wrapper.classList.toggle("ranking-mode", showRanking);
+    rankingView.classList.toggle("hidden", !showRanking);
+    rankingView.setAttribute("aria-hidden", String(!showRanking));
+    if (showRanking) {
+      loginSection.classList.add("hidden");
+      userSection.classList.add("hidden");
+      adminSection.classList.add("hidden");
+      document.querySelector(".content-area").scrollTop = 0;
+      loadRankingPage();
+    } else if (currentUser && sessionToken) {
+      loginSection.classList.add("hidden");
+      if (currentUser.role === "admin") {
+        userSection.classList.add("hidden");
+        adminSection.classList.remove("hidden");
+      } else {
+        adminSection.classList.add("hidden");
+        userSection.classList.remove("hidden");
+      }
+    } else {
+      userSection.classList.add("hidden");
+      adminSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    }
+    if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
+  }
+
+  window.goToPage = function (page, options) {
+    const settings = options || {};
+    if (page === "ranking") {
+      if (!currentUser || !sessionToken || activeAppPage === "ranking") return;
+      if (!settings.fromHistory) {
+        history.pushState({ appPage: "ranking" }, "", window.location.pathname + window.location.search + "#ranking");
+      }
+      renderAppPage("ranking");
+      return;
+    }
+
+    if (page !== "panel") return;
+    const wasRanking = activeAppPage === "ranking";
+    if (!settings.fromHistory && !settings.replace && activeAppPage === "ranking" && history.state && history.state.appPage === "ranking") {
+      history.back();
+      return;
+    }
+    renderAppPage("panel");
+    if (!settings.fromHistory && (settings.replace || wasRanking)) {
+      history.replaceState({ appPage: "panel" }, "", window.location.pathname + window.location.search);
+    }
+  };
+
+  window.addEventListener("popstate", function () {
+    const shouldShowRanking = window.location.hash === "#ranking" && currentUser && sessionToken;
+    window.goToPage(shouldShowRanking ? "ranking" : "panel", { fromHistory: true });
+  });
+
+  function setRankingPersonal(me, message) {
+    const box = document.getElementById("ranking-personal");
+    if (message) {
+      box.innerHTML = '<div class="ranking-personal-badge">!</div><div class="ranking-personal-copy"><div class="ranking-personal-title">' + escapeHtml(message) + '</div></div>';
+    } else if (!me) {
+      box.innerHTML = '<div class="ranking-personal-badge">؟</div><div class="ranking-personal-copy"><div class="ranking-personal-title">رتبهٔ شخصی دریافت نشد</div></div>';
+    } else if (!me.eligible) {
+      box.innerHTML = '<div class="ranking-personal-badge">—</div><div class="ranking-personal-copy"><div class="ranking-personal-title">هنوز رتبه‌ای برای شما ثبت نشده</div><div class="ranking-personal-hint">پس از بررسی حداقل ۵ وعده، رتبه نمایش داده می‌شود.</div></div>';
+    } else {
+      const percent = Math.max(0, Math.min(100, Math.round((Number(me.score) || 0) * 20)));
+      box.innerHTML = '<div class="ranking-personal-badge">' + faNum(me.rank) + '</div><div class="ranking-personal-copy"><div class="ranking-personal-title">رتبهٔ ' + faNum(me.rank) + '</div><div class="ranking-personal-hint">درصد حضور: ' + faNum(percent) + '٪</div><div class="ranking-progress"><div class="ranking-progress-bar" style="width:' + percent + '%"></div></div></div>';
+    }
+  }
+
+  async function loadRankingPage() {
+    const list = document.getElementById("ranking-list");
+    list.innerHTML = '<p class="empty">در حال دریافت اطلاعات…</p>';
+    setRankingPersonal(null, "در حال دریافت رتبهٔ شما…");
+    const publicRequest = fetch(SCRIPT_URL + "?action=getRanking").then(response => response.json());
+    const personalRequest = apiFetch(SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "getMyRanking" })
+    }).then(response => response.json());
+
+    try {
+      const result = await publicRequest;
+      const entries = result && result.success && Array.isArray(result.good) ? result.good.slice(0, 10) : [];
+      if (!entries.length) {
+        list.innerHTML = '<p class="empty">فعلاً اطلاعاتی برای نمایش وجود ندارد.</p>';
+      } else {
+        list.innerHTML = entries.map(function (person, index) {
+          const percent = Math.max(0, Math.min(100, Math.round((Number(person.score) || 0) * 20)));
+          return '<div class="ranking-card-row"><div class="ranking-badge">' + faNum(index + 1) + '</div><div class="ranking-main"><div class="ranking-name">' + escapeHtml(person.name || "") + '</div><div class="ranking-progress"><div class="ranking-progress-bar" style="width:' + percent + '%"></div></div></div><div class="ranking-score"><b>' + faNum(percent) + '٪</b><small>حضور</small></div></div>';
+        }).join("");
+      }
+    } catch (error) {
+      console.warn("Public ranking load failed", error);
+      list.innerHTML = '<p class="empty">دریافت رتبه‌بندی ناموفق بود؛ دوباره وارد این بخش شوید.</p>';
+    }
+
+    try {
+      const personalResult = await personalRequest;
+      if (personalResult && personalResult.success) setRankingPersonal(personalResult.me || { eligible: false }, "");
+      else if (personalResult && personalResult.code === "AUTH_REQUIRED") setRankingPersonal(null, "نشست شما منقضی شده؛ دوباره از پنل وارد شوید.");
+      else setRankingPersonal(null, "دریافت رتبهٔ شخصی ناموفق بود.");
+    } catch (error) {
+      console.warn("Personal ranking load failed", error);
+      setRankingPersonal(null, "دریافت رتبهٔ شخصی ناموفق بود.");
+    }
   }
 
   function csvCell(value) {
@@ -2353,6 +2854,7 @@
     document.getElementById('license-input').value = "";
     document.getElementById('admin-password-input').value = "";
     document.getElementById('admin-password-group').classList.add('hidden');
+    if (typeof window.goToPage === "function") window.goToPage("panel", { replace: true });
     if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
   }
 
@@ -3997,6 +4499,10 @@ async function apiFetch(url, options) {
       bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       z-index: 9999;
       display: inline-flex;
+      width: auto;
+      border: 0;
+      cursor: pointer;
+      appearance: none;
       align-items: center;
       justify-content: center;
       gap: 9px;
@@ -4051,18 +4557,19 @@ async function apiFetch(url, options) {
   `;
   document.head.appendChild(rankingShortcutStyle);
 
-  const rankingShortcut = document.createElement('a');
-  rankingShortcut.href = 'https://farhadkoo123-star.github.io/sadt/ranking.html';
+  const rankingShortcut = document.createElement('button');
+  rankingShortcut.type = 'button';
   rankingShortcut.className = 'ranking-app-shortcut';
   rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
   rankingShortcut.innerHTML = '<span class="ranking-app-shortcut-icon" aria-hidden="true">🏆</span><span class="ranking-app-shortcut-label">خوش‌حضورترین‌ها</span>';
+  rankingShortcut.addEventListener('click', function () { window.goToPage('ranking'); });
   rankingShortcut.hidden = true;
   document.body.appendChild(rankingShortcut);
 
   const appRankingMode = Boolean(window.AppInventor) || /;\s*wv\)/i.test(navigator.userAgent);
   window.syncRankingShortcut = function () {
     const loggedIn = Boolean(typeof currentUser !== 'undefined' && currentUser && sessionToken);
-    rankingShortcut.hidden = !(appRankingMode && loggedIn);
+    rankingShortcut.hidden = !(appRankingMode && loggedIn && activeAppPage === 'panel');
     if (rankingShortcut.hidden) rankingShortcut.classList.remove('is-open');
     else rankingShortcut.classList.add('is-open');
   };
