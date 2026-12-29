@@ -4819,7 +4819,7 @@ async function apiFetch(url, options) {
       direction: rtl;
       box-shadow: 0 9px 26px rgba(49,46,129,.34);
       transform-origin: center;
-      transition: box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1);
+      transition: box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
     }
     .ranking-app-shortcut[hidden] { display: none; }
     .ranking-app-shortcut:active { filter: brightness(1.12); }
@@ -4840,7 +4840,9 @@ async function apiFetch(url, options) {
       opacity: 1;
     }
     .ranking-app-shortcut.is-peeking {
-      transform: translateX(calc(100% - 20px));
+      transform: translateX(calc(100% + 32px));
+      opacity: 0;
+      pointer-events: none;
     }
     @keyframes rankingMedalTurn {
       0%,75%,100% { transform: rotate(0deg) scale(1); }
@@ -4849,7 +4851,7 @@ async function apiFetch(url, options) {
     }
     @media (prefers-reduced-motion: reduce) {
       .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
-      .ranking-app-shortcut { transition: box-shadow .25s ease, filter .25s ease; }
+      .ranking-app-shortcut { transition: box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
       .ranking-app-shortcut-label { transition: none; }
     }
   `;
@@ -4873,18 +4875,27 @@ async function apiFetch(url, options) {
   };
   window.syncRankingShortcut();
 
-  // Vary the label and edge peek timing so the motion does not feel periodic.
+  // Preserve the original label and medal animation, with occasional full edge exits.
   if (appRankingMode) {
     const rankingReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     function scheduleRankingShortcutMotion() {
       window.setTimeout(function () {
         if (!rankingShortcut.hidden && !rankingReducedMotion.matches) {
-          rankingShortcut.classList.toggle('is-open');
-          if (Math.random() < 0.72) {
+          if (rankingShortcut.classList.contains('is-peeking')) {
+            rankingShortcut.classList.remove('is-peeking');
+            rankingShortcut.classList.add('is-open');
+          } else if (rankingShortcut.classList.contains('is-open')) {
+            rankingShortcut.classList.remove('is-open');
+          } else if (Math.random() < 0.72) {
             rankingShortcut.classList.add('is-peeking');
             window.setTimeout(function () {
               rankingShortcut.classList.remove('is-peeking');
+              if (!rankingShortcut.hidden && !rankingReducedMotion.matches) {
+                rankingShortcut.classList.add('is-open');
+              }
             }, 850 + Math.floor(Math.random() * 650));
+          } else {
+            rankingShortcut.classList.add('is-open');
           }
         }
         scheduleRankingShortcutMotion();
