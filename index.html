@@ -2030,9 +2030,10 @@ input, select, textarea, button {
   }
 
   .dashboard-stats-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-right: 0;
     margin-left: 0;
+    gap: 6px;
   }
 
   #meals-grid th:first-child,
@@ -2041,7 +2042,37 @@ input, select, textarea, button {
   }
 
   .dashboard-stat-card {
-    min-height: 88px;
+    min-height: 96px;
+    padding: 8px;
+    border-radius: 13px;
+  }
+
+  .stat-card-head {
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+
+  .stat-card-label {
+    font-size: .6rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-card-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 8px;
+    font-size: .76rem;
+  }
+
+  .stat-card-value {
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-card-foot {
+    font-size: .56rem;
+    line-height: 1.4;
   }
 
   .modern-action-bar {
@@ -4787,9 +4818,8 @@ async function apiFetch(url, options) {
       white-space: nowrap;
       direction: rtl;
       box-shadow: 0 9px 26px rgba(49,46,129,.34);
-      animation: rankingFabTravel 3.2s ease-in-out infinite;
       transform-origin: center;
-      transition: box-shadow .25s ease, filter .25s ease;
+      transition: box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1);
     }
     .ranking-app-shortcut[hidden] { display: none; }
     .ranking-app-shortcut:active { filter: brightness(1.12); }
@@ -4809,9 +4839,8 @@ async function apiFetch(url, options) {
       max-width: 150px;
       opacity: 1;
     }
-    @keyframes rankingFabTravel {
-      0%,100% { transform: translate(0,0); }
-      50% { transform: translate(-7px,-5px); }
+    .ranking-app-shortcut.is-peeking {
+      transform: translateX(calc(100% - 20px));
     }
     @keyframes rankingMedalTurn {
       0%,75%,100% { transform: rotate(0deg) scale(1); }
@@ -4820,6 +4849,7 @@ async function apiFetch(url, options) {
     }
     @media (prefers-reduced-motion: reduce) {
       .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
+      .ranking-app-shortcut { transition: box-shadow .25s ease, filter .25s ease; }
       .ranking-app-shortcut-label { transition: none; }
     }
   `;
@@ -4843,11 +4873,24 @@ async function apiFetch(url, options) {
   };
   window.syncRankingShortcut();
 
-  // Expand on arrival, then gently collapse and reopen until the user taps it.
+  // Vary the label and edge peek timing so the motion does not feel periodic.
   if (appRankingMode) {
-    window.setInterval(function () {
-      if (!rankingShortcut.hidden) rankingShortcut.classList.toggle('is-open');
-    }, 3200);
+    const rankingReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function scheduleRankingShortcutMotion() {
+      window.setTimeout(function () {
+        if (!rankingShortcut.hidden && !rankingReducedMotion.matches) {
+          rankingShortcut.classList.toggle('is-open');
+          if (Math.random() < 0.72) {
+            rankingShortcut.classList.add('is-peeking');
+            window.setTimeout(function () {
+              rankingShortcut.classList.remove('is-peeking');
+            }, 850 + Math.floor(Math.random() * 650));
+          }
+        }
+        scheduleRankingShortcutMotion();
+      }, 6500 + Math.floor(Math.random() * 10500));
+    }
+    scheduleRankingShortcutMotion();
   }
 </script>
 
