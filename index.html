@@ -4830,12 +4830,17 @@ async function apiFetch(url, options) {
       animation: rankingMedalTurn 2.8s ease-in-out infinite;
     }
     .ranking-app-shortcut-label {
+      display: block;
+      flex: 0 0 auto;
+      width: 0;
+      min-width: 0;
       max-width: 0;
       overflow: hidden;
       opacity: 0;
       transition: max-width .55s ease, opacity .35s ease;
     }
     .ranking-app-shortcut.is-open .ranking-app-shortcut-label {
+      width: auto;
       max-width: 150px;
       opacity: 1;
     }
@@ -4848,6 +4853,7 @@ async function apiFetch(url, options) {
       gap: 0 !important;
       justify-content: center !important;
       text-align: center !important;
+      direction: ltr !important;
     }
     button.ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
       display: block;
