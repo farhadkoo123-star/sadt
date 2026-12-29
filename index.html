@@ -2314,6 +2314,7 @@
 
   let currentUser = null;
   let sessionToken = "";
+  let returningFromRanking = false;
   let lastSeenSnapshot = null;
   let currentConfig = null;
   let scheduleData = {};
@@ -2336,7 +2337,10 @@
   function expireClientSession() {
     currentUser = null;
     sessionToken = "";
-    try { sessionStorage.removeItem("food_ranking_session"); } catch (e) {}
+    try {
+      sessionStorage.removeItem("food_ranking_session");
+      sessionStorage.removeItem("food_ranking_user");
+    } catch (e) {}
     lastSeenSnapshot = null;
     userCurrentReservations = [];
     cachedFinancialData = [];
@@ -2351,6 +2355,55 @@
     document.getElementById('admin-password-group').classList.add('hidden');
     if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
   }
+
+  // Keep the active login when ranking.html returns to this page in the same WebView.
+  // sessionStorage is shared by same-origin pages in the same tab/WebView session.
+  window.addEventListener("pageshow", function () {
+    let cameFromRanking = false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      cameFromRanking = params.get("returnFromRanking") === "1";
+      if (cameFromRanking) {
+        params.delete("returnFromRanking");
+        const cleanQuery = params.toString();
+        history.replaceState(null, "", window.location.pathname + (cleanQuery ? "?" + cleanQuery : "") + window.location.hash);
+      }
+    } catch (e) {}
+    if (!cameFromRanking || returningFromRanking) return;
+
+    let savedToken = "";
+    try { savedToken = sessionStorage.getItem("food_ranking_session") || ""; } catch (e) {}
+    if (!savedToken) return;
+
+    returningFromRanking = true;
+    sessionToken = savedToken;
+    const loginSection = document.getElementById("login-section");
+    const alreadyInPanel = currentUser && sessionToken;
+    if (alreadyInPanel) {
+      loginSection.classList.add("hidden");
+      if (currentUser.role === "admin") document.getElementById("admin-section").classList.remove("hidden");
+      else document.getElementById("user-section").classList.remove("hidden");
+      if (typeof window.syncRankingShortcut === "function") window.syncRankingShortcut();
+      returningFromRanking = false;
+      return;
+    }
+
+    try {
+      const savedUser = sessionStorage.getItem("food_ranking_user") || "";
+      currentUser = savedUser ? JSON.parse(savedUser) : null;
+    } catch (e) { currentUser = null; }
+    if (!currentUser || !currentUser.license || !currentUser.role) {
+      expireClientSession();
+      returningFromRanking = false;
+      return;
+    }
+    sessionToken = savedToken;
+    loginSection.classList.add("hidden");
+    proceedAfterLogin().catch(error => {
+      console.warn("Could not restore panel after ranking", error);
+      expireClientSession();
+    }).finally(() => { returningFromRanking = false; });
+  });
 
   function hideAdminPasswordPrompt() {
     document.getElementById('admin-password-input').value = "";
@@ -2622,8 +2675,11 @@ async function apiFetch(url, options) {
         const newSessionToken = String(data.sessionToken || "");
         if (!newSessionToken || !data.user) throw new Error("نشست امن از سرور دریافت نشد.");
         sessionToken = newSessionToken;
-        try { sessionStorage.setItem("food_ranking_session", sessionToken); } catch (e) {}
         currentUser = data.user;
+        try {
+          sessionStorage.setItem("food_ranking_session", sessionToken);
+          sessionStorage.setItem("food_ranking_user", JSON.stringify(currentUser));
+        } catch (e) {}
         document.getElementById('admin-password-input').value = "";
         document.getElementById('admin-password-group').classList.add('hidden');
         await proceedAfterLogin();
