@@ -4793,12 +4793,14 @@ async function apiFetch(url, options) {
   const rankingShortcutStyle = document.createElement('style');
   rankingShortcutStyle.textContent = `
     .ranking-app-shortcut {
+      box-sizing: border-box;
       position: fixed;
       right: 16px;
       bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       z-index: 9999;
       display: inline-flex;
-      width: auto;
+      width: var(--ranking-shortcut-open-width, 190px);
+      min-width: 0;
       border: 0;
       cursor: pointer;
       appearance: none;
@@ -4819,7 +4821,7 @@ async function apiFetch(url, options) {
       direction: rtl;
       box-shadow: 0 9px 26px rgba(49,46,129,.34);
       transform-origin: center;
-      transition: width .65s cubic-bezier(.22,.75,.25,1), min-width .65s cubic-bezier(.22,.75,.25,1), max-width .65s cubic-bezier(.22,.75,.25,1), padding .65s cubic-bezier(.22,.75,.25,1), gap .65s cubic-bezier(.22,.75,.25,1), box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
+      transition: width .75s cubic-bezier(.22,.75,.25,1), min-width .75s cubic-bezier(.22,.75,.25,1), max-width .75s cubic-bezier(.22,.75,.25,1), padding .75s cubic-bezier(.22,.75,.25,1), gap .75s cubic-bezier(.22,.75,.25,1), box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
     }
     .ranking-app-shortcut[hidden] { display: none; }
     .ranking-app-shortcut:active { filter: brightness(1.12); }
@@ -4837,7 +4839,7 @@ async function apiFetch(url, options) {
       max-width: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-width .65s cubic-bezier(.22,.75,.25,1), opacity .45s ease;
+      transition: max-width .75s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
     }
     .ranking-app-shortcut.is-open .ranking-app-shortcut-label {
       width: auto;
@@ -4845,24 +4847,26 @@ async function apiFetch(url, options) {
       opacity: 1;
     }
     button.ranking-app-shortcut:not(.is-open) {
-      box-sizing: border-box !important;
-      width: 50px !important;
-      min-width: 50px !important;
-      max-width: 50px !important;
-      padding: 0 !important;
-      gap: 0 !important;
+      width: 50px;
+      min-width: 50px;
+      max-width: 50px;
+      padding: 0;
+      gap: 0;
       justify-content: center !important;
       text-align: center !important;
       direction: ltr !important;
     }
     button.ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
       display: block;
+      position: absolute;
+      left: 50%;
+      top: 50%;
       width: 21px;
       min-width: 21px;
       flex: 0 0 21px;
       margin: 0;
       text-align: center;
-      transform: translateX(-1px);
+      transform: translate(-50%, -50%);
       animation: none;
     }
     .ranking-app-shortcut.is-peeking {
@@ -4877,7 +4881,7 @@ async function apiFetch(url, options) {
     }
     @media (prefers-reduced-motion: reduce) {
       .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
-      .ranking-app-shortcut { transition: width .65s ease, min-width .65s ease, max-width .65s ease, padding .65s ease, gap .65s ease, box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
+      .ranking-app-shortcut { transition: width .75s ease, min-width .75s ease, max-width .75s ease, padding .75s ease, gap .75s ease, box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
       .ranking-app-shortcut-label { transition: none; }
     }
   `;
@@ -4891,6 +4895,21 @@ async function apiFetch(url, options) {
   rankingShortcut.addEventListener('click', function () { window.goToPage('ranking'); });
   rankingShortcut.hidden = true;
   document.body.appendChild(rankingShortcut);
+
+  function updateRankingShortcutOpenWidth() {
+    const measure = rankingShortcut.cloneNode(true);
+    measure.hidden = false;
+    measure.classList.add('is-open');
+    measure.style.cssText = 'position:fixed;left:-10000px;right:auto;top:0;bottom:auto;visibility:hidden;pointer-events:none;width:max-content;min-width:0;max-width:none;transition:none;';
+    document.body.appendChild(measure);
+    const openWidth = Math.ceil(measure.getBoundingClientRect().width);
+    measure.remove();
+    rankingShortcut.style.setProperty('--ranking-shortcut-open-width', openWidth + 'px');
+  }
+  updateRankingShortcutOpenWidth();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateRankingShortcutOpenWidth);
+  }
 
   const appRankingMode = Boolean(window.AppInventor) || /;\s*wv\)/i.test(navigator.userAgent);
   window.syncRankingShortcut = function () {
