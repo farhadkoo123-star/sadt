@@ -4807,6 +4807,7 @@ async function apiFetch(url, options) {
       align-items: center;
       justify-content: center;
       gap: 9px;
+      height: 50px;
       min-height: 50px;
       max-width: calc(100vw - 32px);
       padding: 0 17px;
@@ -4821,13 +4822,22 @@ async function apiFetch(url, options) {
       direction: rtl;
       box-shadow: 0 9px 26px rgba(49,46,129,.34);
       transform-origin: center;
-      transition: width .75s cubic-bezier(.22,.75,.25,1), min-width .75s cubic-bezier(.22,.75,.25,1), max-width .75s cubic-bezier(.22,.75,.25,1), padding .75s cubic-bezier(.22,.75,.25,1), gap .75s cubic-bezier(.22,.75,.25,1), box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
+      transition: width .72s cubic-bezier(.22,.75,.25,1), min-width .72s cubic-bezier(.22,.75,.25,1), max-width .72s cubic-bezier(.22,.75,.25,1), padding .72s cubic-bezier(.22,.75,.25,1), gap .72s cubic-bezier(.22,.75,.25,1), box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
     }
     .ranking-app-shortcut[hidden] { display: none; }
     .ranking-app-shortcut:active { filter: brightness(1.12); }
+    .ranking-app-shortcut-icon-wrap {
+      display: inline-flex;
+      flex: 0 0 22px;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+    }
     .ranking-app-shortcut-icon {
-      flex: 0 0 auto;
-      font-size: 21px;
+      display: block;
+      font-family: "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+      font-size: 22px;
       line-height: 1;
       animation: rankingMedalTurn 2.8s ease-in-out infinite;
     }
@@ -4839,35 +4849,34 @@ async function apiFetch(url, options) {
       max-width: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-width .75s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
+      transition: max-width .72s cubic-bezier(.22,.75,.25,1), opacity .6s ease;
     }
     .ranking-app-shortcut.is-open .ranking-app-shortcut-label {
       width: auto;
       max-width: 150px;
       opacity: 1;
     }
-    button.ranking-app-shortcut:not(.is-open) {
+    .ranking-app-shortcut:not(.is-open) {
       width: 50px;
       min-width: 50px;
       max-width: 50px;
       padding: 0;
       gap: 0;
-      justify-content: center !important;
-      text-align: center !important;
-      direction: ltr !important;
+      justify-content: center;
+      direction: ltr;
     }
-    button.ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
-      display: block;
+    .ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon-wrap {
       position: absolute;
-      left: calc(50% - 2px);
-      top: 50%;
-      width: max-content;
-      min-width: 0;
-      flex: none;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
       margin: 0;
-      text-align: center;
-      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-      transform: translate(-50%, -50%);
+    }
+    .ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
+      transform: none;
       animation: none;
     }
     .ranking-app-shortcut.is-peeking {
@@ -4882,7 +4891,7 @@ async function apiFetch(url, options) {
     }
     @media (prefers-reduced-motion: reduce) {
       .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
-      .ranking-app-shortcut { transition: width .75s ease, min-width .75s ease, max-width .75s ease, padding .75s ease, gap .75s ease, box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
+      .ranking-app-shortcut { transition: none; }
       .ranking-app-shortcut-label { transition: none; }
     }
   `;
@@ -4892,7 +4901,7 @@ async function apiFetch(url, options) {
   rankingShortcut.type = 'button';
   rankingShortcut.className = 'ranking-app-shortcut';
   rankingShortcut.setAttribute('aria-label', 'دیدن خوش‌حضورترین‌ها');
-  rankingShortcut.innerHTML = '<span class="ranking-app-shortcut-icon" aria-hidden="true">🏆</span><span class="ranking-app-shortcut-label">خوش‌حضورترین‌ها</span>';
+  rankingShortcut.innerHTML = '<span class="ranking-app-shortcut-icon-wrap" aria-hidden="true"><span class="ranking-app-shortcut-icon">🏆</span></span><span class="ranking-app-shortcut-label">خوش‌حضورترین‌ها</span>';
   rankingShortcut.addEventListener('click', function () { window.goToPage('ranking'); });
   rankingShortcut.hidden = true;
   document.body.appendChild(rankingShortcut);
@@ -4900,10 +4909,13 @@ async function apiFetch(url, options) {
   function updateRankingShortcutOpenWidth() {
     const measure = rankingShortcut.cloneNode(true);
     measure.hidden = false;
+    measure.classList.remove('is-peeking');
     measure.classList.add('is-open');
     measure.style.cssText = 'position:fixed;left:-10000px;right:auto;top:0;bottom:auto;visibility:hidden;pointer-events:none;width:max-content;min-width:0;max-width:none;transition:none;';
+    const measureLabel = measure.querySelector('.ranking-app-shortcut-label');
+    if (measureLabel) measureLabel.style.transition = 'none';
     document.body.appendChild(measure);
-    const openWidth = Math.ceil(measure.getBoundingClientRect().width);
+    const openWidth = Math.max(50, Math.ceil(measure.getBoundingClientRect().width));
     measure.remove();
     rankingShortcut.style.setProperty('--ranking-shortcut-open-width', openWidth + 'px');
   }
