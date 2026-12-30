@@ -4859,13 +4859,14 @@ async function apiFetch(url, options) {
     button.ranking-app-shortcut:not(.is-open) .ranking-app-shortcut-icon {
       display: block;
       position: absolute;
-      left: 50%;
+      left: calc(50% - 2px);
       top: 50%;
-      width: 21px;
-      min-width: 21px;
-      flex: 0 0 21px;
+      width: max-content;
+      min-width: 0;
+      flex: none;
       margin: 0;
       text-align: center;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
       transform: translate(-50%, -50%);
       animation: none;
     }
