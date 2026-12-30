@@ -183,8 +183,8 @@
 
     .content-area {
       padding: 18px 14px;
-      flex: 1;
-      overflow-y: auto;
+      flex: 1 0 auto;
+      overflow: visible;
     }
 
     .app-wrapper.ranking-mode > .app-header { display: none; }
@@ -1717,6 +1717,8 @@
 /* Responsive layout for phone browsers and Android WebView. */
 html {
   min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   scroll-padding-block: 12px;
   -webkit-text-size-adjust: 100%;
 }
@@ -1725,7 +1727,6 @@ body {
   width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow-x: hidden;
 }
 
 .app-wrapper {
@@ -1735,9 +1736,8 @@ body {
 
 .content-area {
   min-width: 0;
-  min-height: 0;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
+  flex: 1 0 auto;
+  overflow: visible;
 }
 
 input, select, textarea, button {
@@ -1763,7 +1763,6 @@ input, select, textarea, button {
 
   .content-area {
     padding: 14px 12px calc(18px + env(safe-area-inset-bottom, 0px));
-    overflow-x: hidden;
   }
 
   .card {
@@ -3029,7 +3028,7 @@ input, select, textarea, button {
       loginSection.classList.add("hidden");
       userSection.classList.add("hidden");
       adminSection.classList.add("hidden");
-      document.querySelector(".content-area").scrollTop = 0;
+      window.scrollTo(0, 0);
       loadRankingPage();
     } else if (currentUser && sessionToken) {
       loginSection.classList.add("hidden");
