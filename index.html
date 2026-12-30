@@ -4819,7 +4819,7 @@ async function apiFetch(url, options) {
       direction: rtl;
       box-shadow: 0 9px 26px rgba(49,46,129,.34);
       transform-origin: center;
-      transition: box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
+      transition: width .65s cubic-bezier(.22,.75,.25,1), min-width .65s cubic-bezier(.22,.75,.25,1), max-width .65s cubic-bezier(.22,.75,.25,1), padding .65s cubic-bezier(.22,.75,.25,1), gap .65s cubic-bezier(.22,.75,.25,1), box-shadow .25s ease, filter .25s ease, transform .8s cubic-bezier(.22,.75,.25,1), opacity .65s ease;
     }
     .ranking-app-shortcut[hidden] { display: none; }
     .ranking-app-shortcut:active { filter: brightness(1.12); }
@@ -4837,7 +4837,7 @@ async function apiFetch(url, options) {
       max-width: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-width .55s ease, opacity .35s ease;
+      transition: max-width .65s cubic-bezier(.22,.75,.25,1), opacity .45s ease;
     }
     .ranking-app-shortcut.is-open .ranking-app-shortcut-label {
       width: auto;
@@ -4862,6 +4862,7 @@ async function apiFetch(url, options) {
       flex: 0 0 21px;
       margin: 0;
       text-align: center;
+      transform: translateX(-1px);
       animation: none;
     }
     .ranking-app-shortcut.is-peeking {
@@ -4876,7 +4877,7 @@ async function apiFetch(url, options) {
     }
     @media (prefers-reduced-motion: reduce) {
       .ranking-app-shortcut, .ranking-app-shortcut-icon { animation: none; }
-      .ranking-app-shortcut { transition: box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
+      .ranking-app-shortcut { transition: width .65s ease, min-width .65s ease, max-width .65s ease, padding .65s ease, gap .65s ease, box-shadow .25s ease, filter .25s ease, transform .8s ease, opacity .65s ease; }
       .ranking-app-shortcut-label { transition: none; }
     }
   `;
